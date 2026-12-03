@@ -1,0 +1,176 @@
+% ---
+% uid: ""
+% school: "lycee"
+% level: "2eme"
+% section: ["Sciences", "Informatique"]
+% chapter: "Translations"
+% source: "Série d'exercices — Translations"
+% title: "Parallélogramme, barycentres et translation"
+% professor: "M. Sofiene Chtioui"
+% difficulty: "Moyen"
+% tags: ["translation","barycentre","parallelogramme","alignement","image-d-une-droite"]
+% provenance: "adapted"
+% batch: "2026-12-03-translations-2sc-A"
+% ---
+% Exercice 1/3 de la série 2ème Sciences « Barycentre et translations » (série n°7, proposée par Sofiene Chtioui). Compiler avec XeLaTeX + axiomath.sty (+ axiomaths-logo.png).
+\documentclass[12pt,a4paper]{article}
+\usepackage[level=2sc,color=16537E]{axiomath}
+\axsetup{title={Barycentre et translations}, author={Sofiene CHTIOUI}, corrige}
+
+\begin{document}
+
+\begin{corr}[title={Parallélogramme, barycentres et translation}, stars=3]
+Soit $ABCD$ un parallélogramme et $E=B*C$.
+\begin{enumerate}
+  \item
+  \begin{enumerate}
+    \item Construire $I$ le barycentre de $(A\,;5)$ et $(B\,;-2)$.
+    \item Construire $J$ le barycentre de $(A\,;1)$ et $(C\,;2)$.
+    \item Montrer que $D$, $J$ et $E$ sont alignés.
+  \end{enumerate}
+  \item Soit le point $K$ tel que $\vect{KA}+2\vect{KC}+3\vect{KI}=\vec0$.
+  \begin{enumerate}
+    \item Montrer que $K$ est le milieu de $[IJ]$.
+    \item Montrer que $A$ est le barycentre de $(K,3)$ et $(D,-1)$.
+    \item Montrer que $(IJ)\parallel(AE)$.
+  \end{enumerate}
+  \item Soit l'application $t:\mathcal P\to\mathcal P$, $M\mapsto M'$ tel que $2\vect{AM'}=4\vect{AM}+\vect{MB}+\vect{MC}$.
+  \begin{enumerate}
+    \item Montrer que $t$ est une translation de vecteur $\vect{AE}$.
+    \item Déterminer en justifiant $t_{\vect{AE}}\big((AD)\big)$ et $t_{\vect{AE}}\big((IJ)\big)$.
+  \end{enumerate}
+  \item La droite $(IJ)$ coupe $(BC)$ en $F$.
+  \begin{enumerate}
+    \item Montrer que $t_{\vect{AE}}(K)=F$ et construire $D'=t_{\vect{AE}}(D)$.
+    \item Montrer que $E$ est le barycentre de $(F\,;3)$ et $(D'\,;-1)$.
+    \item Montrer que $F$ est le barycentre de $(J,3)$ et $(K,-1)$.
+  \end{enumerate}
+\end{enumerate}
+\axsol
+% alt: Un parallélogramme ABCD, les points I, J, K, E, F et D' et les vecteurs de la translation de vecteur AE.
+\begin{center}
+\begin{tikzpicture}[scale=1.15, font=\small, line cap=round]
+  \coordinate (A) at (0,0);      \coordinate (B) at (3,0);
+  \coordinate (C) at (4,2.4);    \coordinate (D) at (1,2.4);
+  \coordinate (E) at (3.5,1.2);  \coordinate (I) at (-2,0);
+  \coordinate (J) at (2.6667,1.6); \coordinate (K) at (0.3333,0.8);
+  \coordinate (F) at (3.8333,2); \coordinate (Dp) at (4.5,3.6);
+  \draw[thick] (A)--(B)--(C)--(D)--cycle;
+  \draw[dashed] (I)--(A);
+  \draw ($(I)!-0.08!(F)$)--($(I)!1.12!(F)$) node[right] {$(IJ)$};
+  \draw (D)--(E);
+  \draw[dashed] (Dp)--(E);
+  \draw[axmain, thick, -latex] (A)--(E);
+  \draw[axmain, thick, -latex] (D)--(Dp);
+  \draw[axmain, thick, -latex] (K)--(F);
+  \foreach \p/\n/\pos in {A/A/below left, B/B/below right, C/C/right, D/D/above left, E/E/right,
+      I/I/below, J/J/above, K/K/left, F/F/above left, Dp/D'/above right}
+    \fill (\p) circle (1.6pt) node[\pos] {$\n$};
+\end{tikzpicture}
+\end{center}
+Dans tout l'exercice, $ABCD$ est un parallélogramme :
+\begin{prop}[Parallélogramme]
+$ABCD$ parallélogramme $\iff$ \ib{$\vect{AB}=\vect{DC}$} $\iff$ \ib{$\vect{AB}+\vect{AD}=\vect{AC}$}. En particulier $\vect{BC}=\vect{AD}$.
+\end{prop}
+\begin{prop}[Position du barycentre de deux points]
+Si $G$ est le barycentre de $(A,\alpha)$ et $(B,\beta)$ avec $\alpha+\beta\neq0$ : \ib{$\vect{AG}=\dfrac{\beta}{\alpha+\beta}\,\vect{AB}$}.
+\end{prop}
+\begin{enumerate}[itemsep=14pt]
+  \item
+  \begin{enumerate}[itemsep=10pt]
+    \item $5+(-2)=3\neq0$ :
+    \[\vect{AI}=\dfrac{-2}{3}\,\vect{AB}\]
+    $I$ est sur la droite $(AB)$, du côté opposé à $B$ par rapport à $A$, avec $AI=\dfrac23\,AB$.
+
+    \item $1+2=3\neq0$ :
+    \[\vect{AJ}=\dfrac23\,\vect{AC}\]
+    $J$ est sur $[AC]$, aux deux tiers à partir de $A$.
+
+    \item On exprime $\vect{DJ}$ et $\vect{DE}$ avec $\vect{AB}$ et $\vect{AD}$ (Chasles).
+    \[\vect{DJ}=\vect{DA}+\vect{AJ}=-\vect{AD}+\dfrac23\left(\vect{AB}+\vect{AD}\right)=\dfrac23\vect{AB}-\dfrac13\vect{AD}\]
+    $E$ est le milieu de $[BC]$, donc $\vect{CE}=\dfrac12\vect{CB}=-\dfrac12\vect{AD}$ :
+    \[\vect{DE}=\vect{DC}+\vect{CE}=\vect{AB}-\dfrac12\vect{AD}\]
+    On compare :
+    \[\dfrac32\,\vect{DJ}=\vect{AB}-\dfrac12\vect{AD}=\vect{DE}\]
+    \ib{$\vect{DE}=\dfrac32\vect{DJ}$} : les vecteurs sont colinéaires, donc $D$, $J$ et $E$ sont alignés.
+  \end{enumerate}
+
+  \item
+  \begin{enumerate}[itemsep=10pt]
+    \item\leavevmode
+    \begin{prop}[Réduction]
+    Si $J$ est le barycentre de $(A,\alpha)$ et $(C,\gamma)$, alors pour tout point $M$ : \ib{$\alpha\vect{MA}+\gamma\vect{MC}=(\alpha+\gamma)\vect{MJ}$}.
+    \end{prop}
+    Avec $M=K$ : $\vect{KA}+2\vect{KC}=3\vect{KJ}$. La relation devient
+    \[3\vect{KJ}+3\vect{KI}=\vec0\qquad\text{soit}\qquad\vect{KI}+\vect{KJ}=\vec0\]
+    Donc $K$ est le milieu de $[IJ]$.
+
+    \item\leavevmode
+    \begin{prop}[Milieu]
+    $K$ milieu de $[IJ]$ $\Rightarrow$ \ib{$\vect{AK}=\dfrac12\left(\vect{AI}+\vect{AJ}\right)$}.
+    \end{prop}
+    \[\vect{AK}=\dfrac12\left(-\dfrac23\vect{AB}+\dfrac23\vect{AC}\right)=\dfrac13\left(\vect{AC}-\vect{AB}\right)=\dfrac13\vect{BC}=\dfrac13\vect{AD}\]
+    Donc $3\vect{AK}=\vect{AD}$, c'est-à-dire
+    \[3\vect{AK}+(-1)\vect{AD}=\vec0\qquad\text{avec}\qquad3+(-1)=2\neq0\]
+    \ib{$A$ est le barycentre de $(K,3)$ et $(D,-1)$.}
+
+    \item $E$ milieu de $[BC]$ : $\vect{AB}+\vect{AC}=2\vect{AE}$.
+    \[\vect{IJ}=\vect{IA}+\vect{AJ}=\dfrac23\vect{AB}+\dfrac23\vect{AC}=\dfrac23\times2\vect{AE}=\dfrac43\vect{AE}\]
+    \ib{$\vect{IJ}=\dfrac43\vect{AE}$} : $\vect{IJ}$ et $\vect{AE}$ sont colinéaires, donc $(IJ)\parallel(AE)$.
+  \end{enumerate}
+
+  \item
+  \begin{enumerate}[itemsep=10pt]
+    \item On transforme le second membre avec Chasles ($\vect{MB}=\vect{MA}+\vect{AB}$, $\vect{MC}=\vect{MA}+\vect{AC}$) :
+    \[4\vect{AM}+\vect{MB}+\vect{MC}=4\vect{AM}-2\vect{AM}+\vect{AB}+\vect{AC}=2\vect{AM}+2\vect{AE}\]
+    Donc $2\vect{AM'}=2\vect{AM}+2\vect{AE}$, soit $\vect{AM'}-\vect{AM}=\vect{AE}$ :
+    \[\vect{MM'}=\vect{AE}\quad\text{pour tout point }M\]
+    \begin{prop}[Translation]
+    $t_{\vec u}(M)=M'$ $\iff$ \ib{$\vect{MM'}=\vec u$}.
+    \end{prop}
+    $t$ est la translation de vecteur $\vect{AE}$.
+
+    \item\leavevmode
+    \begin{prop}[Image d'une droite]
+    L'image d'une droite $\Delta$ par une translation est la droite \ib{parallèle à $\Delta$} passant par l'image d'un de ses points. Si $\vec u$ dirige $\Delta$, alors $t_{\vec u}(\Delta)=\Delta$.
+    \end{prop}
+    $t_{\vect{AE}}(A)=E$, donc $t_{\vect{AE}}\big((AD)\big)$ est la parallèle à $(AD)$ passant par $E$.
+
+    Or $(BC)\parallel(AD)$ et $E\in(BC)$ :
+    \[\ib{$t_{\vect{AE}}\big((AD)\big)=(BC)$}\]
+    D'après 2)c), $\vect{AE}$ dirige $(IJ)$ :
+    \[\ib{$t_{\vect{AE}}\big((IJ)\big)=(IJ)$}\]
+  \end{enumerate}
+
+  \item
+  \begin{enumerate}[itemsep=10pt]
+    \item D'après 2)b), $A$, $K$, $D$ sont alignés : $K\in(AD)$. D'après 2)a), $K\in(IJ)$.
+
+    Donc $t_{\vect{AE}}(K)$ appartient à $t_{\vect{AE}}\big((AD)\big)=(BC)$ et à $t_{\vect{AE}}\big((IJ)\big)=(IJ)$.
+
+    Le seul point commun de $(BC)$ et $(IJ)$ est $F$ :
+    \[\ib{$t_{\vect{AE}}(K)=F$}\]
+    $D'$ se construit avec $\vect{DD'}=\vect{AE}$ ($AED'D$ est un parallélogramme).
+
+    \item\leavevmode
+    \begin{prop}[Translation et vecteurs]
+    Si $t(M)=M'$ et $t(N)=N'$, alors \ib{$\vect{M'N'}=\vect{MN}$}.
+    \end{prop}
+    $t$ envoie $A\mapsto E$, $K\mapsto F$, $D\mapsto D'$, donc $\vect{EF}=\vect{AK}$ et $\vect{ED'}=\vect{AD}$.
+
+    D'après 2)b) : $3\vect{AK}-\vect{AD}=\vec0$. Donc
+    \[3\vect{EF}-\vect{ED'}=3\vect{AK}-\vect{AD}=\vec0\qquad(3-1=2\neq0)\]
+    \ib{$E$ est le barycentre de $(F\,;3)$ et $(D'\,;-1)$.}
+
+    \item $\vect{KF}=\vect{AE}$ (car $t(K)=F$) et $\vect{KJ}=\dfrac12\vect{IJ}=\dfrac23\vect{AE}$. Donc
+    \[\vect{FJ}=\vect{FK}+\vect{KJ}=-\vect{AE}+\dfrac23\vect{AE}=-\dfrac13\vect{AE}\]
+    \[3\vect{FJ}-\vect{FK}=-\vect{AE}+\vect{AE}=\vec0\qquad(3-1=2\neq0)\]
+    \ib{$F$ est le barycentre de $(J,3)$ et $(K,-1)$.}
+  \end{enumerate}
+\end{enumerate}
+\textbf{Idée :} une translation conserve les barycentres : on transporte la relation de 2)b) par $t$ pour obtenir 4)b) sans calcul.
+
+\textbf{Piège :} $t\big((IJ)\big)=(IJ)$ ne veut pas dire que les points de $(IJ)$ sont fixes : chacun glisse sur la droite.
+\end{corr}
+
+\end{document}
