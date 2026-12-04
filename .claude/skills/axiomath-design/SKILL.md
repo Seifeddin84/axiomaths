@@ -5,9 +5,11 @@ description: AxioMath visual design system, figure style and UI audit checklist.
 
 # AxioMath design system
 
-Direction (Seifeddine, 2026-12-04): the default look is **Lebossé vert** (bottle green on cream paper, Garamond for the
-text pupils read, sans for everything they click); every visitor can pick another theme in the navbar menu (§2b).
-(Until 2026-12-04 the default was `classic`, orange/teal.)
+Direction (Seifeddine, 2026-12-04, afternoon): the default look is **`bleu`**: plain white paper, Manuel's navy blue,
+and one universal font (Roboto) for everything, reading text included; every visitor can pick another theme in the
+navbar menu (§2b). History: `classic` (orange/teal) until the morning of 2026-12-04, then `lebosse-vert` for a few hours.
+Menu labels are plain French for pupils (« Bleu, fond blanc », « Livre ancien, vert », « Grande lisibilité »…): never
+show internal names (Mir, Lebossé) in the UI; ids stay as they are, since they are stored in visitors' browsers.
 The site is a tool for Tunisian pupils, mostly on phones, often weak or average in maths.
 Every design decision is judged by one question: *does it help a pupil read and do the maths?*
 
@@ -46,9 +48,9 @@ or `#0f766e` (5.47).
 - Two independent choices, listed in `src/lib/siteThemes.ts` and defined in `src/app/themes.css`:
   **colours** (`data-ax-theme`: palette, paper tone, corners, boxes) and **fonts** (`data-ax-font`, a font pack that
   overrides the theme's own fonts; declared last in the CSS so it wins).
-- Colour themes: `classic` (orange/teal, the original look) · `manuel` · `vert` · `mir` (black + ink blue, cream paper) · `lebosse` (black + brick)
+- Colour themes: `bleu` (**default**: Manuel's navy on white, Roboto everywhere) · `classic` (orange/teal, the original look) · `manuel` · `vert` · `mir` (black + ink blue, cream paper) · `lebosse` (black + brick)
   · `mir-pur` (a page of a Mir book: Computer Modern for text and maths, no filled boxes, bold run-in labels,
-  italic statements, thin left rule, □ after proofs) · `lebosse-vert` (bottle green, **default**) · `lebosse-bleu` (Prussian blue) · `lebosse-noir` (black, with printer's red for the colour boxes, as in some old manuals) · `lisible` (indigo).
+  italic statements, thin left rule, □ after proofs) · `lebosse-vert` (bottle green) · `lebosse-bleu` (Prussian blue) · `lebosse-noir` (black, with printer's red for the colour boxes, as in some old manuals) · `lisible` (indigo).
   The four Lebossé colourways share old paper, square corners and Garamond. `lebosse` and `lebosse-noir` print the
   boxes in **three inks** like old French manuals (Seifeddine, 2026-11-27): black = propriété, démonstration, remarque…;
   blue = théorème, définition, méthode, vérifie-toi; sober green (`#3f6b4e`, the `vert` theme's ink) = exemple; red = l'idée, piège, attention, défi; and key
@@ -60,7 +62,7 @@ or `#0f766e` (5.47).
 - Theme fonts are downloaded **only when chosen** (`loadFonts`); Arabic falls back to Tajawal. Each theme is generated as
   a block of the same shape: ramps, then optional fonts, paper, radius, two-ink boxes.
 - A script in `<head>` (`THEME_BOOT_SCRIPT`) sets `data-ax-theme` on `<html>` before the first paint.
-  `?theme=<id>` and `?font=<id>` pick for this browser; `?theme=lebosse-vert` and `?font=theme` reset. `classic` is the
+  `?theme=<id>` and `?font=<id>` pick for this browser; `?theme=bleu` and `?font=theme` reset. `classic` is the
   `:root` block of `themes.css`, i.e. no `data-ax-theme` at all; the default theme is `DEFAULT_THEME` in `siteThemes.ts`
   (also server-rendered on `<html>`, and its fonts are linked in `layout.tsx`).
 - Light/dark: one source of truth, the `dark` class on `<html>`, restored by the same boot script from
@@ -73,8 +75,8 @@ or `#0f766e` (5.47).
   on small UI text (buttons, chips, filters): their x-height there falls to about 6px.
 - Benchmark (2026-12-04, Playwright, 390px viewport, real fonts): contrast measured on the rendered page (reading text,
   CTA button, accent links, box headers, chips; light and dark) + x-height and stem width measured on the fonts.
-  Result: Lebossé vert as configured here scored 96.4/100, first of 71 configurations (classic: 90.4, its white-on-orange
-  buttons are 2.8:1). Before changing the default, measure the candidate the same way; any theme whose CTA or accent
+  Results: `lebosse-vert` with Garamond for reading only scored 96.4/100; `bleu` is measured in its PR (#85); classic
+  scored 90.4 (white-on-orange buttons 2.8:1). Before changing the default, measure the candidate the same way; any theme whose CTA or accent
   text is below 4.5:1 must be fixed first.
 - Live widgets (e.g. `SieveAnimation`) take their colours from the theme: `accent-*` for highlights, `bg-white` / `gray-*`
   for paper and ink (themes repaint `bg-white` with their paper tone), and inherit the text font of the lesson or post.

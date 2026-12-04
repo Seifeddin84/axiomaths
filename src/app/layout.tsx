@@ -30,8 +30,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600;700&display=swap"
           rel="stylesheet"
         />
-        {/* fonts of the default theme, loaded with the page (the boot script reuses this link) */}
-        <link href={DEFAULT_THEME_FONTS} rel="stylesheet" data-ax-fonts={DEFAULT_THEME_FONTS} />
+        {/* fonts of the default theme, if it needs any beyond Roboto/Lora (the boot script reuses this link) */}
+        {DEFAULT_THEME_FONTS && <link href={DEFAULT_THEME_FONTS} rel="stylesheet" data-ax-fonts={DEFAULT_THEME_FONTS} />}
         <link
           href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap"
           rel="stylesheet"

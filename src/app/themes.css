@@ -40,7 +40,7 @@
 }
 
 /* ---------- theme: manuel ---------- */
-:root[data-ax-theme="manuel"] {  /* accent = navy, primary = slate */
+:root[data-ax-theme="manuel"], :root[data-ax-theme="bleu"] {  /* accent = navy, primary = slate (also the default « bleu ») */
   --ax-accent-50: 240 244 250;  /* #f0f4fa */
   --ax-accent-100: 221 230 243;  /* #dde6f3 */
   --ax-accent-200: 194 210 234;  /* #c2d2ea */
@@ -64,6 +64,12 @@
   --ax-primary-900: 15 23 42;  /* #0f172a */
   --ax-primary-950: 2 6 23;  /* #020617 */
 }
+/* ---------- theme: bleu (DEFAULT since 2026-12-04) ----------
+   Manuel's navy palette on plain white paper, and one universal font: Roboto for everything, reading text included
+   (x-height 0.53 em: about 9.6 px at the lesson size). Formulas are scaled up so their letters match Roboto's. */
+:root[data-ax-theme="bleu"] :is(.exercise-content, .lesson-content):not([dir="rtl"]) { font-family: 'Roboto', -apple-system, system-ui, sans-serif; }
+:root[data-ax-theme="bleu"] :is(.exercise-content, .lesson-content):not([dir="rtl"]) .katex { font-size: 1.12em; }
+:root[data-ax-theme="bleu"] :is(.exercise-content, .lesson-content):not([dir="rtl"]) .katex-display > .katex { font-size: 1em; }
 :root[data-ax-theme="manuel"] .exercise-content:not([dir="rtl"]) { font-family: 'Crimson Pro', 'Latin Modern Roman', Georgia, serif; font-size: 1.08em; }
 :root[data-ax-theme="manuel"] .lesson-content:not([dir="rtl"]) { font-family: 'Crimson Pro', 'Latin Modern Roman', Georgia, serif; font-size: 1.08em; }
 
