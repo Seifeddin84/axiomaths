@@ -5,7 +5,7 @@ school: "lycee"
 level: "4eme"
 sections: ["Mathématiques"]
 chapter: "Divisibilité dans Z"
-summary: "Diviseurs et multiples, division euclidienne avec entiers négatifs, congruences modulo n, calcul de restes de grandes puissances, tableaux de congruences, critères de divisibilité et petit théorème de Fermat."
+summary: "Diviseurs et multiples, division euclidienne avec entiers négatifs, congruences modulo n, calcul de restes de grandes puissances, tableaux de congruences, nombres premiers modulo 30 (crible animé), critères de divisibilité et petit théorème de Fermat."
 prerequisites: ["Entiers naturels et relatifs", "Nombres premiers", "Partie entière d'un réel"]
 source: "Manuel officiel 4ème année Mathématiques, Tome 2, chapitre 7 « Divisibilité dans ℤ »"
 updated: "2026-11-10"
@@ -217,6 +217,29 @@ Montrons que $x^2 + y^2 = 4k + 3$ n'a aucune solution entière, quel que soit l'
 
 Un carré est congru à $0$ ou $1$ modulo $4$, donc une somme de deux carrés est congrue à $0$, $1$ ou $2$, **jamais à $3$**. Par exemple, $2023 = 4\times 505 + 3$ n'est pas la somme de deux carrés.
 :::
+
+### Les nombres premiers modulo $30$
+
+Rappel de 3ème : le **crible d'Ératosthène** liste les nombres premiers jusqu'à $n$ en barrant les multiples de chaque premier à partir de son carré. Écris les entiers sur $30$ colonnes : la colonne d'un entier est son reste modulo $30$. Lance le crible et regarde la fin du passage de $5$ :
+
+<ax-sieve n="300" cols="30">
+</ax-sieve>
+
+:::property[Les premiers modulo 30]
+Tout nombre premier $p > 5$ vérifie
+$$p \equiv 1,\ 7,\ 11,\ 13,\ 17,\ 19,\ 23 \text{ ou } 29 \pmod{30}.$$
+:::
+
+:::proof[Les premiers modulo 30]
+| Étape | Justification |
+|---|---|
+| $p = 30q + r$ avec $0 \leq r < 30$ | division euclidienne de $p$ par $30$ |
+| Si $2$, $3$ ou $5$ divisait $r$, il diviserait $p = 30q + r$ | il divise $30$, donc $30q$ |
+| Or les seuls diviseurs positifs de $p$ sont $1$ et $p > 5$ | $p$ premier |
+| Donc $r$ n'est divisible ni par $2$, ni par $3$, ni par $5$ : $r \in \{1, 7, 11, 13, 17, 19, 23, 29\}$ | on retire de $0, \ldots, 29$ les multiples de $2$, $3$, $5$ |
+:::
+
+La réciproque est fausse : $49 \equiv 19 \pmod{30}$ et $49 = 7^2$ n'est pas premier. Le crible le montre : $49$ reste dans une « bonne » colonne jusqu'au passage de $7$.
 
 ### Pièges
 
