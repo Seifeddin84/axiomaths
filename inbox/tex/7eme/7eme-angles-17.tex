@@ -1,0 +1,87 @@
+% uid: ""
+% school: "college"
+% level: "7eme"
+% chapter: "الزوايا"
+% chapter_slug: "angles"
+% title: "منصفات وزوايا متقابلة بالرأس"
+% difficulty: "Moyen"
+% points: 6
+% tags: ["angles-opposes-par-le-sommet", "bissectrice", "alignement", "perpendicularite"]
+% provenance: "own"
+% batch: "2026-12-04-revision-7eme"
+% Exercice d'un devoir de révision 7ème (statement + \axsol + solution). XeLaTeX + axiomath.sty.
+\documentclass[12pt,a4paper]{article}
+\usepackage[level=7b,color=0F766E]{axiomath}
+\newcommand{\cm}{\,\mathrm{cm}}
+\newcommand{\pgcd}{ق.م.أ}
+\newcommand{\ppcm}{م.م.أ}
+\axsetup{title={الزوايا}, corrige}
+
+\begin{document}
+
+\begin{corr}[title={منصفات وزوايا متقابلة بالرأس}, stars=3, pts=6, source={Axiomaths}]
+$(xx')$ و $(yy')$ مستقيمان متقاطعان في $O$ حيث $\widehat{xOy}=50^\circ$. $[Oz)$ منصف الزاوية $\widehat{xOy}$ ، و $[Oz')$ منصف الزاوية $\widehat{x'Oy'}$ ، و $[Ot)$ منصف الزاوية $\widehat{yOx'}$.
+\begin{enumerate}
+  \item ارسم الشكل.
+  \item احسب $\widehat{x'Oy'}$ و $\widehat{yOx'}$ و $\widehat{xOz}$ و $\widehat{x'Oz'}$ و $\widehat{yOt}$.
+  \item بين أن النقاط $z$ و $O$ و $z'$ على استقامة واحدة.
+  \item بين أن $(Ot)\perp(zz')$.
+  \item $A$ نقطة من $[Oz)$ و $(\Delta)$ المستقيم العمودي على $(zz')$ في $A$. بين أن $(\Delta)\parallel(Ot)$.
+  \item $M$ نقطة من $[Ot)$. بين أن $M$ على نفس البعد من المستقيمين $(xx')$ و $(yy')$.
+\end{enumerate}
+\axsol
+\begin{enumerate}[itemsep=14pt]
+  \item
+  \begin{center}
+  \begin{tikzpicture}[scale=0.8]
+    \draw[thick] (-5,0) node[left] {$x'$}--(5,0) node[right] {$x$};
+    \draw[thick] (-3.214,-3.830) node[below left] {$y'$}--(3.214,3.830) node[above] {$y$};
+    \draw (0,0)--(4.532,2.113) node[right] {$z$};
+    \draw (0,0)--(-4.532,-2.113) node[left] {$z'$};
+    \draw (0,0)--(-2.113,4.532) node[above] {$t$};
+    \draw[dashed] (3.625,1.690)--(2.4,4.32) node[above] {$\Delta$};
+    \draw[dashed] (3.625,1.690)--(4.5,-0.2);
+    \draw (3.411,1.590)--(3.511,1.375)--(3.726,1.474);
+    \draw (0.7,0) arc (0:25:0.7); \draw (25:0.7) arc (25:50:0.7);
+    \draw (180:0.7) arc (180:205:0.7); \draw (205:0.7) arc (205:230:0.7);
+    \fill (0,0) circle (2pt) node[below right] {$O$};
+    \fill (3.625,1.690) circle (2pt) node[below right] {$A$};
+  \end{tikzpicture}
+  \end{center}
+
+  \item\leavevmode
+  \begin{prop}[زاويتان متقابلتان بالرأس]
+  زاويتان متقابلتان بالرأس \ib{متقايستان}.
+  \end{prop}
+  $\widehat{x'Oy'}$ و $\widehat{xOy}$ متقابلتان بالرأس : $\widehat{x'Oy'}=$\ib{$50^\circ$}.
+  \begin{prop}[زاويتان متجاورتان متكاملتان]
+  $x$ و $O$ و $x'$ على استقامة واحدة، إذن \ib{$\widehat{xOy}+\widehat{yOx'}=180^\circ$}.
+  \end{prop}
+  \[\widehat{yOx'}=180^\circ-50^\circ=\ib{$130^\circ$}\]
+  المنصف يقسم الزاوية إلى نصفين :
+  \[\widehat{xOz}=\dfrac{50^\circ}{2}=\ib{$25^\circ$}\qquad\widehat{x'Oz'}=\dfrac{50^\circ}{2}=\ib{$25^\circ$}\qquad\widehat{yOt}=\dfrac{130^\circ}{2}=\ib{$65^\circ$}\]
+
+  \item نمرّ من $[Oz)$ إلى $[Oz')$ عبر $[Oy)$ ثم $[Ox')$ : الزوايا $\widehat{zOy}$ و $\widehat{yOx'}$ و $\widehat{x'Oz'}$ متجاورة.
+  \[\widehat{zOy}+\widehat{yOx'}+\widehat{x'Oz'}=25^\circ+130^\circ+25^\circ=180^\circ\]
+  الزاوية $\widehat{zOz'}$ مستقيمة، إذن \ib{$z$ و $O$ و $z'$ على استقامة واحدة}.
+
+  \item $[Oy)$ يقع بين $[Oz)$ و $[Ot)$ :
+  \[\widehat{zOt}=\widehat{zOy}+\widehat{yOt}=25^\circ+65^\circ=90^\circ\]
+  الزاوية قائمة، و $(zz')$ مستقيم (السؤال 3)، إذن \ib{$(Ot)\perp(zz')$}.
+
+  \item\leavevmode
+  \begin{prop}[التعامد والتوازي]
+  \ib{مستقيمان عموديان على نفس المستقيم متوازيان}.
+  \end{prop}
+  $(\Delta)\perp(zz')$ (معطى) و $(Ot)\perp(zz')$ (السؤال 4)، إذن \ib{$(\Delta)\parallel(Ot)$}.
+
+  \item\leavevmode
+  \begin{prop}[منصف زاوية : خاصية]
+  كل نقطة من منصف زاوية \ib{متساوية البعد عن ضلعي الزاوية}.
+  \end{prop}
+  $M\in[Ot)$ منصف $\widehat{yOx'}$ ، وضلعا هذه الزاوية محمولان على $(yy')$ و $(xx')$ : \ib{بعد $M$ عن $(xx')$ يساوي بعدها عن $(yy')$}.
+\end{enumerate}
+\textbf{الفكرة :} مجموع ثلاث زوايا متجاورة يساوي $180^\circ$ ، فأنصافها الخارجية على استقامة واحدة. \quad \textbf{انتبه :} لا نستنتج الاستقامة من الرسم : نحسب $\widehat{zOz'}$.
+\end{corr}
+
+\end{document}

@@ -1,0 +1,117 @@
+% uid: ""
+% school: "lycee"
+% level: "1ere"
+% chapter: "Théorème de Thalès et sa Réciproque"
+% title: "Synthèse : la bissectrice de l'angle droit"
+% difficulty: "Difficile"
+% tags: ["thales", "bissectrice", "angles-inscrits", "relations-metriques", "pilote"]
+% provenance: "own"
+% batch: "2026-12-04-revision-1ere-pilote"
+% audience: "pilote"
+% Exercice d'un devoir de révision 1ère lycée pilote (corrigé détaillé, thème régulier). XeLaTeX + axiomath.sty.
+\documentclass[12pt,a4paper]{article}
+\usepackage[level=1,color=2563EB]{axiomath}
+\axsetup{title={Théorème de Thalès et sa réciproque}, corrige}
+
+\begin{document}
+
+\begin{corr}[title={Synthèse : la bissectrice de l'angle droit}, stars=4, pts=5.5, source={Axiomaths}]
+Soit $\Gamma$ un cercle de centre $O$ et de diamètre $[AB]$, avec $AB=10$, et $C$ un point de $\Gamma$ tel que $BC=6$ ; $H$ est le pied de la hauteur issue de $C$ du triangle $ABC$. La bissectrice de l'angle $\widehat{ACB}$ coupe $[AB]$ en $D$ et recoupe $\Gamma$ en $E$. La parallèle à $(BC)$ passant par $D$ coupe $[AC]$ en $F$.
+\begin{center}
+\begin{tikzpicture}[scale=0.5, font=\small, line width=0.5pt]
+  \coordinate (A) at (0,0); \coordinate (B) at (10,0); \coordinate (O) at (5,0);
+  \coordinate (C) at (6.4,4.8); \coordinate (H) at (6.4,0); \coordinate (D) at (5.714,0);
+  \coordinate (E) at (5,-5); \coordinate (F) at (3.657,2.743);
+  \draw (O) circle (5);
+  \draw (A)--(B)--(C)--cycle;
+  \draw (C)--(E); \draw (C)--(H); \draw (D)--(F); \draw (O)--(E);
+  \draw (A)--(E)--(B);
+  \foreach \p/\pos in {A/left,B/right,C/above right,H/above right,D/below right,O/above left,E/below,F/above left}
+    \fill (\p) circle (3pt) node[\pos]{$\p$};
+  \node at (1.2,4.4) {$\Gamma$};
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}
+  \item Démontrer que $ABC$ est rectangle en $C$. Calculer $AC$, $CH$, $AH$ et $HB$.
+  \item
+  \begin{enumerate}
+    \item Démontrer que $\widehat{AOE}=90^\circ$.
+    \item En déduire $EA$ et $EB$.
+  \end{enumerate}
+  \item
+  \begin{enumerate}
+    \item Démontrer que le triangle $CFD$ est rectangle et isocèle en $F$.
+    \item On pose $FD=t$. En appliquant le théorème de Thalès, démontrer que $t=\dfrac{24}{7}$. Calculer $AD$ et $DB$ ; vérifier que $\dfrac{DA}{DB}=\dfrac{CA}{CB}$.
+  \end{enumerate}
+  \item Calculer $CD$, puis retrouver ce résultat dans le triangle $CHD$.
+  \item Calculer $OD$ puis $DE$. En déduire $CE$ et vérifier que $CE\cdot\sqrt2=CA+CB$.
+\end{enumerate}
+\axsol
+\begin{enumerate}[itemsep=14pt]
+  \item\leavevmode
+  \begin{prop}[Angle inscrit dans un demi-cercle]
+  Si $C$ est un point d'un cercle de diamètre $[AB]$ ($C\neq A$, $C\neq B$), alors \ib{$\widehat{ACB}=90^\circ$}.
+  \end{prop}
+  $C\in\Gamma$ et $[AB]$ est un diamètre : $ABC$ est \textbf{rectangle en $C$}. Pythagore :
+  \[AC^2=AB^2-BC^2=100-36=64\qquad\text{donc}\qquad\ib{$AC=8$}\]
+  \begin{prop}[Relations métriques]
+  Dans $ABC$ rectangle en $C$, de hauteur $[CH]$ : \ib{$CH\times AB=CA\times CB$}, \ \ib{$CA^2=AH\times AB$}, \ \ib{$CB^2=BH\times BA$}.
+  \end{prop}
+  \[CH=\dfrac{8\times6}{10}=\ib{$4{,}8$}\]
+  \[AH=\dfrac{64}{10}=\ib{$6{,}4$}\qquad HB=\dfrac{36}{10}=\ib{$3{,}6$}\]
+
+  \item
+  \begin{enumerate}[itemsep=10pt]
+    \item $(CE)$ est la bissectrice de l'angle droit $\widehat{ACB}$, donc $\widehat{ACE}=\dfrac{90^\circ}{2}=45^\circ$.
+    \begin{prop}[Angle au centre]
+    Un angle au centre est \ib{le double de l'angle inscrit} qui intercepte le même arc.
+    \end{prop}
+    L'angle inscrit $\widehat{ACE}$ et l'angle au centre $\widehat{AOE}$ interceptent le même arc $\overset{\frown}{AE}$ :
+    \[\widehat{AOE}=2\times45^\circ=\ib{$90^\circ$}\]
+
+    \item $OA=OE=5$ (rayons) et $\widehat{AOE}=90^\circ$. Pythagore dans $AOE$ :
+    \[EA^2=25+25=50\qquad\text{donc}\qquad\ib{$EA=5\sqrt2$}\]
+    $A$, $O$, $B$ sont alignés, donc $\widehat{BOE}=180^\circ-90^\circ=90^\circ$ ; de même \ib{$EB=5\sqrt2$}.
+  \end{enumerate}
+
+  \item
+  \begin{enumerate}[itemsep=10pt]
+    \item $(DF)\parallel(BC)$ et $(BC)\perp(AC)$, donc $(DF)\perp(AC)$ : \ib{$\widehat{CFD}=90^\circ$}.
+
+    $F\in[AC]$, donc $\widehat{FCD}=\widehat{ACD}=45^\circ$. La somme des angles de $CFD$ donne $\widehat{FDC}=180^\circ-90^\circ-45^\circ=45^\circ$.
+
+    Deux angles égaux : $CFD$ est \ib{rectangle et isocèle en $F$}, donc $FC=FD=t$.
+
+    \item\leavevmode
+    \begin{prop}[Thalès]
+    Dans le triangle $ACB$, si $F\in[AC]$, $D\in[AB]$ et $(FD)\parallel(CB)$, alors \ib{$\dfrac{AF}{AC}=\dfrac{AD}{AB}=\dfrac{FD}{CB}$}.
+    \end{prop}
+    Thalès de sommet $A$, avec $AF=AC-FC=8-t$ :
+    \[\dfrac{8-t}{8}=\dfrac{t}{6}\qquad\text{donc}\qquad6(8-t)=8t\qquad\text{donc}\qquad48=14t\]
+    \[\ib{$t=\dfrac{24}{7}$}\]
+    Puis :
+    \[AD=AB\times\dfrac{FD}{CB}=10\times\dfrac{24}{7\times6}=\ib{$\dfrac{40}{7}$}\qquad DB=10-\dfrac{40}{7}=\ib{$\dfrac{30}{7}$}\]
+    \[\dfrac{DA}{DB}=\dfrac{40}{30}=\dfrac43\qquad\text{et}\qquad\dfrac{CA}{CB}=\dfrac86=\dfrac43\]
+  \end{enumerate}
+
+  \item Pythagore dans $CFD$ rectangle isocèle en $F$ :
+  \[CD^2=t^2+t^2=2t^2\qquad\text{donc}\qquad CD=t\sqrt2=\ib{$\dfrac{24\sqrt2}{7}$}\]
+  \textbf{Vérification.} $AD=\dfrac{40}{7}<AH=\dfrac{32}{5}$, donc $D$ est entre $A$ et $H$ :
+  \[HD=AH-AD=\dfrac{32}{5}-\dfrac{40}{7}=\dfrac{224-200}{35}=\dfrac{24}{35}\]
+  Pythagore dans $CHD$ rectangle en $H$ :
+  \[CD^2=CH^2+HD^2=\Big(\dfrac{24}{5}\Big)^2+\Big(\dfrac{24}{35}\Big)^2=\dfrac{576\times49+576}{1225}=\dfrac{576\times50}{1225}=\dfrac{1152}{49}\]
+  Et $\Big(\dfrac{24\sqrt2}{7}\Big)^2=\dfrac{576\times2}{49}=\dfrac{1152}{49}$ : on retrouve bien $CD$.
+
+  \item $O$ est entre $A$ et $D$ ($AO=5<AD$) :
+  \[OD=AD-AO=\dfrac{40}{7}-\dfrac{35}{7}=\ib{$\dfrac57$}\]
+  Pythagore dans $ODE$ rectangle en $O$ (question 2) :
+  \[DE^2=OD^2+OE^2=\dfrac{25}{49}+25=\dfrac{1250}{49}\qquad\text{donc}\qquad DE=\ib{$\dfrac{25\sqrt2}{7}$}\]
+  $D$ est sur la corde $[CE]$, entre $C$ et $E$ :
+  \[CE=CD+DE=\dfrac{24\sqrt2+25\sqrt2}{7}=\dfrac{49\sqrt2}{7}=\ib{$7\sqrt2$}\]
+  \[CE\cdot\sqrt2=7\times2=14=8+6=\ib{$CA+CB$}\]
+\end{enumerate}
+\textbf{Idée :} la bissectrice de l'angle droit fait apparaître deux triangles rectangles isocèles ($CFD$ et $AOE$) : $\sqrt2$ apparaît partout, et la longueur de la corde $CE$ se calcule en deux morceaux.
+\quad \textbf{Piège :} écrire Thalès « partie sur partie » $\dfrac{DA}{DB}=\dfrac{FA}{FC}$ : on part du sommet $A$ avec les côtés entiers $AC$ et $AB$ ; le rapport $\dfrac{DA}{DB}$ se \emph{vérifie} seulement à la fin.
+\end{corr}
+
+\end{document}

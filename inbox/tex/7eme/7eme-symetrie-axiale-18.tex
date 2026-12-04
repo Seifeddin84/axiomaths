@@ -1,0 +1,71 @@
+% uid: ""
+% school: "college"
+% level: "7eme"
+% chapter: "التناظر المحوري"
+% chapter_slug: "symetrie-axiale"
+% title: "قانون الانعكاس"
+% difficulty: "Difficile"
+% points: 4
+% tags: ["symetrie-axiale", "angles-opposes-par-le-sommet", "reflexion", "longueurs"]
+% provenance: "own"
+% batch: "2026-12-04-revision-7eme"
+% Exercice d'un devoir de révision 7ème (statement + \axsol + solution). XeLaTeX + axiomath.sty.
+\documentclass[12pt,a4paper]{article}
+\usepackage[level=7b,color=0F766E]{axiomath}
+\newcommand{\cm}{\,\mathrm{cm}}
+\newcommand{\pgcd}{ق.م.أ}
+\newcommand{\ppcm}{م.م.أ}
+\axsetup{title={التناظر المحوري}, corrige}
+
+\begin{document}
+
+\begin{corr}[title={قانون الانعكاس}, stars=4, pts=4, source={Axiomaths}]
+$(\Delta)$ مستقيم، و $A$ و $B$ نقطتان في نفس الجهة من $(\Delta)$. $A'$ مناظرة $A$ بالنسبة إلى $(\Delta)$ ، والمستقيم $(A'B)$ يقطع $(\Delta)$ في $M$. $[Mu)$ و $[Mv)$ نصفا المستقيم $(\Delta)$ اللذان أصلهما $M$ (كما في الشكل).
+\begin{center}
+\begin{tikzpicture}[scale=0.6]
+  \draw[thick] (-1,0)--(9.5,0) node[right] {$\Delta$};
+  \draw (1,2)--(3,0)--(7,4);
+  \draw[dashed] (3,0)--(1,-2); \draw[dashed] (1,2)--(1,-2);
+  \fill (1,2) circle (2.5pt) node[left] {$A$};
+  \fill (7,4) circle (2.5pt) node[right] {$B$};
+  \fill (1,-2) circle (2.5pt) node[left] {$A'$};
+  \fill (3,0) circle (2.5pt) node[below right] {$M$};
+  \node at (-0.6,0.35) {$u$}; \node at (8.8,0.35) {$v$};
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}
+  \item بين أن $MA=MA'$.
+  \item بين أن $\widehat{AMu}=\widehat{A'Mu}$.
+  \item بين أن $\widehat{A'Mu}=\widehat{BMv}$ ، ثم استنتج أن $\widehat{AMu}=\widehat{BMv}$. [استعمل زاويتين متقابلتين بالرأس]
+  \item بين أن $MA+MB=A'B$.
+\end{enumerate}
+\axsol
+\begin{prop}[ماذا يحفظ التناظر المحوري ؟]
+\ib{الأطوال} و \ib{قيس الزوايا} ؛ وكل نقطة من المحور \ib{مناظرة نفسها}. و $A'$ مناظرة $A$ معناه : \ib{$(\Delta)$ هو محور $[AA']$}.
+\end{prop}
+\begin{enumerate}[itemsep=14pt]
+  \item $M\in(\Delta)$ و $(\Delta)$ هو محور $[AA']$ ، وكل نقطة من محور قطعة متساوية البعد عن طرفيها : \ib{$MA=MA'$}.
+
+  (أو : $M$ مناظرة نفسها و $A'$ مناظرة $A$ ، فالقطعة $[MA']$ مناظرة $[MA]$.)
+
+  \item $M$ و $u$ على المحور فهما مناظرتا نفسيهما، و $A'$ مناظرة $A$ : الزاوية $\widehat{A'Mu}$ مناظرة الزاوية $\widehat{AMu}$ ، والتناظر يحفظ قيس الزوايا :
+  \[\ib{$\widehat{AMu}=\widehat{A'Mu}$}\]
+
+  \item\leavevmode
+  \begin{prop}[زاويتان متقابلتان بالرأس]
+  زاويتان متقابلتان بالرأس \ib{متقايستان}.
+  \end{prop}
+  $A'$ و $M$ و $B$ على استقامة واحدة ($M$ بينهما)، و $u$ و $M$ و $v$ على استقامة واحدة : $\widehat{A'Mu}$ و $\widehat{BMv}$ متقابلتان بالرأس، إذن \ib{$\widehat{A'Mu}=\widehat{BMv}$}.
+
+  ومع السؤال 2 :
+  \[\ib{$\widehat{AMu}=\widehat{BMv}$}\]
+  (الشعاع الضوئي الذي ينطلق من $A$ وينعكس على المرآة $(\Delta)$ في $M$ يمرّ من $B$.)
+
+  \item $M$ تنتمي إلى القطعة $[A'B]$ ، إذن $A'B=A'M+MB$. ومن السؤال 1 : $A'M=AM$. إذن :
+  \[\ib{$MA+MB=A'B$}\]
+\end{enumerate}
+\textbf{الفكرة :} التناظر يحوّل الطريق المنكسر $A\to M\to B$ إلى الطريق المستقيم $A'\to M\to B$ له نفس الطول.
+\quad \textbf{انتبه :} في السؤال 2 لا يكفي القيس على الرسم : نستعمل أن التناظر يحفظ قيس الزوايا.
+\end{corr}
+
+\end{document}
