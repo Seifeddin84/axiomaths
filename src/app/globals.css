@@ -838,3 +838,6 @@ p.wiki-proof { font-style: italic; color: #6b7280; }
 @media (max-width: 480px) {
   .blog-content .katex-display { font-size: 0.95em; }
 }
+
+/* live widgets embedded in lessons / blog posts as HTML tags (see SieveAnimation) */
+ax-sieve { display: block; }

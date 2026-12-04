@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { getAllExercises } from '@/lib/fileReader';
+import { getAllLessons } from '@/lib/lessonReader';
 
 const LEVEL_DISPLAY: Record<string, string> = {
   '7eme': '7ème',
@@ -51,14 +52,15 @@ export default async function CollegeLevelPage({
     normalize(ex.level) === normalize(level)
   );
 
-  // Get unique chapters
-  const uniqueChapters = Array.from(
-    new Set(
-      levelExercises
-        .map(ex => ex.chapter)
-        .filter((chapter): chapter is string => Boolean(chapter))
-    )
-  ).sort();
+  // Get unique chapters (chapters that have a lesson but no exercise yet are listed too, as in /lycee)
+  const exerciseChapters = levelExercises
+    .map(ex => ex.chapter)
+    .filter((chapter): chapter is string => Boolean(chapter));
+  const lessonChapters = getAllLessons()
+    .filter(l => l.school === 'college' && normalize(l.level) === normalize(level))
+    .map(l => l.chapter)
+    .filter(c => !exerciseChapters.some(ec => normalize(ec) === normalize(c)));
+  const uniqueChapters = Array.from(new Set([...exerciseChapters, ...lessonChapters])).sort();
 
   return (
     <div className="max-w-7xl mx-auto px-6 py-16">

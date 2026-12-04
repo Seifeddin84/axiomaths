@@ -1,8 +1,10 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import 'katex/dist/katex.min.css';
 import CloseLessonButton from '@/components/CloseLessonButton';
+import SieveAnimation from '@/components/SieveAnimation';
 
 const STRINGS = {
   fr: {
@@ -68,6 +70,12 @@ export default function LessonAccordion({ slug, title, summary, readTime, source
   const contentRef = useRef<HTMLDivElement>(null);
   const [html, setHtml] = useState<string | null>(null);
   const [failed, setFailed] = useState(false);
+  // live widgets written in the lesson markdown as HTML tags (`<ax-sieve n="100" cols="10">`):
+  // the lesson body is static HTML, so React renders them into those tags through portals
+  const [widgets, setWidgets] = useState<HTMLElement[]>([]);
+  // React 19 rewrites innerHTML whenever the `dangerouslySetInnerHTML` object changes identity, which would
+  // replace the widget tags (and the katex--wide marks) on every re-render: keep one object per lesson body.
+  const body = useMemo(() => (html === null ? null : { __html: html }), [html]);
 
   const load = useCallback(async () => {
     if (started.current) return;
@@ -105,6 +113,11 @@ export default function LessonAccordion({ slug, title, summary, readTime, source
     window.addEventListener('resize', mark);
     return () => window.removeEventListener('resize', mark);
   }, [html, rtl]);
+
+  useEffect(() => {
+    if (html === null || !contentRef.current) return;
+    setWidgets(Array.from(contentRef.current.querySelectorAll<HTMLElement>('ax-sieve')));
+  }, [html]);
 
   // a link such as …/polynômes#cours-<slug> opens the card straight away
   useEffect(() => {
@@ -217,7 +230,14 @@ export default function LessonAccordion({ slug, title, summary, readTime, source
                 </nav>
               )}
 
-              <div ref={contentRef} className="lesson-content" lang={lang} dir={rtl ? 'rtl' : 'ltr'} dangerouslySetInnerHTML={{ __html: html }} />
+              <div ref={contentRef} className="lesson-content" lang={lang} dir={rtl ? 'rtl' : 'ltr'} dangerouslySetInnerHTML={body ?? undefined} />
+              {widgets.map((el, i) =>
+                createPortal(
+                  <SieveAnimation n={el.getAttribute('n') ?? undefined} cols={el.getAttribute('cols') ?? undefined} lang={lang} />,
+                  el,
+                  `sieve-${i}`
+                )
+              )}
 
               <div className="mt-12 pt-6 border-t-2 border-gray-200 dark:border-gray-700 flex items-center justify-between gap-4 flex-wrap">
                 {source ? (
