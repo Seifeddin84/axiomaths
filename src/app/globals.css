@@ -2,6 +2,9 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Base text size 17px instead of 16px (2026-12-04): every rem-based size grows by 6 %, for pupils on phones. */
+html { font-size: 106.25%; }
+
 /* ========================================
    KATEX FONT CUSTOMIZATION
    ======================================== */
