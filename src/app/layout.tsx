@@ -1,10 +1,12 @@
 import './globals.css';
+import './themes.css';
 import { ReactNode } from 'react';
 import Navbar from '@/components/Navbar';
 import LayoutShell from '@/components/LayoutShell';
 import { ExerciseBasketProvider } from '@/context/ExerciseBasketContext';
 import { ThemeProvider } from '@/context/ThemeContext';
 import { getNavTree } from '@/lib/navTree';
+import { THEME_BOOT_SCRIPT, DEFAULT_THEME, DEFAULT_THEME_FONTS } from '@/lib/siteThemes';
 
 export const metadata = {
   title: 'Axiomaths - Exercices de mathématiques',
@@ -14,8 +16,10 @@ export const metadata = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   const navTree = getNavTree();
   return (
-    <html lang="fr" suppressHydrationWarning>
+    <html lang="fr" data-ax-theme={DEFAULT_THEME} suppressHydrationWarning>
       <head>
+        {/* Applies a test theme (see src/lib/siteThemes.ts) before the first paint. */}
+        <script dangerouslySetInnerHTML={{ __html: THEME_BOOT_SCRIPT }} />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
@@ -26,6 +30,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600;700&display=swap"
           rel="stylesheet"
         />
+        {/* fonts of the default theme, loaded with the page (the boot script reuses this link) */}
+        <link href={DEFAULT_THEME_FONTS} rel="stylesheet" data-ax-fonts={DEFAULT_THEME_FONTS} />
         <link
           href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap"
           rel="stylesheet"

@@ -224,6 +224,8 @@ def fix_ib_in_math(content: str) -> str:
 
 
 def clean_math(content: str) -> str:
+    # axiomath.sty's \vect{AB} is \overrightarrow{AB}; KaTeX does not know \vect (2026-12-04, Translations batch)
+    content = re.sub(r"\\vect(?![a-zA-Z])", r"\\overrightarrow", content)
     content = re.sub(r"\\(label|tag)\{[^}]*\}", "", content)
     content = re.sub(r"\\(nonumber|notag)\b", "", content)
     return fix_ib_in_math(content).strip()

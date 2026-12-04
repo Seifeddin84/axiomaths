@@ -219,6 +219,9 @@ average pupil**: detailed, clean, nothing skipped.
   visually before committing.
 - Style: old-textbook, pure black on white, **including graph theory and geometry**. Colour only when it
   clearly helps understanding or use, and then sharp colours (see the lessons log, 2026-11-13).
+- **Mir-book look** (2026-11-27): thin uniform black lines, dashed construction lines, italic Computer Modern labels,
+  thin axes with small arrowheads, "Fig. n" caption under the figure. Full rule + matplotlib/TikZ presets:
+  `.claude/skills/axiomath-design/SKILL.md` §4b.
 
 ## 7. Extraction from photos — rules
 
@@ -254,6 +257,7 @@ average pupil**: detailed, clean, nothing skipped.
 | `create_exercise.py` | legacy interactive generator — outdated naming/sections, don't use |
 | `scripts/classroom_post.py` | posts `inbox/classroom/*/*/post.yaml` to Google Classroom as drafts (`--check` validates; run by `.github/workflows/classroom.yml` on merge) |
 | `latex/axiomath.sty` | Seifeddine's handout package v2.3 (xelatex); option `mir` = Mir rendering for lycée pilote (`latex/MIR_MODE.md`, examples in `latex/examples/`, font in `latex/fonts/literaturnaya/`); `axiomath-mir.sty` is an alias |
+| `.claude/skills/axiomath-design/` | design system + UI audit checklist — read it before any change to `src/` UI, CSS or Tailwind |
 
 ## 9b. Wiki des mathématiciens (`mathematicians/*.md`, page `/resources/mathematicians`)
 
@@ -269,7 +273,7 @@ average pupil**: detailed, clean, nothing skipped.
 
 ## 10. Known quirks
 
-- UIDs run 1–439 with no gap; #70 and #74 are `.mdx`.
+- UIDs run 1–452 with no gap (2026-12-04); #70 and #74 are `.mdx`.
 - Collège 9ème files #62–66 have `section: "التاسعة أساسي"` (harmless; validator ignores collège sections).
 
 ## 11. Inbox hand-off from `_maths_tutoring`
@@ -355,6 +359,10 @@ Workflow for a batch (Seifeddine says "new batch", or `git ls-remote --heads ori
   as `defi: true` (frontmatter, parser, card/table views, converter, `inbox/README.md`). A dedicated `/defis` page across
   levels is a possible second step, not built yet. Lesson: check each generated figure for label collisions (Simson
   figure #383 had two feet sitting on vertices; P was moved by search over the circle).
+- 2026-12-04: inbox batches 2ème Translations (M. Sofiene Chtioui, #440–442) and 7ème التناظر المحوري (#443–452).
+  The tutoring `.tex` used `\vect{AB}` (from `axiomath.sty`), which KaTeX does not know: the converter now maps it to
+  `\overrightarrow`. The three leftover 3ème files in `inbox/tex/3eme/` were skipped on purpose in November (a near-duplicate
+  statistics exercise, two clones of the papillon/Morley series): leave them out of conversions.
 - 2026-11-22: Bac 2001 session principale (scan sans couche texte, lu page par page) : sujet ajouté dans `public/bac/2001-principale-maths/`
   (retapé en `axiobac`) et les trois blocs en banque, UIDs 401–403. Le scan imprime « 2 » en exposant à la place de « e » dans
   « a = 1 + e^{iθ} » (Ex. 1, 2°) : lu e^{iθ}, signalé dans `sujet.yaml`. Le problème ne cite pas Wallis mais démontre la

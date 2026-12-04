@@ -101,6 +101,17 @@ Les images vont dans `public/lessons/images/`. On les insère ainsi :
 ![Texte alternatif](/lessons/images/mon-image.svg "Légende affichée sous la figure")
 ```
 
+## Animation : le crible d'Ératosthène
+
+Un crible animé (lecture, pas à pas, vitesse, choix de $n$ et du nombre de colonnes) s'insère comme un bloc HTML, seul sur ses lignes, avec une ligne vide avant et après :
+
+```markdown
+<ax-sieve n="100" cols="10">
+</ax-sieve>
+```
+
+`n` (de 10 à 2000) et `cols` (6, 10 ou 30) sont les valeurs de départ ; le texte suit la langue du cours (`lang: "ar"` → arabe). La même balise marche dans le blog. Il est utilisé dans tous les cours où l'on étudie les nombres premiers (8ème, 9ème, 1ère, 2ème, 3ème Maths, 4ème Maths). Code : `src/components/SieveAnimation.tsx`, logique testable : `src/lib/sieve.ts`.
+
 ## Pièges
 
 - Dans un tableau, ne pas utiliser `|` dans une formule : écrire `\lvert x \rvert` pour une valeur absolue et `\mid` pour « divise ».

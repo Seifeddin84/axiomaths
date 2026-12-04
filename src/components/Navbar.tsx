@@ -2,21 +2,14 @@
 
 import Link from 'next/link';
 import Image from 'next/image';
-import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
+import { useTheme } from '@/context/ThemeContext';
+import ThemeSwitcher from '@/components/ThemeSwitcher';
 
 export default function Navbar() {
-  const [darkMode, setDarkMode] = useState(true);
+  const { theme, toggleTheme: toggleDarkMode } = useTheme();
+  const darkMode = theme === 'dark';
   const router = useRouter();
-
-  useEffect(() => {
-    document.documentElement.classList.add('dark');
-  }, []);
-
-  const toggleDarkMode = () => {
-    setDarkMode(!darkMode);
-    document.documentElement.classList.toggle('dark');
-  };
 
   return (
     <nav className="sticky top-0 z-50 border-b border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900">
@@ -91,6 +84,9 @@ export default function Navbar() {
                 </svg>
               )}
             </button>
+
+            {/* Site theme (colours + fonts), beside the light/dark button */}
+            <ThemeSwitcher />
 
             {/* CTA Button */}
             <Link

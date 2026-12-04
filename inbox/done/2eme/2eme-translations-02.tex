@@ -1,0 +1,145 @@
+% ---
+% uid: ""
+% school: "lycee"
+% level: "2eme"
+% section: ["Sciences", "Informatique"]
+% chapter: "Translations"
+% source: "Série d'exercices — Translations"
+% title: "Triangle équilatéral et translation"
+% professor: "M. Sofiene Chtioui"
+% difficulty: "Moyen"
+% tags: ["translation","barycentre","triangle-equilateral","image-d-une-droite","parallelogramme"]
+% provenance: "adapted"
+% batch: "2026-12-03-translations-2sc-A"
+% ---
+% Exercice 2/3 de la série 2ème Sciences « Barycentre et translations » (série n°7, proposée par Sofiene Chtioui). Compiler avec XeLaTeX + axiomath.sty (+ axiomaths-logo.png).
+\documentclass[12pt,a4paper]{article}
+\usepackage[level=2sc,color=16537E]{axiomath}
+\axsetup{title={Barycentre et translations}, author={Sofiene CHTIOUI}, corrige}
+
+\begin{document}
+
+\begin{corr}[title={Triangle équilatéral et translation}, stars=3]
+Soit $ACD$ un triangle équilatéral.
+\begin{enumerate}
+  \item
+  \begin{enumerate}
+    \item Construire $B=t_{\vect{DA}}(C)$ et $E=B*C$.
+    \item Construire $I$ le barycentre de $(A\,;5)$ et $(B\,;-2)$, et $J$ le barycentre de $(A\,;1)$ et $(C\,;2)$.
+    \item Montrer que $3\vect{AI}+3\vect{AJ}-2\vect{AD}=\vec0$.
+  \end{enumerate}
+  \item Soit $K=I*J$.
+  \begin{enumerate}
+    \item Montrer que $K\in(AD)$.
+    \item Montrer que $(IJ)\parallel(AE)$.
+  \end{enumerate}
+  \item Soit $t$ l'application du plan dans le plan telle que $t(M)=M'$ et $2\vect{AM'}=4\vect{AM}+\vect{MB}+\vect{MC}$.
+  \begin{enumerate}
+    \item Montrer que $t$ est une translation de vecteur $\vect{AE}$.
+    \item Construire $B'=t_{\vect{AE}}(B)$.
+    \item Déterminer $t_{\vect{AE}}\big((AB)\big)$ et $t_{\vect{AE}}\big((IJ)\big)$.
+  \end{enumerate}
+  \item La droite $(B'E)$ coupe $(IJ)$ en $F$.
+  \begin{enumerate}
+    \item Montrer que $t_{\vect{AE}}(I)=F$.
+    \item Montrer que $F$ est le barycentre de $(E\,;5)$ et $(B'\,;-2)$.
+  \end{enumerate}
+\end{enumerate}
+\axsol
+% alt: Le triangle équilatéral ACD, le point B tel que ABCD parallélogramme, les droites (IJ) et (B'E) et le point F.
+\begin{center}
+\begin{tikzpicture}[scale=1.0, font=\small, line cap=round]
+  \coordinate (A) at (0,0);        \coordinate (C) at (3,0);
+  \coordinate (D) at (1.5,2.598);  \coordinate (B) at (1.5,-2.598);
+  \coordinate (E) at (2.25,-1.299);\coordinate (I) at (-1,1.732);
+  \coordinate (J) at (2,0);        \coordinate (K) at (0.5,0.866);
+  \coordinate (Bp) at (3.75,-3.897); \coordinate (F) at (1.25,0.433);
+  \draw[thick] (A)--(C)--(D)--cycle;
+  \draw (A)--(B)--(C);
+  \draw[dashed] (I)--(A) (A)--(D);
+  \draw ($(I)!-0.15!(J)$)--($(I)!1.3!(J)$) node[right] {$(IJ)$};
+  \draw ($(Bp)!-0.1!(F)$)--($(Bp)!1.25!(F)$);
+  \draw[axmain, thick, -latex] (D)--(A);
+  \draw[axmain, thick, -latex] (C)--(B);
+  \draw[axmain, thick, -latex] (A)--(E);
+  \draw[axmain, thick, -latex] (B)--(Bp);
+  \draw[axmain, thick, -latex] (I)--(F);
+  \foreach \p/\n/\pos in {A/A/left, B/B/left, C/C/right, D/D/above, E/E/right,
+      I/I/below left, J/J/below right, K/K/above left, F/F/above, Bp/B'/above right}
+    \fill (\p) circle (1.6pt) node[\pos] {$\n$};
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}[itemsep=14pt]
+  \item
+  \begin{enumerate}[itemsep=10pt]
+    \item $B=t_{\vect{DA}}(C)$ $\iff$ $\vect{CB}=\vect{DA}$. Donc $\vect{AB}=\vect{AC}+\vect{CB}=\vect{AC}-\vect{AD}=\vect{DC}$ :
+    \[\ib{$\vect{AB}=\vect{DC}$}\qquad\text{donc }ABCD\text{ est un parallélogramme.}\]
+    $E$ est le milieu de $[BC]$.
+
+    \item\leavevmode
+    \begin{prop}[Position du barycentre de deux points]
+    $G$ barycentre de $(A,\alpha)$, $(B,\beta)$, $\alpha+\beta\neq0$ : \ib{$\vect{AG}=\dfrac{\beta}{\alpha+\beta}\,\vect{AB}$}.
+    \end{prop}
+    \[\vect{AI}=\dfrac{-2}{3}\vect{AB}\qquad\qquad\vect{AJ}=\dfrac23\vect{AC}\]
+
+    \item On remplace :
+    \[3\vect{AI}+3\vect{AJ}-2\vect{AD}=-2\vect{AB}+2\vect{AC}-2\vect{AD}=2\left(\vect{BA}+\vect{AC}\right)-2\vect{AD}=2\vect{BC}-2\vect{AD}\]
+    Or $\vect{BC}=\vect{AD}$ (parallélogramme), donc
+    \[\ib{$3\vect{AI}+3\vect{AJ}-2\vect{AD}=\vec0$}\]
+  \end{enumerate}
+
+  \item
+  \begin{enumerate}[itemsep=10pt]
+    \item $K$ milieu de $[IJ]$ : $\vect{AK}=\dfrac12\left(\vect{AI}+\vect{AJ}\right)$. D'après 1)c), $\vect{AI}+\vect{AJ}=\dfrac23\vect{AD}$, donc
+    \[\vect{AK}=\dfrac13\vect{AD}\]
+    $\vect{AK}$ et $\vect{AD}$ sont colinéaires : \ib{$K\in(AD)$}.
+
+    \item $E$ milieu de $[BC]$ : $\vect{AB}+\vect{AC}=2\vect{AE}$.
+    \[\vect{IJ}=\vect{IA}+\vect{AJ}=\dfrac23\vect{AB}+\dfrac23\vect{AC}=\dfrac43\vect{AE}\]
+    Donc \ib{$(IJ)\parallel(AE)$}.
+  \end{enumerate}
+
+  \item
+  \begin{enumerate}[itemsep=10pt]
+    \item Chasles : $\vect{MB}=\vect{MA}+\vect{AB}$ et $\vect{MC}=\vect{MA}+\vect{AC}$.
+    \[4\vect{AM}+\vect{MB}+\vect{MC}=2\vect{AM}+\vect{AB}+\vect{AC}=2\vect{AM}+2\vect{AE}\]
+    Donc $\vect{AM'}=\vect{AM}+\vect{AE}$, soit \ib{$\vect{MM'}=\vect{AE}$} pour tout $M$ : $t=t_{\vect{AE}}$.
+
+    \item $B'$ vérifie $\vect{BB'}=\vect{AE}$ : $ABB'E$ est un parallélogramme.
+
+    \item\leavevmode
+    \begin{prop}[Image d'une droite]
+    L'image de la droite $(MN)$ par une translation est la droite $(M'N')$, \ib{parallèle à $(MN)$}. Si le vecteur de la translation dirige la droite, elle est globalement invariante.
+    \end{prop}
+    $t(A)=E$ et $t(B)=B'$ :
+    \[\ib{$t_{\vect{AE}}\big((AB)\big)=(EB')$}\]
+    D'après 2)b), $\vect{AE}$ dirige $(IJ)$ :
+    \[\ib{$t_{\vect{AE}}\big((IJ)\big)=(IJ)$}\]
+  \end{enumerate}
+
+  \item
+  \begin{enumerate}[itemsep=10pt]
+    \item $I\in(AB)$ (car $\vect{AI}=-\dfrac23\vect{AB}$) et $I\in(IJ)$.
+
+    Donc $t(I)\in t\big((AB)\big)=(EB')$ et $t(I)\in t\big((IJ)\big)=(IJ)$.
+
+    Les droites $(EB')$ (parallèle à $(AB)$) et $(IJ)$ (parallèle à $(AE)$) ne sont pas parallèles ; leur point commun est $F$ :
+    \[\ib{$t_{\vect{AE}}(I)=F$}\]
+
+    \item\leavevmode
+    \begin{prop}[Translation et vecteurs]
+    Si $t(M)=M'$ et $t(N)=N'$, alors \ib{$\vect{M'N'}=\vect{MN}$}.
+    \end{prop}
+    $t$ envoie $I\mapsto F$, $A\mapsto E$, $B\mapsto B'$ : $\vect{FE}=\vect{IA}$ et $\vect{FB'}=\vect{IB}$.
+
+    $I$ est le barycentre de $(A,5)$, $(B,-2)$ : $5\vect{IA}-2\vect{IB}=\vec0$. Donc
+    \[5\vect{FE}-2\vect{FB'}=5\vect{IA}-2\vect{IB}=\vec0\qquad(5-2=3\neq0)\]
+    \ib{$F$ est le barycentre de $(E\,;5)$ et $(B'\,;-2)$.}
+  \end{enumerate}
+\end{enumerate}
+\textbf{Idée :} un point d'intersection se transporte par la translation : l'image de $(AB)\cap(IJ)$ est $t\big((AB)\big)\cap t\big((IJ)\big)$.
+
+\textbf{Piège :} l'hypothèse « équilatéral » ne sert qu'à la figure ; tout repose sur le parallélogramme $ABCD$ obtenu en 1)a).
+\end{corr}
+
+\end{document}
