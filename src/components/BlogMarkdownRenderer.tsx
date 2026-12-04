@@ -5,7 +5,14 @@ import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
 import remarkGfm from 'remark-gfm';
 import rehypeRaw from 'rehype-raw';
+import type { Components } from 'react-markdown';
 import 'katex/dist/katex.min.css';
+import SieveAnimation from '@/components/SieveAnimation';
+
+// live widgets written in the post as HTML tags (`<ax-sieve n="100" cols="10">`, see SieveAnimation)
+const widgets = {
+  'ax-sieve': ({ n, cols }: { n?: string; cols?: string }) => <SieveAnimation n={n} cols={cols} lang="fr" />,
+} as unknown as Components;
 
 interface BlogMarkdownRendererProps {
   content: string;
@@ -122,6 +129,7 @@ export default function BlogMarkdownRenderer({ content }: BlogMarkdownRendererPr
           hr: ({ ...props }) => (
             <hr className="my-8 border-t-2 border-gray-200 dark:border-gray-700" {...props} />
           ),
+          ...widgets,
         }}
       >
         {content}
