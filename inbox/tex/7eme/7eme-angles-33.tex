@@ -1,0 +1,68 @@
+% uid: ""
+% school: "college"
+% level: "7eme"
+% chapter: "الزوايا"
+% chapter_slug: "angles"
+% title: "زاوية قائمة ومنصفها"
+% difficulty: "Facile"
+% points: 6
+% tags: ["angles-adjacents", "perpendicularite", "bissectrice", "angles-supplementaires"]
+% provenance: "own"
+% batch: "2026-12-04-revision-7eme-facile-3"
+% Exercice d'un devoir de révision 7ème (statement + \axsol + solution). XeLaTeX + axiomath.sty. Devoir facile (élèves faibles).
+\documentclass[12pt,a4paper]{article}
+\usepackage[level=7b,color=0F766E]{axiomath}
+\newcommand{\cm}{\,\mathrm{cm}}
+\newcommand{\pgcd}{ق.م.أ}
+\newcommand{\ppcm}{م.م.أ}
+\axsetup{title={الزوايا}, corrige}
+
+\begin{document}
+
+\begin{corr}[title={زاوية قائمة ومنصفها}, stars=2, pts=6, source={Axiomaths}]
+في الشكل، $\widehat{xOy}=130^\circ$ و $[Oz)$ بين $[Ox)$ و $[Oy)$ حيث $\widehat{xOz}=40^\circ$. $[Ot)$ منصف الزاوية $\widehat{zOy}$ ، و $[Ox')$ نصف المستقيم المقابل لـ $[Ox)$.
+\begin{center}
+\begin{tikzpicture}[scale=0.75]
+  \draw[thick] (-5,0) node[left] {$x'$}--(5,0) node[right] {$x$};
+  \draw[thick] (0,0)--(-2.893,3.447) node[above left] {$y$};
+  \draw[thick] (0,0)--(3.447,2.893) node[above right] {$z$};
+  \draw (0,0)--(0.392,4.484) node[above] {$t$};
+  \draw (1,0) arc (0:40:1); \node at (20:1.5) {\small $40^\circ$};
+  \fill (0,0) circle (2pt) node[below] {$O$};
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}
+  \item احسب $\widehat{zOy}$.
+  \item استنتج أن $(Oz)\perp(Oy)$.
+  \item احسب $\widehat{zOt}$ و $\widehat{tOy}$.
+  \item احسب $\widehat{xOt}$.
+  \item احسب $\widehat{yOx'}$ ثم $\widehat{x'Ot}$.
+\end{enumerate}
+\axsol
+\begin{enumerate}[itemsep=14pt]
+  \item\leavevmode
+  \begin{prop}[زاويتان متجاورتان]
+  إذا كان $[Oz)$ بين $[Ox)$ و $[Oy)$ فإن \ib{$\widehat{xOy}=\widehat{xOz}+\widehat{zOy}$}.
+  \end{prop}
+  \[\widehat{zOy}=130^\circ-40^\circ=\ib{$90^\circ$}\]
+
+  \item الزاوية $\widehat{zOy}$ قائمة، إذن \ib{$(Oz)\perp(Oy)$}.
+
+  \item $[Ot)$ منصف $\widehat{zOy}$ ، فهو يقسمها إلى زاويتين متقايستين :
+  \[\widehat{zOt}=\widehat{tOy}=\dfrac{90^\circ}{2}=\ib{$45^\circ$}\]
+
+  \item $[Oz)$ بين $[Ox)$ و $[Ot)$ :
+  \[\widehat{xOt}=\widehat{xOz}+\widehat{zOt}=40^\circ+45^\circ=\ib{$85^\circ$}\]
+
+  \item\leavevmode
+  \begin{prop}[زاويتان متكاملتان]
+  $x$ و $O$ و $x'$ على استقامة واحدة : لكل نصف مستقيم $[Om)$ ، \ib{$\widehat{xOm}+\widehat{mOx'}=180^\circ$}.
+  \end{prop}
+  \[\widehat{yOx'}=180^\circ-130^\circ=\ib{$50^\circ$}\]
+  \[\widehat{x'Ot}=180^\circ-85^\circ=\ib{$95^\circ$}\]
+  تحقق : $\widehat{x'Oy}+\widehat{yOt}=50^\circ+45^\circ=95^\circ$ $\checkmark$.
+\end{enumerate}
+\textbf{الفكرة :} كل زاوية تُحسب بجمع أو طرح زوايا متجاورة، أو بالطرح من $180^\circ$. \quad \textbf{انتبه :} نصف المنصف هو نصف الزاوية التي ينصفها ($90^\circ$) وليس نصف $\widehat{xOy}$.
+\end{corr}
+
+\end{document}

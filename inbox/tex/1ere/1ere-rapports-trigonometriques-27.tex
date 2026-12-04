@@ -1,0 +1,69 @@
+% uid: ""
+% school: "lycee"
+% level: "1ere"
+% chapter: "Rapports Trigonométriques d'un Angle Aigu et Relations Métriques dans un Triangle Rectangle"
+% title: "Synthèse : formules trigonométriques avec tan x = 2"
+% difficulty: "Moyen"
+% tags: ["trigonometrie", "formules", "angle-aigu", "pilote"]
+% provenance: "own"
+% batch: "2026-12-04-revision-1ere-pilote"
+% audience: "pilote"
+% Exercice d'un devoir de révision 1ère lycée pilote (corrigé détaillé, thème régulier). XeLaTeX + axiomath.sty.
+\documentclass[12pt,a4paper]{article}
+\usepackage[level=1,color=2563EB]{axiomath}
+\axsetup{title={Rapports trigonométriques d'un angle aigu et Relations métriques dans un triangle rectangle}, corrige}
+
+\begin{document}
+
+\begin{corr}[title={Synthèse : formules trigonométriques}, stars=3, pts=4.5, source={Axiomaths}]
+Soit $x$ un angle aigu.
+\begin{enumerate}
+  \item Démontrer que $1+\dfrac{1}{\tan^2x}=\dfrac{1}{\sin^2x}$.
+  \item Démontrer que $(\sin x+\cos x)\Big(\tan x+\dfrac{1}{\tan x}\Big)=\dfrac{1}{\sin x}+\dfrac{1}{\cos x}$.
+  \item Démontrer que $\tan^2x-\sin^2x=\tan^2x\cdot\sin^2x$.
+  \item On suppose que $\tan x=2$.
+  \begin{enumerate}
+    \item En utilisant 1), calculer $\sin x$, puis $\cos x$.
+    \item En déduire la valeur de $\dfrac{1}{\sin x}+\dfrac{1}{\cos x}$ et celle de $\tan^2x-\sin^2x$.
+  \end{enumerate}
+\end{enumerate}
+\axsol
+\begin{prop}[Relations fondamentales]
+Pour tout angle aigu $x$ : \ib{$\sin^2x+\cos^2x=1$} \quad et \quad \ib{$\tan x=\dfrac{\sin x}{\cos x}$}.
+\end{prop}
+\begin{enumerate}[itemsep=14pt]
+  \item $\dfrac{1}{\tan x}=\dfrac{\cos x}{\sin x}$, donc :
+  \[1+\dfrac{1}{\tan^2x}=1+\dfrac{\cos^2x}{\sin^2x}=\dfrac{\sin^2x+\cos^2x}{\sin^2x}=\ib{$\dfrac{1}{\sin^2x}$}\]
+
+  \item On simplifie d'abord la deuxième parenthèse :
+  \[\tan x+\dfrac{1}{\tan x}=\dfrac{\sin x}{\cos x}+\dfrac{\cos x}{\sin x}=\dfrac{\sin^2x+\cos^2x}{\sin x\cos x}=\dfrac{1}{\sin x\cos x}\]
+  Donc :
+  \[(\sin x+\cos x)\Big(\tan x+\dfrac{1}{\tan x}\Big)=\dfrac{\sin x+\cos x}{\sin x\cos x}=\dfrac{\sin x}{\sin x\cos x}+\dfrac{\cos x}{\sin x\cos x}\]
+  \[=\ib{$\dfrac{1}{\cos x}+\dfrac{1}{\sin x}$}\]
+
+  \item On factorise par $\sin^2x$ :
+  \[\tan^2x-\sin^2x=\dfrac{\sin^2x}{\cos^2x}-\sin^2x=\sin^2x\cdot\dfrac{1-\cos^2x}{\cos^2x}\]
+  Or $1-\cos^2x=\sin^2x$ :
+  \[\tan^2x-\sin^2x=\sin^2x\cdot\dfrac{\sin^2x}{\cos^2x}=\ib{$\tan^2x\cdot\sin^2x$}\]
+
+  \item
+  \begin{enumerate}[itemsep=10pt]
+    \item D'après 1) avec $\tan x=2$ :
+    \[\dfrac{1}{\sin^2x}=1+\dfrac14=\dfrac54\qquad\text{donc}\qquad\sin^2x=\dfrac45\]
+    $x$ est aigu, donc $\sin x>0$ :
+    \[\sin x=\dfrac{2}{\sqrt5}=\ib{$\dfrac{2\sqrt5}{5}$}\]
+    Puis $\cos x=\dfrac{\sin x}{\tan x}$ :
+    \[\cos x=\dfrac{2\sqrt5}{5}\times\dfrac12=\ib{$\dfrac{\sqrt5}{5}$}\]
+
+    \item D'après 2), avec $\sin x+\cos x=\dfrac{3\sqrt5}{5}$ et $\tan x+\dfrac1{\tan x}=2+\dfrac12=\dfrac52$ :
+    \[\dfrac{1}{\sin x}+\dfrac{1}{\cos x}=\dfrac{3\sqrt5}{5}\times\dfrac52=\ib{$\dfrac{3\sqrt5}{2}$}\]
+    D'après 3) :
+    \[\tan^2x-\sin^2x=\tan^2x\cdot\sin^2x=4\times\dfrac45=\ib{$\dfrac{16}{5}$}\]
+    Contrôle direct : $\tan^2x-\sin^2x=4-\dfrac45=\dfrac{16}{5}$.
+  \end{enumerate}
+\end{enumerate}
+\textbf{Idée :} chaque formule se démontre en tout écrivant avec $\sin x$ et $\cos x$, puis en utilisant $\sin^2x+\cos^2x=1$.
+\quad \textbf{Piège :} écrire $\sin x=\pm\dfrac{2\sqrt5}{5}$ : l'angle est aigu, le sinus est positif.
+\end{corr}
+
+\end{document}

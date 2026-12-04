@@ -1,0 +1,100 @@
+% uid: ""
+% school: "college"
+% level: "7eme"
+% chapter: "الأعداد الصحيحة الطبيعية"
+% chapter_slug: "nombres-entiers-naturels"
+% title: "من التفكيك إلى القواسم : a² و a×b و b³"
+% difficulty: "Facile"
+% points: 6
+% tags: ["decomposition", "puissances", "diviseurs", "table-de-pythagore", "carre-parfait"]
+% provenance: "own"
+% batch: "2026-12-04-revision-7eme"
+% Exercice d'un devoir de révision 7ème (statement + \axsol + solution). XeLaTeX + axiomath.sty.
+\documentclass[12pt,a4paper]{article}
+\usepackage[level=7b,color=0F766E]{axiomath}
+\newcommand{\cm}{\,\mathrm{cm}}
+\newcommand{\pgcd}{ق.م.أ}
+\newcommand{\ppcm}{م.م.أ}
+\axsetup{title={الأعداد الصحيحة الطبيعية}, corrige}
+
+\begin{document}
+
+\begin{corr}[title={من التفكيك إلى القواسم}, stars=2, pts=6, source={Axiomaths}]
+نعتبر العددين $a=2^3\times5$ و $b=2^2\times5^2$.
+\begin{enumerate}
+  \item احسب $a$ و $b$.
+  \item
+  \begin{enumerate}
+    \item دون حساب، اكتب على شكل جذاء عوامل أولية الأعداد $a^2$ و $a\times b$ و $b^3$.
+    \item دون حساب $a\times b$ ، بين أنه يقبل القسمة على $16$ وعلى $125$ ، وأنه لا يقبل القسمة على $3$.
+  \end{enumerate}
+  \item باستعمال جدول فيثاغور، اكتب قائمة قواسم $a$ ثم قائمة قواسم $b$ ، وحدّد عدد قواسم كل منهما.
+  \item استنتج \pgcd\,$(a\,;b)$ ثم أوجد \ppcm\,$(a\,;b)$ مكتوبين على شكل جذاء عوامل أولية.
+  \item هل $a\times b$ مربع عدد صحيح طبيعي ؟ أوجد أصغر عدد صحيح طبيعي $k$ بحيث يكون $a\times b\times k$ مربعا، ثم احسب جذره.
+\end{enumerate}
+\axsol
+\begin{enumerate}[itemsep=14pt]
+  \item
+  \[a=2^3\times5=8\times5=\ib{$40$}\qquad\qquad b=2^2\times5^2=4\times25=\ib{$100$}\]
+
+  \item
+  \begin{enumerate}[itemsep=10pt]
+    \item\leavevmode
+    \begin{prop}[قواعد القوى]
+    \ib{$a^m\times a^n=a^{m+n}$} \quad ، \quad \ib{$(a^m)^n=a^{m\times n}$} \quad ، \quad \ib{$(a\times b)^n=a^n\times b^n$}.
+    \end{prop}
+    \[a^2=(2^3)^2\times5^2=\ib{$2^6\times5^2$}\]
+    \[a\times b=2^3\times5\times2^2\times5^2=2^{3+2}\times5^{1+2}=\ib{$2^5\times5^3$}\]
+    \[b^3=(2^2)^3\times(5^2)^3=\ib{$2^6\times5^6$}\]
+
+    \item $16=2^4$ و $125=5^3$. في $a\times b=2^5\times5^3$ نجد العامل $2$ خمس مرات (أكثر من $4$) والعامل $5$ ثلاث مرات :
+    \[a\times b=2^4\times(2\times5^3)\qquad\qquad a\times b=5^3\times2^5\]
+    إذن $a\times b$ \ib{يقبل القسمة على $16$ وعلى $125$}. العامل $3$ لا يظهر في التفكيك، إذن \ib{لا يقبل القسمة على $3$}.
+  \end{enumerate}
+
+  \item\leavevmode
+  \begin{prop}[جدول فيثاغور للقواسم]
+  إذا كان $n=2^p\times5^q$ فإن كل قاسم لـ $n$ هو جذاء \ib{قاسم من $1,2,\dots,2^p$} في \ib{قاسم من $1,5,\dots,5^q$} ؛ عدد القواسم هو \ib{عدد خانات الجدول}.
+  \end{prop}
+  \begin{center}
+  \begin{tabular}{|c|c|c|}
+  \hline
+  $a$ & $\mathbf{1}$ & $\mathbf{5}$ \\ \hline
+  $\mathbf{1}$ & $1$ & $5$ \\ \hline
+  $\mathbf{2}$ & $2$ & $10$ \\ \hline
+  $\mathbf{4}$ & $4$ & $20$ \\ \hline
+  $\mathbf{8}$ & $8$ & $40$ \\ \hline
+  \end{tabular}
+  \qquad\qquad
+  \begin{tabular}{|c|c|c|c|}
+  \hline
+  $b$ & $\mathbf{1}$ & $\mathbf{5}$ & $\mathbf{25}$ \\ \hline
+  $\mathbf{1}$ & $1$ & $5$ & $25$ \\ \hline
+  $\mathbf{2}$ & $2$ & $10$ & $50$ \\ \hline
+  $\mathbf{4}$ & $4$ & $20$ & $100$ \\ \hline
+  \end{tabular}
+  \end{center}
+  قواسم $a=40$ : $1,\ 2,\ 4,\ 5,\ 8,\ 10,\ 20,\ 40$ ، عددها $4\times2=$\ib{$8$}.
+
+  قواسم $b=100$ : $1,\ 2,\ 4,\ 5,\ 10,\ 20,\ 25,\ 50,\ 100$ ، عددها $3\times3=$\ib{$9$}.
+
+  \item\leavevmode
+  \begin{prop}[ق.م.أ و م.م.أ بالتفكيك]
+  \pgcd\ : جذاء العوامل \ib{المشتركة} بأصغر أس. \qquad \ppcm\ : جذاء \ib{كل العوامل} بأكبر أس.
+  \end{prop}
+  \[\text{\pgcd}\,(a\,;b)=2^2\times5^1=\ib{$20$}\qquad\qquad\text{\ppcm}\,(a\,;b)=2^3\times5^2=\ib{$200$}\]
+  تحقق بالقوائم : أكبر قاسم مشترك بين القائمتين هو $20$.
+
+  \item\leavevmode
+  \begin{prop}[مربع عدد]
+  إذا كان $n=2^p\times5^q$ فإن $n^2=2^{2p}\times5^{2q}$ : في تفكيك المربع \ib{كل الأسس زوجية}.
+  \end{prop}
+  $a\times b=2^5\times5^3$ : الأسّان $5$ و $3$ فرديان، إذن \ib{$a\times b$ ليس مربعا}.
+
+  نضرب في $2\times5$ لنجعل الأسين زوجيين (وهذا أصغر ما يمكن) :
+  \[a\times b\times10=2^6\times5^4=(2^3\times5^2)^2=200^2\]
+  إذن \ib{$k=10$} و $a\times b\times k=40\,000$ ، وجذره \ib{$200$}.
+\end{enumerate}
+\end{corr}
+
+\end{document}

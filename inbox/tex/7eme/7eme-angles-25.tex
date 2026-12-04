@@ -1,0 +1,73 @@
+% uid: ""
+% school: "college"
+% level: "7eme"
+% chapter: "الزوايا"
+% chapter_slug: "angles"
+% title: "حساب زوايا واستنتاج التعامد والمنصف"
+% difficulty: "Facile"
+% points: 6
+% tags: ["angles-adjacents", "angles-supplementaires", "perpendicularite", "bissectrice"]
+% provenance: "own"
+% batch: "2026-12-04-revision-7eme-facile-1"
+% Exercice d'un devoir de révision 7ème (statement + \axsol + solution). XeLaTeX + axiomath.sty. Devoir facile (élèves faibles).
+\documentclass[12pt,a4paper]{article}
+\usepackage[level=7b,color=0F766E]{axiomath}
+\newcommand{\cm}{\,\mathrm{cm}}
+\newcommand{\pgcd}{ق.م.أ}
+\newcommand{\ppcm}{م.م.أ}
+\axsetup{title={الزوايا}, corrige}
+
+\begin{document}
+
+\begin{corr}[title={حساب زوايا واستنتاج التعامد والمنصف}, stars=2, pts=6, source={Axiomaths}]
+في الشكل، $x$ و $O$ و $x'$ على استقامة واحدة. $\widehat{xOy}=40^\circ$ و $\widehat{yOz}=50^\circ$ و $\widehat{x'Ot}=45^\circ$.
+\begin{center}
+\begin{tikzpicture}[scale=0.75]
+  \draw[thick] (-5,0) node[left] {$x'$}--(5,0) node[right] {$x$};
+  \draw[thick] (0,0)--(3.83,3.214) node[above right] {$y$};
+  \draw[thick] (0,0)--(0,4.8) node[above] {$z$};
+  \draw[thick] (0,0)--(-3.536,3.536) node[above left] {$t$};
+  \draw (1,0) arc (0:40:1); \node at (20:1.45) {\small $40^\circ$};
+  \draw (40:1.2) arc (40:90:1.2); \node at (65:1.7) {\small $50^\circ$};
+  \draw (-1,0) arc (180:135:1); \node at (157:1.5) {\small $45^\circ$};
+  \fill (0,0) circle (2pt) node[below] {$O$};
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}
+  \item احسب $\widehat{xOz}$.
+  \item استنتج أن المستقيمين $(Oz)$ و $(xx')$ متعامدان.
+  \item احسب $\widehat{zOx'}$.
+  \item احسب $\widehat{zOt}$ ، ثم بين أن $[Ot)$ منصف الزاوية $\widehat{zOx'}$.
+  \item احسب $\widehat{yOx'}$.
+\end{enumerate}
+\axsol
+\begin{enumerate}[itemsep=14pt]
+  \item\leavevmode
+  \begin{prop}[زاويتان متجاورتان]
+  إذا كان $[Oy)$ بين $[Ox)$ و $[Oz)$ فإن \ib{$\widehat{xOz}=\widehat{xOy}+\widehat{yOz}$}.
+  \end{prop}
+  \[\widehat{xOz}=40^\circ+50^\circ=\ib{$90^\circ$}\]
+
+  \item الزاوية $\widehat{xOz}$ قائمة، إذن \ib{$(Oz)\perp(xx')$}.
+
+  \item\leavevmode
+  \begin{prop}[زاويتان متكاملتان]
+  $x$ و $O$ و $x'$ على استقامة واحدة، إذن \ib{$\widehat{xOz}+\widehat{zOx'}=180^\circ$}.
+  \end{prop}
+  \[\widehat{zOx'}=180^\circ-90^\circ=\ib{$90^\circ$}\]
+
+  \item $[Ot)$ بين $[Oz)$ و $[Ox')$ :
+  \[\widehat{zOt}=\widehat{zOx'}-\widehat{x'Ot}=90^\circ-45^\circ=\ib{$45^\circ$}\]
+  \begin{prop}[منصف زاوية]
+  $[Ot)$ منصف الزاوية إذا قسمها إلى \ib{زاويتين متقايستين}.
+  \end{prop}
+  $\widehat{zOt}=\widehat{tOx'}=45^\circ$ ، إذن \ib{$[Ot)$ منصف الزاوية $\widehat{zOx'}$}.
+
+  \item $\widehat{xOy}$ و $\widehat{yOx'}$ متكاملتان :
+  \[\widehat{yOx'}=180^\circ-40^\circ=\ib{$140^\circ$}\]
+  تحقق : $\widehat{yOz}+\widehat{zOx'}=50^\circ+90^\circ=140^\circ$ $\checkmark$.
+\end{enumerate}
+\textbf{الفكرة :} نجمع الزوايا المتجاورة، ونطرح من $180^\circ$ على المستقيم. \quad \textbf{انتبه :} زاوية قيسها $90^\circ$ تعني أن المستقيمين متعامدان، وزاويتان متساويتان تعني أن نصف المستقيم منصف.
+\end{corr}
+
+\end{document}
