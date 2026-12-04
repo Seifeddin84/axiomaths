@@ -7,13 +7,13 @@ import {
   loadFonts,
   THEME_STORAGE_KEY,
   FONT_STORAGE_KEY,
+  DEFAULT_THEME,
   type SiteThemeId,
   type FontPackId,
 } from '@/lib/siteThemes';
 
 // Theme menu in the navbar, beside the light/dark button: colours ("Thème") and fonts ("Police"),
-// chosen independently and stored only in this browser. "Classique" (the current look) is the default:
-// nothing changes for a visitor who never opens the menu.
+// chosen independently and stored only in this browser. A visitor who never opens it gets DEFAULT_THEME.
 
 function readStorage(key: string): string | null {
   try {
@@ -43,9 +43,9 @@ export default function ThemeSwitcher() {
     noop,
     () => {
       const saved = readStorage(THEME_STORAGE_KEY);
-      return saved && SITE_THEMES.some((t) => t.id === saved) ? (saved as SiteThemeId) : 'classic';
+      return saved && SITE_THEMES.some((t) => t.id === saved) ? (saved as SiteThemeId) : DEFAULT_THEME;
     },
-    () => 'classic' as SiteThemeId,
+    () => DEFAULT_THEME,
   );
   const savedFont = useSyncExternalStore(
     noop,
@@ -81,7 +81,7 @@ export default function ThemeSwitcher() {
 
   const applyTheme = (id: SiteThemeId) => {
     setPickedTheme(id);
-    writeStorage(THEME_STORAGE_KEY, id === 'classic' ? null : id);
+    writeStorage(THEME_STORAGE_KEY, id === DEFAULT_THEME ? null : id);
     if (font === 'theme') loadFonts(SITE_THEMES.find((t) => t.id === id)?.fonts ?? null);
     if (id === 'classic') root().removeAttribute('data-ax-theme');
     else root().setAttribute('data-ax-theme', id);
@@ -101,7 +101,7 @@ export default function ThemeSwitcher() {
 
   const resetAll = () => {
     applyFont('theme');
-    applyTheme('classic');
+    applyTheme(DEFAULT_THEME);
   };
 
   return (
@@ -157,7 +157,7 @@ export default function ThemeSwitcher() {
               onClick={resetAll}
               className="text-xs font-semibold text-accent-600 hover:underline dark:text-primary-400"
             >
-              Revenir au thème classique
+              Revenir au thème par défaut
             </button>
             <span className="text-xs text-gray-500 dark:text-gray-400">Gardé sur cet appareil</span>
           </div>

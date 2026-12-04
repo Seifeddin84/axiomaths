@@ -225,18 +225,28 @@
   --ax-primary-200: 226 214 195;  /* #e2d6c3 */
   --ax-primary-300: 205 187 159;  /* #cdbb9f */
   --ax-primary-400: 184 163 127;  /* #b8a37f */
-  --ax-primary-500: 138 117 82;  /* #8a7552 */
+  --ax-primary-500: 133 112 80;  /* #857050 (was #8a7552: white text 4.42 → 4.74, dark-mode buttons) */
   --ax-primary-600: 110 92 64;  /* #6e5c40 */
   --ax-primary-700: 87 72 51;  /* #574833 */
   --ax-primary-800: 63 52 38;  /* #3f3426 */
   --ax-primary-900: 43 36 27;  /* #2b241b */
   --ax-primary-950: 24 20 15;  /* #18140f */
 }
-:root[data-ax-theme="lebosse-vert"] body, :root[data-ax-theme="lebosse-vert"] .font-sans { font-family: 'EB Garamond', 'Tajawal', 'Noto Naskh Arabic', Georgia, serif; }
-:root[data-ax-theme="lebosse-vert"] :is(.lesson-box__header, .lesson-box__tag, .lesson-box__wiki a, .lesson-redaction__label, .lesson-answer > summary, .wiki-version__head, .wiki-proof, .lesson-content th) { font-family: 'EB Garamond', 'Tajawal', 'Noto Naskh Arabic', Georgia, serif; }
 :root[data-ax-theme="lebosse-vert"] :is(h1, h2, h3, .lesson-h2, .lesson-h3) { font-family: 'Playfair Display', 'Tajawal', 'Noto Naskh Arabic', Georgia, serif; font-weight: 700; letter-spacing: 0; }
-:root[data-ax-theme="lebosse-vert"] .exercise-content:not([dir="rtl"]) { font-family: 'EB Garamond', Garamond, Georgia, serif; font-size: 1.1em; }
-:root[data-ax-theme="lebosse-vert"] .lesson-content:not([dir="rtl"]) { font-family: 'EB Garamond', Garamond, Georgia, serif; font-size: 1.1em; }
+/* Default theme: Garamond only for the text pupils read (exercises, lessons), set large enough that its small
+   x-height (0.405 em) matches the sans text around it; buttons, filters and labels keep the sans font. */
+:root[data-ax-theme="lebosse-vert"] .exercise-content:not([dir="rtl"]) { font-family: 'EB Garamond', Garamond, Georgia, serif; font-size: 1.28em; line-height: 1.6; }
+:root[data-ax-theme="lebosse-vert"] .lesson-content:not([dir="rtl"]) { font-family: 'EB Garamond', Garamond, Georgia, serif; font-size: 1.28em; line-height: 1.6; }
+/* KaTeX's x-height (0.43 em) is larger than Garamond's (0.405 em): scale the maths down so letters in formulas
+   match the letters of the text around them (instead of the global 1.05em). */
+:root[data-ax-theme="lebosse-vert"] :is(.exercise-content, .lesson-content):not([dir="rtl"]) .katex { font-size: 0.95em; }
+:root[data-ax-theme="lebosse-vert"] :is(.exercise-content, .lesson-content):not([dir="rtl"]) .katex-display > .katex { font-size: 1.04em; }
+/* « Facile » in olive, so it is not mistaken for the bottle-green buttons */
+:root[data-ax-theme="lebosse-vert"] .ax-diff-facile { border-color: #4d7c0f; color: #3f6212; }
+:root[data-ax-theme="lebosse-vert"].dark .ax-diff-facile { color: #bef264; }
+:root[data-ax-theme="lebosse-vert"] .ax-diff-facile.ax-diff-on { background-color: #4d7c0f; color: #fff; }
+:root[data-ax-theme="lebosse-vert"] .ax-diff-badge.ax-diff-facile { background-color: #ecf3dc; border-color: transparent; }
+:root[data-ax-theme="lebosse-vert"].dark .ax-diff-badge.ax-diff-facile { background-color: rgb(77 124 15 / 0.35); }
 :root[data-ax-theme="lebosse-vert"]:not(.dark) body, :root[data-ax-theme="lebosse-vert"]:not(.dark) .bg-white { background-color: #f7f1e3; }
 :root[data-ax-theme="lebosse-vert"]:not(.dark) .bg-gray-50, :root[data-ax-theme="lebosse-vert"]:not(.dark) .bg-gray-100 { background-color: #efe6d2; }
 :root[data-ax-theme="lebosse-vert"]:not(.dark) [class*="from-green-50"] { background: #f7f1e3; border-color: rgb(var(--ax-primary-300)); }

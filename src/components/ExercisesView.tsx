@@ -10,7 +10,7 @@ interface ExercisesViewProps {
 }
 
 const LEVELS = [
-  { key: 'facile', label: 'Facile', stars: '⭐', on: 'bg-green-600 border-green-600 text-white', off: 'border-green-600 text-green-700 dark:text-green-400 hover:bg-green-50 dark:hover:bg-green-900/30' },
+  { key: 'facile', label: 'Facile', stars: '⭐', on: 'ax-diff-facile ax-diff-on bg-green-600 border-green-600 text-white', off: 'ax-diff-facile border-green-600 text-green-700 dark:text-green-400 hover:bg-green-50 dark:hover:bg-green-900/30' },
   { key: 'moyen', label: 'Moyen', stars: '⭐⭐', on: 'bg-amber-500 border-amber-500 text-white', off: 'border-amber-500 text-amber-700 dark:text-amber-400 hover:bg-amber-50 dark:hover:bg-amber-900/30' },
   { key: 'difficile', label: 'Difficile', stars: '⭐⭐⭐', on: 'bg-red-600 border-red-600 text-white', off: 'border-red-600 text-red-700 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/30' },
 ] as const;
