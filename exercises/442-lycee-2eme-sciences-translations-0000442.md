@@ -4,7 +4,7 @@ school: "lycee"
 level: "2eme"
 section: ["Sciences", "Informatique"]
 chapter: "Translations"
-source: "Série d'exercices — Translations"
+source: "Lycée Ibn Mandhour : Nouvelle Médina"
 title: "Carré, translation et ensemble de points"
 country: "Tunisie"
 year: 2026
