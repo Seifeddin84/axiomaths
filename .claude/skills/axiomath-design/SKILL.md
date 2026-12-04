@@ -60,8 +60,11 @@ or `#0f766e` (5.47).
   a block of the same shape: ramps, then optional fonts, paper, radius, two-ink boxes.
 - A script in `<head>` (`THEME_BOOT_SCRIPT`) sets `data-ax-theme` on `<html>` before the first paint.
   `?theme=<id>` and `?font=<id>` pick for this browser; `?theme=classic` and `?font=theme` reset.
-- The switcher (`ThemeSwitcher.tsx`, a small « Thème » button that opens two selects) appears on Vercel previews and in dev; on the live site only after `?themes=on`
-  (`?themes=off` or × hides it). Pupils never see it, and without a choice everyone gets `classic`.
+- The theme menu (`ThemeSwitcher.tsx`, a palette button in the navbar beside the light/dark button) is open to every visitor
+  (2026-12-04): two selects (Thème, Police) and « Revenir au thème classique ». The choice is stored in this browser only;
+  without a choice everyone gets `classic`.
+- Live widgets (e.g. `SieveAnimation`) take their colours from the theme: `accent-*` for highlights, `bg-white` / `gray-*`
+  for paper and ink (themes repaint `bg-white` with their paper tone), and inherit the text font of the lesson or post.
 - Adding a theme: one ramp pair in `themes.css` + one entry in `SITE_THEMES`. Check contrast first: the theme's
   600 shade on white and 400 shade on `gray-950` must both be ≥ 4.5.
 - Box colours (`.lesson-box--*`) and difficulty colours are semantic: they keep their colours in every theme, except

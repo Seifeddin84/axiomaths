@@ -6,7 +6,6 @@ import LayoutShell from '@/components/LayoutShell';
 import { ExerciseBasketProvider } from '@/context/ExerciseBasketContext';
 import { ThemeProvider } from '@/context/ThemeContext';
 import { getNavTree } from '@/lib/navTree';
-import ThemeSwitcher from '@/components/ThemeSwitcher';
 import { THEME_BOOT_SCRIPT } from '@/lib/siteThemes';
 
 export const metadata = {
@@ -46,7 +45,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
               </LayoutShell>
             </div>
           </ExerciseBasketProvider>
-          <ThemeSwitcher />
         </ThemeProvider>
       </body>
     </html>

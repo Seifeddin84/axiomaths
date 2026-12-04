@@ -4,6 +4,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
+import ThemeSwitcher from '@/components/ThemeSwitcher';
 
 export default function Navbar() {
   const [darkMode, setDarkMode] = useState(true);
@@ -91,6 +92,9 @@ export default function Navbar() {
                 </svg>
               )}
             </button>
+
+            {/* Site theme (colours + fonts), beside the light/dark button */}
+            <ThemeSwitcher />
 
             {/* CTA Button */}
             <Link

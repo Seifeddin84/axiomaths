@@ -13,6 +13,8 @@ import { clampN, columnOf, sieveEvents, SIEVE_MAX_N, SIEVE_MIN_N, type SieveEven
  *
  * `n` (10…2000) and `cols` (6, 10 or 30) are only the starting values: the reader can change both.
  * French or Arabic: the `lang` prop (the lesson card passes its own language).
+ * Colours follow the site theme (src/app/themes.css): `accent-*` for the prime in progress and the cell just
+ * crossed, `bg-white` / `gray-*` for paper and ink; the text font is inherited from the lesson or post.
  */
 
 type Lang = 'fr' | 'ar';
@@ -282,7 +284,7 @@ export default function SieveAnimation({ n: nProp = 100, cols: colsProp = 10, la
 
   return (
     <div
-      className="ax-sieve not-prose my-8 border-2 border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 p-3 sm:p-5 font-sans"
+      className="ax-sieve not-prose my-8 border-2 border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 p-3 sm:p-5"
     >
       <div className="text-base sm:text-lg font-black text-gray-900 dark:text-gray-100 mb-3">{t.title}</div>
 
@@ -399,7 +401,7 @@ export default function SieveAnimation({ n: nProp = 100, cols: colsProp = 10, la
                 className={[
                   'relative flex items-center justify-center aspect-square tabular-nums select-none transition-colors duration-150',
                   small ? 'text-[11px]' : cols === 10 ? 'text-[13px] sm:text-base' : 'text-sm sm:text-base',
-                  isLast ? 'bg-orange-100 dark:bg-orange-900/40' : '',
+                  isLast ? 'bg-accent-100 dark:bg-accent-900/40' : '',
                   st === CROSSED
                     ? 'text-gray-400 dark:text-gray-500 line-through decoration-gray-500 decoration-2'
                     : 'text-gray-900 dark:text-gray-100',
@@ -411,7 +413,7 @@ export default function SieveAnimation({ n: nProp = 100, cols: colsProp = 10, la
                       'flex items-center justify-center rounded-full font-bold',
                       small ? 'w-[24px] h-[24px] border' : 'w-[88%] h-[88%] border-2',
                       isCurrent
-                        ? 'bg-orange-600 border-orange-600 text-white'
+                        ? 'bg-accent-600 border-accent-600 text-white'
                         : 'border-gray-900 dark:border-gray-100',
                     ].join(' ')}
                   >
