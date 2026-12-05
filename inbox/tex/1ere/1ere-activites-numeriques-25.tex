@@ -1,0 +1,80 @@
+% uid: ""
+% school: "lycee"
+% level: "1ere"
+% chapter: "Activités Numériques"
+% title: "Synthèse : le nombre abcabc = 1001 × abc"
+% difficulty: "Moyen"
+% points: 5
+% tags: ["divisibilite", "pgcd", "ppcm", "carre-parfait", "pilote"]
+% provenance: "own"
+% batch: "2026-12-04-revision-1ere-pilote"
+% audience: "pilote"
+% Exercice d'un devoir de révision 1ère lycée pilote (corrigé détaillé, thème régulier). XeLaTeX + axiomath.sty.
+\documentclass[12pt,a4paper]{article}
+\usepackage[level=1,color=2563EB]{axiomath}
+\axsetup{title={Activités numériques}, corrige}
+
+\begin{document}
+
+\begin{corr}[title={Synthèse : le nombre abcabc = 1001 × abc}, stars=3, pts=5, source={Axiomaths}]
+Soit $\overline{abc}$ un entier de trois chiffres ($a\neq0$) et $N=\overline{abcabc}$ l'entier de six chiffres obtenu en l'écrivant deux fois. On admet que $\mathrm{PGCD}(kx,ky)=k\cdot\mathrm{PGCD}(x,y)$ pour tous entiers naturels non nuls $x$, $y$, $k$.
+\begin{enumerate}
+  \item Démontrer que $N=1001\times\overline{abc}$ et que $1001=7\times11\times13$. En déduire que $N$ est divisible par $7$, par $11$ et par $13$.
+  \item Démontrer que $\mathrm{PGCD}(N,6006)=1001\times\mathrm{PGCD}(\overline{abc},6)$.
+  \item On prend $\overline{abc}=123$. Calculer $\mathrm{PGCD}(N,6006)$ et $\mathrm{PPCM}(N,6006)$.
+  \item Combien existe-t-il d'entiers $N$ de cette forme tels que $\mathrm{PGCD}(N,6006)=2002$ ?
+  \item Démontrer que $N$ n'est jamais le carré d'un entier. (Si $N=m^2$, que dire de $\overline{abc}$ ?)
+\end{enumerate}
+\axsol
+\begin{enumerate}[itemsep=14pt]
+  \item\leavevmode
+  \begin{prop}[Écriture décimale]
+  Écrire un nombre « deux fois », c'est le décaler de trois rangs puis l'ajouter : \ib{$\overline{abcabc}=\overline{abc}\times1000+\overline{abc}$}.
+  \end{prop}
+  On factorise par $\overline{abc}$ :
+  \[N=\overline{abc}\times1000+\overline{abc}\times1=\overline{abc}\times(1000+1)=\ib{$1001\times\overline{abc}$}\]
+  On décompose $1001$ :
+  \[1001=7\times143=7\times11\times13\]
+  Donc $N=7\times11\times13\times\overline{abc}$ : $N$ est un multiple de $7$, de $11$ et de $13$.
+
+  \item On remarque que $6006=6\times1001$. On applique la propriété admise avec $k=1001$, $x=\overline{abc}$, $y=6$ :
+  \[\mathrm{PGCD}(N,6006)=\mathrm{PGCD}(1001\times\overline{abc},\,1001\times6)=\ib{$1001\times\mathrm{PGCD}(\overline{abc},6)$}\]
+
+  \item\leavevmode
+  \begin{prop}[PGCD et PPCM]
+  Pour deux entiers naturels non nuls $a$ et $b$ : \ib{$\mathrm{PGCD}(a,b)\times\mathrm{PPCM}(a,b)=a\times b$}.
+  \end{prop}
+  $123=3\times41$ et $6=2\times3$, donc $\mathrm{PGCD}(123,6)=3$. Avec 2) :
+  \[\mathrm{PGCD}(N,6006)=1001\times3=\ib{$3003$}\]
+  Avec $N=123\,123$ :
+  \[\mathrm{PPCM}(N,6006)=\dfrac{123\,123\times6006}{3003}=123\,123\times2=\ib{$246\,246$}\]
+
+  \item D'après 2) :
+  \[\mathrm{PGCD}(N,6006)=2002\iff1001\times\mathrm{PGCD}(\overline{abc},6)=2002\iff\mathrm{PGCD}(\overline{abc},6)=2\]
+  Les diviseurs de $6$ sont $1$, $2$, $3$, $6$. Le PGCD vaut $2$ exactement quand $\overline{abc}$ est \textbf{pair} et \textbf{non multiple de $3$}.
+
+  Nombre de pairs entre $100$ et $998$ :
+  \[\dfrac{998-100}{2}+1=450\]
+  Parmi eux, les multiples de $6$ vont de $102$ à $996$ :
+  \[\dfrac{996-102}{6}+1=150\]
+  Il reste $450-150=$\ib{$300$} entiers $N$.
+
+  \item\leavevmode
+  \begin{prop}[Carré parfait et décomposition]
+  Dans la décomposition en facteurs premiers d'un carré $m^2$, \ib{chaque facteur premier a un exposant pair}.
+  \end{prop}
+  Supposons $N=m^2$. On a $N=7\times11\times13\times\overline{abc}$.
+
+  Dans $1001$, le facteur $7$ apparaît une seule fois. Pour que son exposant dans $N$ soit pair, $7$ doit apparaître aussi dans $\overline{abc}$ : $7$ divise $\overline{abc}$.
+
+  De même, $11$ divise $\overline{abc}$ et $13$ divise $\overline{abc}$.
+
+  $7$, $11$, $13$ sont premiers et distincts, donc leur produit $1001$ divise $\overline{abc}$ :
+  \[\overline{abc}\geq1001\]
+  C'est impossible, car $\overline{abc}\leq999$. Donc \ib{$N$ n'est jamais un carré}.
+\end{enumerate}
+\textbf{Idée :} tout se lit sur la factorisation $N=7\times11\times13\times\overline{abc}$.
+\quad \textbf{Piège :} compter « les pairs » et oublier d'enlever les multiples de $6$, pour lesquels le PGCD vaut $6$, pas $2$.
+\end{corr}
+
+\end{document}

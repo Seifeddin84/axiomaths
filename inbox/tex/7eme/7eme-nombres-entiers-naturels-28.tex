@@ -1,0 +1,67 @@
+% uid: ""
+% school: "college"
+% level: "7eme"
+% chapter: "الأعداد الصحيحة الطبيعية"
+% chapter_slug: "nombres-entiers-naturels"
+% title: "من التفكيك إلى ق.م.أ و م.م.أ (12 و 18)"
+% difficulty: "Facile"
+% points: 5
+% tags: ["decomposition", "puissances", "diviseurs", "pgcd", "ppcm"]
+% provenance: "own"
+% batch: "2026-12-04-revision-7eme-facile-2"
+% Exercice d'un devoir de révision 7ème (statement + \axsol + solution). XeLaTeX + axiomath.sty. Devoir facile (élèves faibles).
+\documentclass[12pt,a4paper]{article}
+\usepackage[level=7b,color=0F766E]{axiomath}
+\newcommand{\cm}{\,\mathrm{cm}}
+\newcommand{\pgcd}{ق.م.أ}
+\newcommand{\ppcm}{م.م.أ}
+\axsetup{title={الأعداد الصحيحة الطبيعية}, corrige}
+
+\begin{document}
+
+\begin{corr}[title={من التفكيك إلى ق.م.أ و م.م.أ}, stars=1, pts=5, source={Axiomaths}]
+نعتبر العددين $a=2^2\times3$ و $b=2\times3^2$.
+\begin{enumerate}
+  \item احسب $a$ و $b$ ، ثم اكتب $a^2$ على شكل جذاء عوامل أولية واحسبه.
+  \item أنجز جدول فيثاغور لقواسم $a$ ، ثم اكتب قائمة قواسم $a$ وعددها.
+  \item أوجد \pgcd\,$(a\,;b)$ و \ppcm\,$(a\,;b)$.
+  \item منارة تضيء كل $12$ ثانية ومنارة أخرى كل $18$ ثانية. أضاءتا معا الآن. بعد كم ثانية تضيئان معا من جديد ؟
+\end{enumerate}
+\axsol
+\begin{enumerate}[itemsep=14pt]
+  \item
+  \[a=2^2\times3=4\times3=\ib{$12$}\qquad\qquad b=2\times3^2=2\times9=\ib{$18$}\]
+  \begin{prop}[قوى]
+  \ib{$(a\times b)^2=a^2\times b^2$} و \ib{$(a^m)^n=a^{m\times n}$}.
+  \end{prop}
+  \[a^2=(2^2)^2\times3^2=\ib{$2^4\times3^2$}=16\times9=144\]
+
+  \item\leavevmode
+  \begin{prop}[جدول فيثاغور]
+  $a=2^2\times3$ : قواسم $a$ هي جذاءات \ib{قاسم من $1,2,4$} في \ib{قاسم من $1,3$}.
+  \end{prop}
+  \begin{center}
+  \begin{tabular}{|c|c|c|}
+  \hline
+  $\times$ & $\mathbf{1}$ & $\mathbf{3}$ \\ \hline
+  $\mathbf{1}$ & $1$ & $3$ \\ \hline
+  $\mathbf{2}$ & $2$ & $6$ \\ \hline
+  $\mathbf{4}$ & $4$ & $12$ \\ \hline
+  \end{tabular}
+  \end{center}
+  قواسم $12$ : $1,\ 2,\ 3,\ 4,\ 6,\ 12$ ، عددها $3\times2=$\ib{$6$}.
+
+  \item\leavevmode
+  \begin{prop}[بالتفكيك]
+  \pgcd\ : \ib{العوامل المشتركة بأصغر أس}. \quad \ppcm\ : \ib{كل العوامل بأكبر أس}.
+  \end{prop}
+  $a=2^2\times3$ و $b=2\times3^2$ :
+  \[\text{\pgcd}\,(a\,;b)=2\times3=\ib{$6$}\qquad\qquad\text{\ppcm}\,(a\,;b)=2^2\times3^2=\ib{$36$}\]
+
+  \item المدة مضاعف لـ $12$ ومضاعف لـ $18$ ، وهي أصغر مدة ممكنة : \ppcm\,$(12\,;18)=36$.
+
+  تضيئان معا من جديد بعد \ib{$36$ ثانية}.
+\end{enumerate}
+\end{corr}
+
+\end{document}

@@ -1,0 +1,120 @@
+% uid: ""
+% school: "lycee"
+% level: "1ere"
+% chapter: "Rapports Trigonométriques d'un Angle Aigu et Relations Métriques dans un Triangle Rectangle"
+% title: "Synthèse : corde perpendiculaire à un diamètre"
+% difficulty: "Difficile"
+% tags: ["relations-metriques", "angles-inscrits", "thales", "trigonometrie", "pilote"]
+% provenance: "own"
+% batch: "2026-12-04-revision-1ere-pilote"
+% audience: "pilote"
+% Exercice d'un devoir de révision 1ère lycée pilote (corrigé détaillé, thème régulier). XeLaTeX + axiomath.sty.
+\documentclass[12pt,a4paper]{article}
+\usepackage[level=1,color=2563EB]{axiomath}
+\axsetup{title={Rapports trigonométriques d'un angle aigu et Relations métriques dans un triangle rectangle}, corrige}
+
+\begin{document}
+
+\begin{corr}[title={Synthèse : corde perpendiculaire à un diamètre}, stars=4, pts=5.5, source={Axiomaths}]
+Soit $\Gamma$ un cercle de centre $O$ et de diamètre $[AB]$, avec $AB=10$, et $C$ un point de $\Gamma$ tel que $AC=6$. La perpendiculaire à $(AB)$ passant par $C$ coupe $(AB)$ en $H$ et recoupe $\Gamma$ en $D$. La parallèle à $(AC)$ passant par $H$ coupe $[BC]$ en $M$.
+\begin{center}
+\begin{tikzpicture}[scale=0.5, font=\small, line width=0.5pt]
+  \coordinate (A) at (0,0); \coordinate (B) at (10,0); \coordinate (O) at (5,0);
+  \coordinate (C) at (3.6,4.8); \coordinate (D) at (3.6,-4.8); \coordinate (H) at (3.6,0);
+  \coordinate (M) at (5.904,3.072);
+  \draw (O) circle (5);
+  \draw (A)--(B)--(C)--cycle; \draw (B)--(D);
+  \draw (C)--(D); \draw (H)--(M); \draw (O)--(C);
+  \draw (3.6,0.45)--(4.05,0.45)--(4.05,0);
+  \foreach \p/\pos in {A/left,B/right,C/above left,D/below left,H/below left,M/above right,O/below}
+    \fill (\p) circle (3pt) node[\pos]{$\p$};
+  \node at (8.6,4.3) {$\Gamma$};
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}
+  \item Démontrer que le triangle $ABC$ est rectangle en $C$. Calculer $BC$, $CH$, $AH$ et $HB$.
+  \item
+  \begin{enumerate}
+    \item Démontrer que $H$ est le milieu de $[CD]$ et que $BD=BC$.
+    \item En déduire que $\widehat{CBD}=2\,\widehat{ABC}$, puis que $\widehat{AOC}=\widehat{CBD}$.
+  \end{enumerate}
+  \item Calculer $BM$ et $HM$. Démontrer que $(HM)\perp(BC)$.
+  \item
+  \begin{enumerate}
+    \item Calculer $\sin\widehat{ABC}$ et $\cos\widehat{ABC}$.
+    \item Calculer l'aire du triangle $BCD$.
+    \item En considérant la hauteur issue de $D$ du triangle $BCD$, démontrer que cette aire vaut $\dfrac12\,BC\cdot BD\cdot\sin\widehat{CBD}$. En déduire que $\sin\widehat{CBD}=2\sin\widehat{ABC}\cdot\cos\widehat{ABC}$.
+  \end{enumerate}
+\end{enumerate}
+\axsol
+\begin{enumerate}[itemsep=14pt]
+  \item\leavevmode
+  \begin{prop}[Angle inscrit dans un demi-cercle]
+  Si $C$ est un point d'un cercle de diamètre $[AB]$ ($C\neq A$, $C\neq B$), alors \ib{$\widehat{ACB}=90^\circ$}.
+  \end{prop}
+  $C\in\Gamma$ et $[AB]$ est un diamètre : le triangle $ABC$ est \textbf{rectangle en $C$}.
+
+  Pythagore dans $ABC$ :
+  \[BC^2=AB^2-AC^2=100-36=64\qquad\text{donc}\qquad\ib{$BC=8$}\]
+  \begin{prop}[Relations métriques]
+  Dans $ABC$ rectangle en $C$, de hauteur $[CH]$ : \ib{$CH\times AB=CA\times CB$}, \ \ib{$CA^2=AH\times AB$}, \ \ib{$CB^2=BH\times BA$}.
+  \end{prop}
+  \[CH=\dfrac{CA\times CB}{AB}=\dfrac{6\times8}{10}=\ib{$4{,}8$}\]
+  \[AH=\dfrac{CA^2}{AB}=\dfrac{36}{10}=\ib{$3{,}6$}\qquad HB=\dfrac{CB^2}{AB}=\dfrac{64}{10}=\ib{$6{,}4$}\]
+  Contrôle : $AH+HB=3{,}6+6{,}4=10=AB$.
+
+  \item
+  \begin{enumerate}[itemsep=10pt]
+    \item\leavevmode
+    \begin{prop}[Triangle isocèle et médiatrice]
+    Dans un triangle isocèle, \ib{la hauteur issue du sommet principal est aussi médiane et bissectrice}. Un point de la médiatrice de $[CD]$ est \ib{à égale distance de $C$ et de $D$}.
+    \end{prop}
+    $OC=OD$ (rayons de $\Gamma$) : le triangle $OCD$ est isocèle en $O$. La droite $(OH)=(AB)$ est perpendiculaire à $(CD)$ : c'est la hauteur issue de $O$, donc aussi la médiane. Ainsi \ib{$H$ est le milieu de $[CD]$}.
+
+    La droite $(AB)$ est perpendiculaire à $[CD]$ en son milieu : c'est la médiatrice de $[CD]$. Comme $B\in(AB)$ :
+    \[\ib{$BD=BC$}\qquad\text{et}\qquad CD=2\,CH=9{,}6\]
+
+    \item Le triangle $BCD$ est isocèle en $B$ et $(BH)$ est sa hauteur issue de $B$ : c'est aussi la bissectrice de $\widehat{CBD}$. Comme $H\in[AB]$, $\widehat{CBH}=\widehat{CBA}$, donc :
+    \[\widehat{CBD}=2\,\widehat{CBH}=\ib{$2\,\widehat{ABC}$}\]
+    \begin{prop}[Angle au centre]
+    Un angle au centre est \ib{le double de l'angle inscrit} qui intercepte le même arc.
+    \end{prop}
+    L'angle au centre $\widehat{AOC}$ et l'angle inscrit $\widehat{ABC}$ interceptent le même arc $\overset{\frown}{AC}$ :
+    \[\widehat{AOC}=2\,\widehat{ABC}=\ib{$\widehat{CBD}$}\]
+  \end{enumerate}
+
+  \item\leavevmode
+  \begin{prop}[Thalès]
+  Dans le triangle $BAC$, si $H\in[BA]$, $M\in[BC]$ et $(HM)\parallel(AC)$, alors \ib{$\dfrac{BH}{BA}=\dfrac{BM}{BC}=\dfrac{HM}{AC}$}.
+  \end{prop}
+  Thalès de sommet $B$ : $H\in[BA]$, $M\in[BC]$, $(HM)\parallel(AC)$ :
+  \[\dfrac{BH}{BA}=\dfrac{BM}{BC}=\dfrac{HM}{AC}\qquad\text{avec}\qquad\dfrac{BH}{BA}=\dfrac{6{,}4}{10}=0{,}64\]
+  \[BM=0{,}64\times8=\ib{$5{,}12$}\qquad HM=0{,}64\times6=\ib{$3{,}84$}\]
+  $(HM)\parallel(AC)$ et $(AC)\perp(BC)$ (question 1), donc \ib{$(HM)\perp(BC)$} : deux droites parallèles, l'une perpendiculaire à une troisième, l'autre l'est aussi.
+
+  \item
+  \begin{enumerate}[itemsep=10pt]
+    \item\leavevmode
+    \begin{prop}[Rapports trigonométriques]
+    Dans un triangle rectangle : \ib{$\sin=\dfrac{\text{opposé}}{\text{hypoténuse}}$}, \ \ib{$\cos=\dfrac{\text{adjacent}}{\text{hypoténuse}}$}.
+    \end{prop}
+    Dans $ABC$ rectangle en $C$, d'hypoténuse $[AB]$ :
+    \[\sin\widehat{ABC}=\dfrac{AC}{AB}=\dfrac{6}{10}=\ib{$\dfrac35$}\qquad\cos\widehat{ABC}=\dfrac{BC}{AB}=\dfrac{8}{10}=\ib{$\dfrac45$}\]
+
+    \item $[CD]$ est une base et $[BH]$ la hauteur correspondante ($(BH)\perp(CD)$) :
+    \[\mathcal{A}_{BCD}=\dfrac{CD\times BH}{2}=\dfrac{9{,}6\times6{,}4}{2}=\ib{$30{,}72$}\]
+
+    \item Soit $K$ le pied de la hauteur issue de $D$ dans $BCD$. Les angles $\widehat{CBD}$ et $\widehat{BCD}$ sont aigus, donc $K\in[BC]$ et le triangle $BKD$ est rectangle en $K$ :
+    \[\sin\widehat{CBD}=\dfrac{DK}{BD}\qquad\text{donc}\qquad DK=BD\cdot\sin\widehat{CBD}\]
+    \[\mathcal{A}_{BCD}=\dfrac{BC\times DK}{2}=\ib{$\dfrac12\,BC\cdot BD\cdot\sin\widehat{CBD}$}\]
+    Avec $BC=BD=8$ et l'aire de b) :
+    \[\sin\widehat{CBD}=\dfrac{2\times30{,}72}{8\times8}=\dfrac{61{,}44}{64}=\dfrac{24}{25}\]
+    Or $2\sin\widehat{ABC}\cdot\cos\widehat{ABC}=2\times\dfrac35\times\dfrac45=\dfrac{24}{25}$. Donc :
+    \[\ib{$\sin\widehat{CBD}=2\sin\widehat{ABC}\cdot\cos\widehat{ABC}$}\]
+  \end{enumerate}
+\end{enumerate}
+\textbf{Idée :} la même aire calculée de deux façons (base $CD$, puis base $BC$) relie l'angle $\widehat{CBD}=2\,\widehat{ABC}$ à $\sin$ et $\cos$ de $\widehat{ABC}$.
+\quad \textbf{Piège :} écrire $\dfrac{BM}{MC}=\dfrac{BH}{HA}$ (rapports « partie sur partie ») : Thalès s'écrit depuis le sommet $B$, avec les côtés entiers $BA$ et $BC$.
+\end{corr}
+
+\end{document}

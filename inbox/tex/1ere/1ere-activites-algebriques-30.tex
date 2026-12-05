@@ -1,0 +1,70 @@
+% uid: ""
+% school: "lycee"
+% level: "1ere"
+% chapter: "Activités Algébriques"
+% title: "Synthèse : somme et différence de deux cubes"
+% difficulty: "Moyen"
+% points: 5
+% tags: ["identites-remarquables", "cubes", "radicaux", "encadrement", "pilote"]
+% provenance: "own"
+% batch: "2026-12-04-revision-1ere-pilote"
+% audience: "pilote"
+% Exercice d'un devoir de révision 1ère lycée pilote (corrigé détaillé, thème régulier). XeLaTeX + axiomath.sty.
+\documentclass[12pt,a4paper]{article}
+\usepackage[level=1,color=2563EB]{axiomath}
+\axsetup{title={Activités algébriques}, corrige}
+
+\begin{document}
+
+\begin{corr}[title={Synthèse : somme et différence de deux cubes}, stars=3, pts=5, source={Axiomaths}]
+\begin{enumerate}
+  \item Démontrer que, pour tout réel $x$ : $(x+1)^3-(x-1)^3=6x^2+2$ et $(x+1)^3+(x-1)^3=2x(x^2+3)$.
+  \item Calculer sans calculatrice $1001^3-999^3$.
+  \item Démontrer que la somme des cubes de deux entiers impairs consécutifs est divisible par $4$. (Écrire ces entiers $2p-1$ et $2p+1$.)
+  \item
+  \begin{enumerate}
+    \item Calculer $(\sqrt2+1)^3+(\sqrt2-1)^3$ et $(\sqrt2+1)^3-(\sqrt2-1)^3$.
+    \item En déduire que $(\sqrt2+1)^3=7+5\sqrt2$ et donner l'écriture de $(\sqrt2-1)^3$ sous la forme $\alpha+\beta\sqrt2$.
+    \item Sachant que $1{,}414<\sqrt2<1{,}415$, encadrer $(\sqrt2+1)^3$ et en déduire que $14<(\sqrt2+1)^3<15$.
+  \end{enumerate}
+\end{enumerate}
+\axsol
+\begin{enumerate}[itemsep=14pt]
+  \item\leavevmode
+  \begin{prop}[Cube d'une somme, d'une différence]
+  \ib{$(x+1)^3=x^3+3x^2+3x+1$} \quad et \quad \ib{$(x-1)^3=x^3-3x^2+3x-1$}.
+  \end{prop}
+  On soustrait : $x^3$ et $3x$ s'éliminent.
+  \[(x+1)^3-(x-1)^3=3x^2+1+3x^2+1=\ib{$6x^2+2$}\]
+  On additionne : $3x^2$ et $1$ s'éliminent.
+  \[(x+1)^3+(x-1)^3=2x^3+6x=\ib{$2x(x^2+3)$}\]
+
+  \item On prend $x=1000$ dans la première formule :
+  \[1001^3-999^3=6\times1000^2+2=6\,000\,000+2=\ib{$6\,000\,002$}\]
+
+  \item Deux impairs consécutifs s'écrivent $2p-1$ et $2p+1$. On prend $x=2p$ dans la seconde formule :
+  \[(2p+1)^3+(2p-1)^3=2\times2p\times(4p^2+3)=\ib{$4p(4p^2+3)$}\]
+  $p(4p^2+3)$ est un entier, donc la somme est un multiple de $4$.
+
+  \item
+  \begin{enumerate}[itemsep=10pt]
+    \item On prend $x=\sqrt2$, avec $x^2=2$ :
+    \[(\sqrt2+1)^3+(\sqrt2-1)^3=2\sqrt2\,(2+3)=\ib{$10\sqrt2$}\]
+    \[(\sqrt2+1)^3-(\sqrt2-1)^3=6\times2+2=\ib{$14$}\]
+
+    \item On pose $U=(\sqrt2+1)^3$ et $V=(\sqrt2-1)^3$. On a le système :
+    \[\left\{\begin{aligned} U+V&=10\sqrt2\\ U-V&=14\end{aligned}\right.\]
+    En additionnant : $2U=14+10\sqrt2$, d'où \ib{$(\sqrt2+1)^3=7+5\sqrt2$}.
+
+    En soustrayant : $2V=10\sqrt2-14$, d'où \ib{$(\sqrt2-1)^3=-7+5\sqrt2$} ($\alpha=-7$, $\beta=5$).
+
+    \item On multiplie l'encadrement par $5>0$, puis on ajoute $7$ :
+    \[7{,}07<5\sqrt2<7{,}075\qquad\text{donc}\qquad\ib{$14{,}07<(\sqrt2+1)^3<14{,}075$}\]
+    Comme $14<14{,}07$ et $14{,}075<15$ : \ib{$14<(\sqrt2+1)^3<15$}.
+  \end{enumerate}
+\end{enumerate}
+\textbf{Idée :} deux identités, somme et différence, forment un système : on retrouve chaque cube séparément sans le développer.
+\quad \textbf{Piège :} écrire $(x+1)^3-(x-1)^3=2$ en « simplifiant » $x^3$ et oubliant les termes $\pm3x^2$ : le cube ne se distribue pas.
+\end{corr}
+
+\end{document}
