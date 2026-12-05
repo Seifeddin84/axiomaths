@@ -72,8 +72,19 @@ photos/screenshots or by generating new ones in the house style.
   `source_checked` (true seulement si le contenu propre de la page a été lu pendant la session et correspond),
   `idea` (technique, identifiant court partagé entre chapitres : `telescopage`, `denestage`…),
   `dressing` (habillage dans le chapitre), `rung` (1 technique nue · 2 habillages · 3 déguisement fort ·
-  4 piège · 5 transfert). `source` reste le texte affiché. Ne renseigner `idea` / `dressing` que si c'est
-  évident, jamais pour combler une case.
+  4 piège · 5 transfert). `source` reste le texte affiché. **Depuis le 2026-12-05 (Seifeddine) : `idea`, `dressing`
+  et `rung` sont renseignés sur chaque nouvel exercice** (généré, adapté ou scanné) ; `idea` est l'identifiant de la
+  technique (le même sur toute l'échelle), `dressing` dit en quelques mots ce qui change à cet échelon. Pas d'`idea`
+  inventée pour remplir : si l'exercice n'a pas d'idée claire, on le dit dans la PR.
+- **R7. Échelles (Seifeddine, 2026-12-05).** Tout bon problème, et **chaque exercice venu d'un scan**, est décliné
+  en échelle : on cherche systématiquement une version pour **chaque niveau du collège** (7ème, 8ème, 9ème : nombres,
+  aires, triangles isométriques, Thalès, Pythagore, repère, volumes…), puis des versions lycée avec l'outil propre au
+  niveau (1ère quart de tour / rapports trigonométriques, 2ème rotations / homothéties / loi des sinus, 3ème produit
+  scalaire / formules d'addition / complexes, 4ème Maths déplacements, antidéplacements, similitudes, et les sections
+  Sciences Exp., Technique, Informatique quand le chapitre existe). Varier aussi le **type** (calcul, preuve guidée,
+  contre-exemple / piège, réciproque, transfert dans l'espace ou en analyse) et la **difficulté** (au moins un Facile
+  par échelle ; jamais un lot entièrement Difficile). Une adaptation impossible à un niveau (outil absent du programme)
+  est sautée et signalée dans la PR. Toutes les versions partagent la même `idea` et se lient dans les deux sens.
 - **R6. Ordre des vagues** pour la suite des imports et générations : d'abord **3ème Économie (3 ES) et 8ème**,
   puis **1ère année et 2ème Sciences**.
 - **Étoiles → difficulté** (séries .tex) : ★ et ★★ → Facile, ★★★ → Moyen, ★★★★ → Difficile.
@@ -225,6 +236,9 @@ average pupil**: detailed, clean, nothing skipped.
 
 ## 7. Extraction from photos — rules
 
+- After extracting a scan, apply **R7**: propose (and, unless told otherwise, write in the same PR) collège and
+  other-level versions of each good exercise, with `idea` / `dressing` / `rung` filled in.
+
 - Be faithful to the text. Silently fix pure typos/OCR noise
   ("dérivable en à droite" → "dérivable à droite", "primitive de U" → "de u").
 - If the statement is **mathematically wrong** (false for some n, wrong value),
@@ -273,7 +287,7 @@ average pupil**: detailed, clean, nothing skipped.
 
 ## 10. Known quirks
 
-- UIDs run 1–508 with no gap (2026-12-05); #70 and #74 are `.mdx`.
+- UIDs run 1–516 with no gap (2026-12-05); #70 and #74 are `.mdx`.
 - Collège 9ème files #62–66 have `section: "التاسعة أساسي"` (harmless; validator ignores collège sections).
 
 ## 11. Inbox hand-off from `_maths_tutoring`
@@ -387,4 +401,9 @@ Workflow for a batch (Seifeddine says "new batch", or `git ls-remote --heads ori
   (rung 4), an analysis transfer (rung 5). Same `idea` across the ladder, linked both ways. First ladders: #490–508
   (triangular numbers, perpendicular chords, square and 45°, arctan/Machin, tangent circles r = r₁ + r₂, Ptolémée).
   Never ship a batch that is all Difficile (the Wirtinger batch #487–489 was).
+- 2026-12-05 (Seifeddine): R7 (ladders for every scan and every good problem, every collège level, varied types and
+  difficulties) and `idea`/`dressing`/`rung` on every new exercise. Second ladder batch: Viviani (#509 7ème aires,
+  #510 8ème triangles isométriques, #511 8ème tétraèdre, #512 9ème contre-exemple, #514 1ère sinus) and Erdős–Mordell
+  (#513 9ème repère, #515 2ème équilatéral, #516 3ème cas général). Pythagore is a **9ème** tool (العلاقات القياسية),
+  not 8ème; the pyramid volume is 8ème (الهرم والمخروط والكرة).
 
