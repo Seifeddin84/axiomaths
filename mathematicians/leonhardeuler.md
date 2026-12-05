@@ -43,3 +43,7 @@ Leonhard Euler (1707-1785) est l'un des plus grands mathématiciens de tous les 
 - [Exercice n°396 : Une hyperbole qui passe par l'orthocentre](/lycee/4eme/mathematiques/coniques#ex-0000396)
 
 - [Exercice n°9 : Intégrale et linéarisation trigonométrique](/lycee/4eme/mathematiques/integrales#ex-0000009)
+
+- [Exercice n°517 : Défi : les nombres premiers de la forme x² + 3y²](/lycee/4eme/mathematiques/divisibilite-dans-z#ex-0000517)
+
+- [Exercice n°518 : Défi : la relation de Fuss pour un quadrilatère bicentrique](/lycee/3eme/mathematiques/produit-scalaire-dans-le-plan#ex-0000518)

@@ -22,3 +22,5 @@ Jean-Victor Poncelet (1788-1867), né à Metz, est officier du génie de Napolé
 ## Dans les exercices d'AxioMath
 
 - [Exercice n°384 : Euler et Poncelet : OI² = R² − 2Rr et sa réciproque](/lycee/3eme/mathematiques/produit-scalaire-dans-le-plan#ex-0000384)
+
+- [Exercice n°518 : Défi : la relation de Fuss pour un quadrilatère bicentrique](/lycee/3eme/mathematiques/produit-scalaire-dans-le-plan#ex-0000518)
