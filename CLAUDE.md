@@ -273,7 +273,7 @@ average pupil**: detailed, clean, nothing skipped.
 
 ## 10. Known quirks
 
-- UIDs run 1–489 with no gap (2026-12-05); #70 and #74 are `.mdx`.
+- UIDs run 1–508 with no gap (2026-12-05); #70 and #74 are `.mdx`.
 - Collège 9ème files #62–66 have `section: "التاسعة أساسي"` (harmless; validator ignores collège sections).
 
 ## 11. Inbox hand-off from `_maths_tutoring`
@@ -381,3 +381,10 @@ Workflow for a batch (Seifeddine says "new batch", or `git ls-remote --heads ori
   Pythagore, homothéties), then **name** the similarity at the end in a `:::remark` (« ces triangles sont dits semblables »),
   or give it as *Autre méthode, pour les curieux*. #479 was rewritten this way; practice set #481–486 (`idea: triangles-semblables`).
   Lesson: "it's in the textbook" ≠ "it's in the programme" — check the *Synthèse* before relying on a tool.
+- 2026-12-05 (Seifeddine): **ladders, not islands.** A good problem becomes a ladder across levels and difficulties: a
+  numeric collège version (Facile, rung 1), a guided lycée proof (rung 2), a version with the level's own tool (rotation,
+  homothétie, produit scalaire, complexes, similitude, déplacement/antidéplacement; rung 3), a converse or a disguise
+  (rung 4), an analysis transfer (rung 5). Same `idea` across the ladder, linked both ways. First ladders: #490–508
+  (triangular numbers, perpendicular chords, square and 45°, arctan/Machin, tangent circles r = r₁ + r₂, Ptolémée).
+  Never ship a batch that is all Difficile (the Wirtinger batch #487–489 was).
+
