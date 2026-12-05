@@ -116,3 +116,7 @@ Une corde qui passe par $T$ est « coupée en deux morceaux » dont le produit e
 Attention à ne pas écrire $TU\cdot TV=R^2-OT$ (sans le carré) ni $TU+TV=\dots$ : seule la **différence de carrés** $IU^2-IT^2$ apparaît.
 
 :::
+
+:::remark[Le cas d'un point extérieur]
+Quand le point est **à l'extérieur** du cercle, le même produit vaut $PO^2 - R^2$, et il est égal au carré de la tangente : c'est l'[exercice n°485](/lycee/2eme/sciences/trigonometrie#ex-0000485).
+:::
