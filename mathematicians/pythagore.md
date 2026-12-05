@@ -31,3 +31,15 @@ Pythagore, né à Samos, s'installe à Crotone, dans le sud de l'Italie, où il 
 - [Exercice n°266 : Le produit des deux morceaux d'une corde](/lycee/1ere/toutes-sections/rapports-trigonometriques-d-un-angle-aigu-et-relations-metriques-dans-un-triangle-rectangle#ex-0000266)
 
 - [Exercice n°269 : Le théorème du papillon : distances et loi du sinus](/lycee/2eme/sciences/trigonometrie#ex-0000269)
+
+- [Exercice n°496 : Deux cordes perpendiculaires : le cas général](/lycee/1ere/toutes-sections/activites-dans-un-repere#ex-0000496)
+
+- [Exercice n°498 : مربّع وقطره : زاوية قيسها 45 درجة](/college/9eme/%D8%A7%D9%84%D8%AA%D8%B9%D9%8A%D9%8A%D9%86-%D9%81%D9%8A-%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D9%88%D9%8A#ex-0000498)
+
+- [Exercice n°499 : Carré, diagonale et angle de 45° : le quart de tour](/lycee/1ere/toutes-sections/quart-de-tour#ex-0000499)
+
+- [Exercice n°500 : Un carré, un point sur un côté, et une rotation](/lycee/2eme/sciences/rotations#ex-0000500)
+
+- [Exercice n°501 : Carré et angle de 45° : la réciproque](/lycee/4eme/mathematiques/deplacements-antideplacements#ex-0000501)
+
+- [Exercice n°502 : ثلاثة مربّعات ومجموع ثلاث زوايا](/college/9eme/%D8%A7%D9%84%D8%B9%D9%84%D8%A7%D9%82%D8%A7%D8%AA-%D8%A7%D9%84%D9%82%D9%8A%D8%A7%D8%B3%D9%8A%D8%A9-%D9%81%D9%8A-%D8%A7%D9%84%D9%85%D8%AB%D9%84%D8%AB-%D8%A7%D9%84%D9%82%D8%A7%D8%A6%D9%85#ex-0000502)
