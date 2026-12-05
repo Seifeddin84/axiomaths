@@ -11,15 +11,6 @@ source: "Manuel officiel 3ème année Mathématiques, Tome 2, chapitre 8 « Les 
 updated: "2026-12-04"
 ---
 
-::::summary[À retenir]
-- $p$ est **premier** si $p \geq 2$ et si ses seuls diviseurs sont $1$ et $p$. $1$ n'est pas premier.
-- Le plus petit diviseur $d \neq 1$ d'un entier $n \geq 2$ est premier.
-- $n > 1$ est composé $\iff$ $n$ a un diviseur premier $p$ avec $p^2 \leq n$. Pour tester $n$, on essaie les premiers $p \leq \sqrt{n}$.
-- Le **crible d'Ératosthène** donne tous les premiers $\leq n$ : on barre les multiples de chaque premier à partir de $p^2$, et on s'arrête dès que $p^2 > n$.
-- Il y a une **infinité** de nombres premiers (Euclide).
-- Tout entier $n \geq 2$ s'écrit $n = p_1^{a_1} \times \cdots \times p_k^{a_k}$, de façon unique à l'ordre près.
-::::
-
 ## 1. Nombres premiers et nombres composés
 
 :::definition[Nombre premier]
@@ -136,3 +127,12 @@ $5\,625 = 3^2 \times 5^4$, $\quad 4\,160 = 2^6 \times 5 \times 13$, $\quad 14\,6
 :::history[Ératosthène de Cyrène]
 Ératosthène (vers 276 – vers 194 av. J.-C.) est né à Cyrène, dans l'actuelle Libye. Bibliothécaire en chef d'Alexandrie, il est aussi connu pour avoir estimé la circonférence de la Terre. Ses écrits mathématiques sont perdus : on connaît son crible par Nicomaque de Gérase (Ier–IIe siècle), dont l'*Introduction arithmétique* fut traduite en arabe par Thābit ibn Qurra au IXe siècle.
 :::
+
+::::summary[À retenir]
+- $p$ est **premier** si $p \geq 2$ et si ses seuls diviseurs sont $1$ et $p$. $1$ n'est pas premier.
+- Le plus petit diviseur $d \neq 1$ d'un entier $n \geq 2$ est premier.
+- $n > 1$ est composé $\iff$ $n$ a un diviseur premier $p$ avec $p^2 \leq n$. Pour tester $n$, on essaie les premiers $p \leq \sqrt{n}$.
+- Le **crible d'Ératosthène** donne tous les premiers $\leq n$ : on barre les multiples de chaque premier à partir de $p^2$, et on s'arrête dès que $p^2 > n$.
+- Il y a une **infinité** de nombres premiers (Euclide).
+- Tout entier $n \geq 2$ s'écrit $n = p_1^{a_1} \times \cdots \times p_k^{a_k}$, de façon unique à l'ordre près.
+::::

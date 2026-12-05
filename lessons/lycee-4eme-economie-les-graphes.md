@@ -15,15 +15,6 @@ updated: "2026-11-13"
 
 Un plan de métro, des routes entre des villes, des amis qui se connaissent : à chaque fois on ne garde que **qui est relié à qui**. On dessine des points et des traits, c'est un **graphe**. Et on pose des questions concrètes : peut-on parcourir toutes les routes sans repasser deux fois par la même ? Combien de fréquences faut-il pour que deux antennes voisines n'interfèrent pas ? Quel est le trajet le plus court ?
 
-:::summary[L'essentiel]
-- **Degré** d'un sommet : nombre d'arêtes qui y aboutissent. **Ordre** du graphe : nombre de sommets.
-- **Chaîne** : suite de sommets adjacents deux à deux. **Cycle** : chaîne fermée, aux arêtes toutes distinctes.
-- **Matrice associée** $M$ : $m_{ij} = 1$ si $i$ et $j$ sont adjacents, $0$ sinon. Le nombre de chaînes de longueur $p$ de $i$ à $j$ est le terme $(M^p)_{ij}$.
-- **Euler** (graphe connexe) : un cycle eulérien existe $\iff$ tous les degrés sont pairs ; une chaîne eulérienne existe $\iff$ $0$ ou $2$ degrés impairs.
-- **Coloration** : $N \le \gamma(G) \le \Delta + 1$.
-- **Graphe pondéré** : le plus court chemin se trouve avec l'algorithme de Dijkstra.
-:::
-
 ## 1. Vocabulaire
 
 :::definition[Graphe]
@@ -225,3 +216,12 @@ Un graphe a pour plus grand degré $3$ et contient un triangle (trois sommets ad
 Le triangle est un sous-graphe complet d'ordre $3$, donc $N \ge 3$ et $\gamma(G) \ge 3$. Comme $\Delta = 3$, on a $\gamma(G) \le \Delta + 1 = 4$. Donc $3 \le \gamma(G) \le 4$.
 :::
 ::::
+
+:::summary[L'essentiel]
+- **Degré** d'un sommet : nombre d'arêtes qui y aboutissent. **Ordre** du graphe : nombre de sommets.
+- **Chaîne** : suite de sommets adjacents deux à deux. **Cycle** : chaîne fermée, aux arêtes toutes distinctes.
+- **Matrice associée** $M$ : $m_{ij} = 1$ si $i$ et $j$ sont adjacents, $0$ sinon. Le nombre de chaînes de longueur $p$ de $i$ à $j$ est le terme $(M^p)_{ij}$.
+- **Euler** (graphe connexe) : un cycle eulérien existe $\iff$ tous les degrés sont pairs ; une chaîne eulérienne existe $\iff$ $0$ ou $2$ degrés impairs.
+- **Coloration** : $N \le \gamma(G) \le \Delta + 1$.
+- **Graphe pondéré** : le plus court chemin se trouve avec l'algorithme de Dijkstra.
+:::

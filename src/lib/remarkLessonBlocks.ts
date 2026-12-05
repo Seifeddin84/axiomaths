@@ -37,6 +37,7 @@ export const BLOCKS: Record<string, { label: string; numbered: boolean }> = {
   tic:        { label: 'Avec un tableur', numbered: false },
   history:    { label: 'Math et culture', numbered: false },
   summary:    { label: 'Synthèse', numbered: false },
+  offprogram: { label: 'Hors programme', numbered: false },
 };
 
 /** Arabic box labels (same keys as BLOCKS). Numbering uses Western digits, as in the Tunisian textbooks. */
@@ -58,9 +59,28 @@ export const BLOCKS_AR: Record<string, string> = {
   tic:        'مع الحاسوب',
   history:    'رياضيات وثقافة',
   summary:    'خلاصة',
+  offprogram: 'خارج البرنامج',
 };
 
 const ANSWER_LABEL = { fr: 'Voir la réponse', ar: 'عرض الإجابة' };
+
+/** Folded « hors programme » box: the pupil has to click it on purpose, and the first line says why it matters. */
+const OFFPROGRAM = {
+  fr: {
+    hint: 'Pas au programme officiel · cliquer pour afficher',
+    warn: [
+      'Attention : ce qui suit n’est ',
+      'pas au programme officiel',
+      '. En devoir ou au bac, ne l’utilise jamais sans le démontrer : la réponse risque de valoir zéro.',
+    ],
+  },
+  ar: {
+    hint: 'خارج البرنامج الرسمي · انقر للعرض',
+    warn: ['تنبيه : ما يلي ', 'خارج البرنامج الرسمي', '. في الفرض أو في الباكالوريا لا تستعمله أبدًا دون برهان، وإلا قد تُلغى الإجابة.'],
+  },
+};
+/** the first Synthèse box of a lesson gets this id: « Aller à la synthèse » links and the PDF of the synthesis use it */
+export const SYNTHESE_ID = 'synthese';
 
 export interface LessonBlocksOptions {
   lang?: 'fr' | 'ar';
@@ -218,6 +238,10 @@ export default function remarkLessonBlocks(options: LessonBlocksOptions = {}) {
 
       const hProperties: Record<string, unknown> = { className: ['lesson-box', `lesson-box--${name}`] };
       if (attrs.id) hProperties.id = attrs.id;
+      else if (name === 'summary' && headingIds && !counters.__synthese) {
+        counters.__synthese = 1;
+        hProperties.id = SYNTHESE_ID;
+      }
 
       // a theorem of a lesson links to its wiki entry (full proof + exam-style write-up)
       if (wikiLinks && name === 'theorem') {
@@ -237,6 +261,24 @@ export default function remarkLessonBlocks(options: LessonBlocksOptions = {}) {
         node.children = [
           { type: 'curiousSummary', data: { hName: 'summary', hProperties: { className: ['lesson-box__header'] } }, children: [...header.children, tag] },
           el('div', 'lesson-box__body', children),
+        ];
+        return;
+      }
+
+      // beyond the official programme (typically the last line of a Synthèse): folded, with an explicit warning
+      if (name === 'offprogram') {
+        const o = OFFPROGRAM[lang];
+        const tag = el('span', 'lesson-box__tag', [text(o.hint)]);
+        const warning = el('p', 'lesson-offprogram__warning', [
+          text(o.warn[0]),
+          { type: 'strong', children: [text(o.warn[1])] },
+          text(o.warn[2]),
+        ]);
+        hProperties.className = [...(hProperties.className as string[]), 'lesson-offprogram'];
+        node.data = { hName: 'details', hProperties };
+        node.children = [
+          { type: 'offprogramSummary', data: { hName: 'summary', hProperties: { className: ['lesson-box__header'] } }, children: [...header.children, tag] },
+          el('div', 'lesson-box__body', [warning, ...children]),
         ];
         return;
       }

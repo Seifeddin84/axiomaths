@@ -445,3 +445,13 @@ $$
 $$
 :::
 ::::
+
+:::summary[Ce qu'il faut savoir]
+- $\arg(zz') = \arg z + \arg z'$, $\arg\dfrac{z}{z'} = \arg z - \arg z'$, $\arg z^n = n\arg z$, $\arg\bar z = -\arg z$ (modulo $2\pi$, complexes non nuls).
+- $(\vec u, \overrightarrow{AB}) \equiv \arg(z_B - z_A)$ et $(\overrightarrow{AB}, \overrightarrow{CD}) \equiv \arg\dfrac{z_D - z_C}{z_B - z_A}\ [2\pi]$.
+- **Forme exponentielle** : $e^{i\theta} = \cos\theta + i\sin\theta$ ; tout $z \neq 0$ s'écrit $z = r\,e^{i\theta}$ avec $r = \lvert z\rvert$. $e^{i\theta}e^{i\theta'} = e^{i(\theta + \theta')}$, $\overline{e^{i\theta}} = e^{-i\theta}$.
+- **Moivre** : $(\cos\theta + i\sin\theta)^n = \cos n\theta + i\sin n\theta$. **Euler** : $\cos x = \dfrac{e^{ix} + e^{-ix}}{2}$, $\sin x = \dfrac{e^{ix} - e^{-ix}}{2i}$.
+- **Racines $n$-ièmes** : $z^n = 1$ a $n$ solutions $e^{2ik\pi/n}$ ($k = 0, \dots, n-1$), de somme nulle si $n \geq 2$ ; $z^n = \lvert a\rvert e^{i\alpha}$ a $n$ solutions $\lvert a\rvert^{1/n} e^{i(\frac{\alpha}{n} + \frac{2k\pi}{n})}$. Pour $n \geq 3$, leurs images forment un polygone régulier.
+- **$az^2 + bz + c = 0$** ($a \neq 0$) dans $\mathbb C$ : $z = \dfrac{-b \pm \delta}{2a}$ où $\delta^2 = b^2 - 4ac$ ; $z_1 + z_2 = -\dfrac{b}{a}$, $z_1 z_2 = \dfrac{c}{a}$.
+- Si $P(z_0) = 0$, alors $P(z) = (z - z_0)\,Q(z)$ avec $\deg Q = \deg P - 1$.
+:::

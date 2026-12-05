@@ -328,3 +328,15 @@ Montrer que, pour tout entier $n$, le produit $n(n+1)(n+2)$ est un multiple de $
 On regarde le reste de $n$ modulo $3$. S'il vaut $0$, $3 \mid n$. S'il vaut $1$, alors $n + 2 \equiv 3 \equiv 0$. S'il vaut $2$, alors $n + 1 \equiv 3 \equiv 0$. Dans les trois cas, un des facteurs est un multiple de $3$, donc le produit aussi.
 :::
 ::::
+
+::::summary[Ce qu'il faut savoir]
+- $d \mid a$ ($d \neq 0$) s'il existe $q \in \mathbb Z$ tel que $a = dq$. Si $a \mid b$ et $a \mid c$, alors $a \mid \alpha b + \beta c$ ; la divisibilité est transitive.
+- **Division euclidienne** : pour $a \in \mathbb Z$ et $b \neq 0$, il existe un unique couple $(q, r)$ tel que $a = bq + r$ et $0 \leq r < \lvert b\rvert$.
+- **Congruence** : $a \equiv b \pmod n$ si $n \mid a - b$, si et seulement si $a$ et $b$ ont le même reste modulo $n$.
+- Les congruences s'**additionnent**, se **multiplient** et s'élèvent à une **puissance** : si $a \equiv b$ et $c \equiv d \pmod n$, alors $a + c \equiv b + d$, $ac \equiv bd$ et $a^m \equiv b^m \pmod n$.
+- **Théorème de Fermat** : si $p$ est premier et $p \nmid a$, alors $a^{p-1} \equiv 1 \pmod p$ (et $a^p \equiv a \pmod p$ pour tout entier $a$).
+
+:::offprogram[Pour aller plus loin]
+- Tout nombre premier $p > 5$ vérifie $p \equiv 1, 7, 11, 13, 17, 19, 23$ ou $29 \pmod{30}$ : c'est un résultat d'exercice, à redémontrer si on l'utilise.
+:::
+::::

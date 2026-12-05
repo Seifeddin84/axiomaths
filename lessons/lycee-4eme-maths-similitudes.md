@@ -323,3 +323,13 @@ Déterminer le centre, le rapport et l'axe de $z' = 3\bar z + 2$.
 Rapport $\lvert 3\rvert = 3$. Centre $\dfrac{3\cdot 2 + 2}{1 - 9} = -1$. Comme $\arg 3 = 0$, l'axe passe par $-1$ avec la direction $\dfrac{0}{2} = 0$ : c'est **l'axe des réels**. Contrôle : un réel $x$ est envoyé sur $3x + 2$ et $-1$ est invariant ($-3 + 2 = -1$) ✓.
 :::
 ::::
+
+:::summary[Ce qu'il faut savoir]
+- **Similitude de rapport $k > 0$** : $A'B' = k\,AB$ pour tous points. C'est la composée d'une homothétie et d'une isométrie ; la composée de deux similitudes de rapports $k$ et $k'$ est de rapport $kk'$.
+- Elle conserve angles géométriques, orthogonalité, parallélisme, alignement et barycentre ; elle multiplie les longueurs par $k$, les aires et le produit scalaire par $k^2$.
+- **Directe** (homothétie $\circ$ déplacement) : conserve les angles orientés ; **indirecte** (homothétie $\circ$ antidéplacement) : les change en leurs opposés. Règle des signes pour la composée.
+- Si $A \neq B$ et $C \neq D$, il existe une **unique similitude directe** et une **unique similitude indirecte** qui envoient $A$ sur $C$ et $B$ sur $D$.
+- **Similitude directe** de rapport $k \neq 1$ : un unique point fixe $I$ (centre) ; $IM' = k\,IM$ et $(\overrightarrow{IM}, \overrightarrow{IM'}) \equiv \theta\ [2\pi]$ ; forme réduite $f = h_{(I,k)}\circ r_{(I,\theta)} = r\circ h$.
+- **Écriture complexe** : $z' = az + b$ ($a \neq 0$) est une similitude directe de rapport $\lvert a\rvert$, d'angle $\arg a$, de centre $\dfrac{b}{1-a}$ si $a \neq 1$. $z' = a\bar z + b$ est une similitude indirecte de rapport $\lvert a\rvert$.
+- **Similitude indirecte** de rapport $k \neq 1$ : un centre $I$ et un axe $\Delta$ passant par $I$ ; $f = h_{(I,k)}\circ S_\Delta = S_\Delta\circ h_{(I,k)}$ et $f\circ f = h_{(I,k^2)}$.
+:::

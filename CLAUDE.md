@@ -409,5 +409,11 @@ Workflow for a batch (Seifeddine says "new batch", or `git ls-remote --heads ori
 - 2026-12-05: three Saturday défis from the Instagram set, chosen by Seifeddine for recreation: #517 (p ≡ 1 [3] ⇔ p = x² + 3y²,
   4ème Divisibilité, a² ≡ −3 admitted, pigeonhole), #518 (relation de Fuss, 3ème Produit scalaire, puissance d'un point),
   #519 (Finsler–Hadwiger, 2ème Trigonométrie, Héron + x, y, z tangent lengths). All `defi: true`. First merge of
-  everything to main was asked explicitly by Seifeddine the same day (PRs #87–#91).
-
+  everything to main was asked explicitly by Seifeddine the same day (PRs #87–#91, then #88).
+- 2026-12-05 (Seifeddine): **lesson Synthèse** = last box of every lesson, programme items only (manual wording), with an
+  « Aller à la synthèse » link and « Cours / Synthèse en PDF » buttons (browser print, `LessonAccordion.tsx` + print CSS in
+  `globals.css`). Off-programme items go in a nested `:::offprogram` box, folded with a warning, never printed: pupils must
+  click on purpose (« les élèves moyens ne lisent pas l'étiquette et prennent des zéros »). Rules in `lessons/_GUIDE.md`.
+- 2026-12-05 (Seifeddine): **bac notation**: never write $\mathcal C^1$, $C^n$ ; say « dérivable sur $I$ et de dérivée continue »,
+  « admet une dérivée première / seconde ». **Cauchy–Schwarz is not taught**: either give it as an admitted result in the
+  statement, or prove it in a dedicated part (discriminant of $\int (f + \lambda g)^2 \geq 0$) before using it.

@@ -558,3 +558,14 @@ Soit $ABCD$ la figure. Une isométrie qui la laisse invariante envoie un côté 
 **(a) Carré** : $4$ choix pour l'image de $A$, $2$ voisins pour celle de $B$ : $8$ isométries, soit $4$ déplacements (identité, quarts de tour de centre $O$ dans les deux sens, symétrie centrale) et $4$ symétries orthogonales (deux médiatrices, deux diagonales). **(b) Rectangle non carré** : un côté de longueur $AB = a$ a $2$ positions ($[AB]$ ou le côté opposé), chacune dans $2$ sens : $4$ isométries, soit l'identité, la symétrie centrale et les deux symétries d'axes les médiatrices des côtés. **(c) Triangle équilatéral** : $3\times 2 = 6$ couples, soit $6$ isométries : $3$ déplacements (identité et deux rotations d'angle $\pm\dfrac{2\pi}3$ de centre le centre du triangle) et $3$ symétries d'axes les hauteurs. Contrôle numérique : en testant les $8$, $4$ et $6$ candidates avec les formules $z' = az + b$ et $z' = a\bar z + b$, on retrouve bien $8$, $4$ et $6$ isométries qui conservent la figure.
 :::
 ::::
+
+:::summary[Ce qu'il faut savoir]
+- **Déplacement** : isométrie qui conserve les angles orientés ; **antidéplacement** : isométrie qui les change en leurs opposés. Toute isométrie est l'un ou l'autre, jamais les deux.
+- Déplacements : identité, translations, rotations. Antidéplacements : symétries orthogonales et symétries glissantes.
+- **Règle des signes** : déplacement $\circ$ déplacement et antidéplacement $\circ$ antidéplacement sont des déplacements ; un mélange donne un antidéplacement.
+- Si $AB = CD \neq 0$, il existe un **unique déplacement** et un **unique antidéplacement** qui envoient $A$ sur $C$ et $B$ sur $D$.
+- **Angle d'un déplacement** : $\theta \equiv (\overrightarrow{AB}, \overrightarrow{A'B'})$, indépendant de $A$, $B$. $\theta \equiv 0$ : translation ; sinon rotation d'angle $\theta$. Les angles s'ajoutent dans une composée.
+- Composée de deux rotations d'angles $\theta$, $\theta'$ : rotation d'angle $\theta + \theta'$ si $\theta + \theta' \not\equiv 0\ [2\pi]$, translation sinon.
+- **Écritures complexes** : déplacement $z' = az + b$ avec $\lvert a\rvert = 1$ (rotation de centre $\dfrac{b}{1-a}$ et d'angle $\arg a$ si $a \neq 1$) ; antidéplacement $z' = a\bar z + b$ avec $\lvert a\rvert = 1$ : symétrie orthogonale si $a\bar b + b = 0$, symétrie glissante sinon.
+- Un antidéplacement est la composée d'une symétrie orthogonale et d'une translation.
+:::

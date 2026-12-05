@@ -441,3 +441,11 @@ Montrer que pour tout $x \geq 0$, $e^x \geq 1 + x + \dfrac{x^2}{2}$, puis retrou
 On pose $h(x) = e^x - 1 - x - \dfrac{x^2}{2}$. Alors $h(0) = 0$ et $h'(x) = e^x - 1 - x \geq 0$ (minoration par la tangente). Donc $h$ est croissante sur $[0\,;+\infty[$ et $h(x) \geq h(0) = 0$. Contrôle : $e^1 = 2{,}718 \geq 2{,}5$ ✓ et $e^2 = 7{,}389 \geq 5$ ✓. Pour $x > 0$, on divise par $x$ : $\dfrac{e^x}{x} \geq \dfrac1x + 1 + \dfrac{x}{2} \geq \dfrac x2$, et $\dfrac x2 \to +\infty$. Par comparaison, $\dfrac{e^x}{x} \to +\infty$.
 :::
 ::::
+
+:::summary[Ce qu'il faut savoir]
+- $\exp$ est la réciproque de $\ln$ : pour $x \in \mathbb R$ et $y > 0$, $y = e^x \iff x = \ln y$. On a $e^x > 0$, $e^0 = 1$, $e^1 = e$, et $\exp$ est strictement croissante sur $\mathbb R$.
+- $e^{a+b} = e^a e^b$, $e^{-a} = \dfrac{1}{e^a}$, $e^{a-b} = \dfrac{e^a}{e^b}$, $(e^a)^n = e^{na}$.
+- $(e^x)' = e^x$ et $(e^{u})' = u'\,e^{u}$ ; $e^x \geq 1 + x$ pour tout réel $x$.
+- **Limites** : $\lim\limits_{x \to +\infty} e^x = +\infty$, $\lim\limits_{x \to -\infty} e^x = 0$, $\lim\limits_{x \to +\infty} \dfrac{e^x}{x} = +\infty$, $\lim\limits_{x \to -\infty} x\,e^x = 0$, $\lim\limits_{x \to 0} \dfrac{e^x - 1}{x} = 1$.
+- **Base $a > 0$** : $a^x = e^{x\ln a}$, $(a^x)' = \ln a \cdot a^x$ ; croissante si $a > 1$, décroissante si $0 < a < 1$.
+:::

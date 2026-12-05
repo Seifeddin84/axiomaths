@@ -337,3 +337,11 @@ Trouver toutes les fonctions $f$ dérivables sur $\mathbb R$ telles que $f'(x) =
 Comme $f$ est dérivable, $x \longmapsto f(-x)$ l'est aussi, donc $f'$ est dérivable. On dérive l'égalité : $f''(x) = -f'(-x)$. Or $f'(-x) = f\bigl(-(-x)\bigr) = f(x)$ (l'égalité de départ, en $-x$), donc $f'' = -f$, c'est-à-dire $f'' + f = 0$ et $f(x) = A\cos x + B\sin x$. Reste à imposer l'égalité de départ : $f'(x) = -A\sin x + B\cos x$ et $f(-x) = A\cos x - B\sin x$. Ces deux fonctions sont égales pour tout $x$ si et seulement si $B = A$. Les solutions sont les $f(x) = A(\cos x + \sin x)$. Contrôle avec $A = 1$ en $x = 0{,}5$ : $f'(0{,}5) = \cos 0{,}5 - \sin 0{,}5 \approx 0{,}3982$ et $f(-0{,}5) = \cos 0{,}5 - \sin 0{,}5 \approx 0{,}3982$ ✓.
 :::
 ::::
+
+:::summary[Ce qu'il faut savoir]
+- **Résoudre** une équation différentielle, c'est trouver **toutes** les fonctions dérivables qui la vérifient pour tout réel $x$.
+- $y' = ay$ : les solutions sont $x \mapsto C\,e^{ax}$, $C \in \mathbb R$ ; avec la condition $y(x_0) = y_0$, la solution est unique : $y_0\,e^{a(x - x_0)}$.
+- $y' = ay + b$ ($a \neq 0$) : les solutions sont $x \mapsto C\,e^{ax} - \dfrac{b}{a}$, $C \in \mathbb R$ (la constante $-\dfrac{b}{a}$ est la solution constante).
+- $y'' + \omega^2 y = 0$ ($\omega > 0$) : les solutions sont $x \mapsto A\cos(\omega x) + B\sin(\omega x)$, $A, B \in \mathbb R$ ; elles sont périodiques de période $\dfrac{2\pi}{\omega}$.
+- Forme amplitude-phase : $A\cos\omega x + B\sin\omega x = R\cos(\omega x - \varphi)$ avec $R = \sqrt{A^2 + B^2}$, $\cos\varphi = \dfrac{A}{R}$, $\sin\varphi = \dfrac{B}{R}$.
+:::
