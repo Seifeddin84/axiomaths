@@ -31,3 +31,5 @@ Tout le chapitre [Théorème de Thalès et sa réciproque](/lycee/1ere/toutes-se
 - [Exercice n°236 : Le cercle d'Apollonius](/lycee/1ere/toutes-sections/theoreme-de-thales-et-sa-reciproque#ex-0000236)
 
 - [Exercice n°239 : Challenge : de Ménélaüs à Céva](/lycee/1ere/toutes-sections/theoreme-de-thales-et-sa-reciproque#ex-0000239)
+
+- [Exercice n°506 : دائرتان داخل دائرة ومجموع الشعاعين](/college/9eme/%D9%85%D8%A8%D8%B1%D9%87%D9%86%D8%A9-%D8%B7%D8%A7%D9%84%D8%B3-%D9%88%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%D8%A7%D8%AA%D9%87%D8%A7#ex-0000506)

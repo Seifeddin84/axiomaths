@@ -72,8 +72,19 @@ photos/screenshots or by generating new ones in the house style.
   `source_checked` (true seulement si le contenu propre de la page a été lu pendant la session et correspond),
   `idea` (technique, identifiant court partagé entre chapitres : `telescopage`, `denestage`…),
   `dressing` (habillage dans le chapitre), `rung` (1 technique nue · 2 habillages · 3 déguisement fort ·
-  4 piège · 5 transfert). `source` reste le texte affiché. Ne renseigner `idea` / `dressing` que si c'est
-  évident, jamais pour combler une case.
+  4 piège · 5 transfert). `source` reste le texte affiché. **Depuis le 2026-12-05 (Seifeddine) : `idea`, `dressing`
+  et `rung` sont renseignés sur chaque nouvel exercice** (généré, adapté ou scanné) ; `idea` est l'identifiant de la
+  technique (le même sur toute l'échelle), `dressing` dit en quelques mots ce qui change à cet échelon. Pas d'`idea`
+  inventée pour remplir : si l'exercice n'a pas d'idée claire, on le dit dans la PR.
+- **R7. Échelles (Seifeddine, 2026-12-05).** Tout bon problème, et **chaque exercice venu d'un scan**, est décliné
+  en échelle : on cherche systématiquement une version pour **chaque niveau du collège** (7ème, 8ème, 9ème : nombres,
+  aires, triangles isométriques, Thalès, Pythagore, repère, volumes…), puis des versions lycée avec l'outil propre au
+  niveau (1ère quart de tour / rapports trigonométriques, 2ème rotations / homothéties / loi des sinus, 3ème produit
+  scalaire / formules d'addition / complexes, 4ème Maths déplacements, antidéplacements, similitudes, et les sections
+  Sciences Exp., Technique, Informatique quand le chapitre existe). Varier aussi le **type** (calcul, preuve guidée,
+  contre-exemple / piège, réciproque, transfert dans l'espace ou en analyse) et la **difficulté** (au moins un Facile
+  par échelle ; jamais un lot entièrement Difficile). Une adaptation impossible à un niveau (outil absent du programme)
+  est sautée et signalée dans la PR. Toutes les versions partagent la même `idea` et se lient dans les deux sens.
 - **R6. Ordre des vagues** pour la suite des imports et générations : d'abord **3ème Économie (3 ES) et 8ème**,
   puis **1ère année et 2ème Sciences**.
 - **Étoiles → difficulté** (séries .tex) : ★ et ★★ → Facile, ★★★ → Moyen, ★★★★ → Difficile.
@@ -225,6 +236,9 @@ average pupil**: detailed, clean, nothing skipped.
 
 ## 7. Extraction from photos — rules
 
+- After extracting a scan, apply **R7**: propose (and, unless told otherwise, write in the same PR) collège and
+  other-level versions of each good exercise, with `idea` / `dressing` / `rung` filled in.
+
 - Be faithful to the text. Silently fix pure typos/OCR noise
   ("dérivable en à droite" → "dérivable à droite", "primitive de U" → "de u").
 - If the statement is **mathematically wrong** (false for some n, wrong value),
@@ -273,7 +287,7 @@ average pupil**: detailed, clean, nothing skipped.
 
 ## 10. Known quirks
 
-- UIDs run 1–452 with no gap (2026-12-04); #70 and #74 are `.mdx`.
+- UIDs run 1–519 with no gap (2026-12-05); #70 and #74 are `.mdx`.
 - Collège 9ème files #62–66 have `section: "التاسعة أساسي"` (harmless; validator ignores collège sections).
 
 ## 11. Inbox hand-off from `_maths_tutoring`
@@ -368,6 +382,34 @@ Workflow for a batch (Seifeddine says "new batch", or `git ls-remote --heads ori
   « a = 1 + e^{iθ} » (Ex. 1, 2°) : lu e^{iθ}, signalé dans `sujet.yaml`. Le problème ne cite pas Wallis mais démontre la
   récurrence et le produit de Wallis (u_n = ∫₀^∞ dt/chⁿt = W_{n-1}) : la fiche Wallis le renvoie vers #403, avec la précision que
   le nom n'apparaît pas dans le sujet. Pour compiler `axiobac` dans l'environnement : `apt-get install texlive-lang-french texlive-fonts-extra`.
+- 2026-12-05: first scan of the 1986 CNP manual « Mathématique, 5ème année de l'enseignement secondaire (Math-Sciences
+  et Math-Technique) » (old 5ème = today's 2ème Sciences): #453–476, `provenance: scan`, `year: 1986`, `professor: null`.
+  Its legend (Démonstration, Exemple, Remarque, Propriété, Exercice d'application / résolu / de recherche, Thème de
+  recherche) maps well onto `rung`. The 7 « Discuter suivant m » equations of p. 127 were split one per file (practice
+  set, `idea: signe-des-racines`). Exercises that point to a course remark not on the photo were left out.
+- 2026-12-05 (Seifeddine): **similar triangles are not in the programme.** In the 2ème Sciences manual they appear only in
+  the *Explorer* activities 35–36 of « Trigonométrie et mesure des grandeurs », not in its *Synthèse* (pp. 85–86: loi des
+  sinus, aire et 2R = abc/2S, El-Kashi, 3 cas d'isométrie, and the metric relations of the right triangle AH·BC = AB·AC,
+  AH² = HB·HC, AB² = BH·BC, which pupils may quote directly). Checked on the book by Seifeddine. In activity 35 itself,
+  question 2 is the SAS case and question 3 the SSS case. Rule: prove with programme tools (rapports trigonométriques, loi des sinus, El-Kashi,
+  Pythagore, homothéties), then **name** the similarity at the end in a `:::remark` (« ces triangles sont dits semblables »),
+  or give it as *Autre méthode, pour les curieux*. #479 was rewritten this way; practice set #481–486 (`idea: triangles-semblables`).
+  Lesson: "it's in the textbook" ≠ "it's in the programme" — check the *Synthèse* before relying on a tool.
+- 2026-12-05 (Seifeddine): **ladders, not islands.** A good problem becomes a ladder across levels and difficulties: a
+  numeric collège version (Facile, rung 1), a guided lycée proof (rung 2), a version with the level's own tool (rotation,
+  homothétie, produit scalaire, complexes, similitude, déplacement/antidéplacement; rung 3), a converse or a disguise
+  (rung 4), an analysis transfer (rung 5). Same `idea` across the ladder, linked both ways. First ladders: #490–508
+  (triangular numbers, perpendicular chords, square and 45°, arctan/Machin, tangent circles r = r₁ + r₂, Ptolémée).
+  Never ship a batch that is all Difficile (the Wirtinger batch #487–489 was).
+- 2026-12-05 (Seifeddine): R7 (ladders for every scan and every good problem, every collège level, varied types and
+  difficulties) and `idea`/`dressing`/`rung` on every new exercise. Second ladder batch: Viviani (#509 7ème aires,
+  #510 8ème triangles isométriques, #511 8ème tétraèdre, #512 9ème contre-exemple, #514 1ère sinus) and Erdős–Mordell
+  (#513 9ème repère, #515 2ème équilatéral, #516 3ème cas général). Pythagore is a **9ème** tool (العلاقات القياسية),
+  not 8ème; the pyramid volume is 8ème (الهرم والمخروط والكرة).
+- 2026-12-05: three Saturday défis from the Instagram set, chosen by Seifeddine for recreation: #517 (p ≡ 1 [3] ⇔ p = x² + 3y²,
+  4ème Divisibilité, a² ≡ −3 admitted, pigeonhole), #518 (relation de Fuss, 3ème Produit scalaire, puissance d'un point),
+  #519 (Finsler–Hadwiger, 2ème Trigonométrie, Héron + x, y, z tangent lengths). All `defi: true`. First merge of
+  everything to main was asked explicitly by Seifeddine the same day (PRs #87–#91, then #88).
 - 2026-12-05 (Seifeddine): **lesson Synthèse** = last box of every lesson, programme items only (manual wording), with an
   « Aller à la synthèse » link and « Cours / Synthèse en PDF » buttons (browser print, `LessonAccordion.tsx` + print CSS in
   `globals.css`). Off-programme items go in a nested `:::offprogram` box, folded with a warning, never printed: pupils must

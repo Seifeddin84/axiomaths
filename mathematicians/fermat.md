@@ -33,3 +33,5 @@ Pierre de Fermat, juriste au Parlement de Toulouse, fut un mathématicien « ama
 ## Dans les exercices d'AxioMath
 
 - [Exercice n°385 : Droites de Kiepert : concours et conique](/lycee/3eme/mathematiques/produit-scalaire-dans-le-plan#ex-0000385)
+
+- [Exercice n°517 : Défi : les nombres premiers de la forme x² + 3y²](/lycee/4eme/mathematiques/divisibilite-dans-z#ex-0000517)
