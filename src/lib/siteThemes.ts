@@ -11,35 +11,39 @@ const GARAMOND = GF + 'EB+Garamond:ital,wght@0,400;0,600;0,700;1,400'; // + Play
 const PT = GF + 'PT+Sans:wght@400;700&family=PT+Serif:ital,wght@0,400;0,700;1,400';
 const ATKINSON = GF + 'Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400';
 
+// Labels are what visitors read in the menu; ids are stored in their browsers, so they never change.
+// Listed in the order shown in the menu (default first).
 export const SITE_THEMES = [
-  { id: 'classic', label: 'Classique (orange / teal)', fonts: null },
-  { id: 'manuel', label: 'Manuel (bleu encre)', fonts: null }, // Crimson Pro is already loaded
-  { id: 'vert', label: 'Vert pastel', fonts: null },
-  { id: 'mir', label: 'Mir (noir + bleu, russe)', fonts: PT },
-  { id: 'lebosse', label: 'Lebossé (noir + brique)', fonts: GARAMOND },
-  { id: 'lebosse-vert', label: 'Lebossé vert bouteille (par défaut)', fonts: GARAMOND },
-  { id: 'lebosse-bleu', label: 'Lebossé bleu de Prusse', fonts: GARAMOND },
-  { id: 'lebosse-noir', label: 'Lebossé noir + rouge', fonts: GARAMOND },
-  { id: 'mir-pur', label: 'Mir pur (livre, noir)', fonts: null }, // Computer Modern, self-hosted in public/fonts/cmu
-  { id: 'lisible', label: 'Lisible (indigo)', fonts: ATKINSON },
+  { id: 'bleu', label: 'Bleu, fond blanc (par défaut)', fonts: null }, // Manuel's navy palette + Roboto everywhere
+  { id: 'classic', label: 'Orange et turquoise', fonts: null },
+  { id: 'vert', label: 'Vert doux', fonts: null },
+  { id: 'lisible', label: 'Grande lisibilité', fonts: ATKINSON },
+  { id: 'manuel', label: 'Manuel scolaire (bleu)', fonts: null }, // Crimson Pro is already loaded
+  { id: 'lebosse-vert', label: 'Livre ancien, vert', fonts: GARAMOND },
+  { id: 'lebosse-bleu', label: 'Livre ancien, bleu', fonts: GARAMOND },
+  { id: 'lebosse', label: 'Livre ancien, brique', fonts: GARAMOND },
+  { id: 'lebosse-noir', label: 'Livre ancien, noir et rouge', fonts: GARAMOND },
+  { id: 'mir', label: 'Manuel russe, bleu', fonts: PT },
+  { id: 'mir-pur', label: 'Manuel russe, noir', fonts: null }, // Computer Modern, self-hosted in public/fonts/cmu
 ] as const;
 
 export const FONT_PACKS = [
-  { id: 'theme', label: 'Police du thème', fonts: null },
-  { id: 'cmu', label: 'Computer Modern (Mir pur)', fonts: null }, // self-hosted, loaded on first use
-  { id: 'garamond', label: 'Garamond (Lebossé)', fonts: GARAMOND },
-  { id: 'pt', label: 'PT Serif (Mir)', fonts: PT },
-  { id: 'crimson', label: 'Crimson (Manuel)', fonts: null },
-  { id: 'atkinson', label: 'Atkinson (Lisible)', fonts: ATKINSON },
-  { id: 'roboto', label: 'Roboto (Classique)', fonts: null },
+  { id: 'theme', label: 'Celle du thème', fonts: null },
+  { id: 'atkinson', label: 'Très lisible (Atkinson)', fonts: ATKINSON },
+  { id: 'roboto', label: 'Moderne (Roboto et Lora)', fonts: null },
+  { id: 'crimson', label: 'Manuel scolaire (Crimson)', fonts: null },
+  { id: 'garamond', label: 'Livre ancien (Garamond)', fonts: GARAMOND },
+  { id: 'pt', label: 'Manuel russe (PT Serif)', fonts: PT },
+  { id: 'cmu', label: 'Style LaTeX (Computer Modern)', fonts: null }, // self-hosted, loaded on first use
 ] as const;
 
 export type SiteThemeId = (typeof SITE_THEMES)[number]['id'];
 export type FontPackId = (typeof FONT_PACKS)[number]['id'];
 
-/** What every visitor sees until they pick something else (decided 2026-12-04). */
-export const DEFAULT_THEME: SiteThemeId = 'lebosse-vert';
-export const DEFAULT_THEME_FONTS = GARAMOND;
+/** What every visitor sees until they pick something else (decided 2026-12-04, afternoon: white paper, navy, Roboto). */
+export const DEFAULT_THEME: SiteThemeId = 'bleu';
+/** Extra stylesheet the default theme needs, linked in <head> (none: Roboto is always loaded). */
+export const DEFAULT_THEME_FONTS: string | null = null;
 
 export const THEME_STORAGE_KEY = 'ax-theme';
 export const DARK_STORAGE_KEY = 'theme';
