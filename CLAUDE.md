@@ -273,7 +273,7 @@ average pupil**: detailed, clean, nothing skipped.
 
 ## 10. Known quirks
 
-- UIDs run 1–452 with no gap (2026-12-04); #70 and #74 are `.mdx`.
+- UIDs run 1–489 with no gap (2026-12-05); #70 and #74 are `.mdx`.
 - Collège 9ème files #62–66 have `section: "التاسعة أساسي"` (harmless; validator ignores collège sections).
 
 ## 11. Inbox hand-off from `_maths_tutoring`
@@ -368,3 +368,16 @@ Workflow for a batch (Seifeddine says "new batch", or `git ls-remote --heads ori
   « a = 1 + e^{iθ} » (Ex. 1, 2°) : lu e^{iθ}, signalé dans `sujet.yaml`. Le problème ne cite pas Wallis mais démontre la
   récurrence et le produit de Wallis (u_n = ∫₀^∞ dt/chⁿt = W_{n-1}) : la fiche Wallis le renvoie vers #403, avec la précision que
   le nom n'apparaît pas dans le sujet. Pour compiler `axiobac` dans l'environnement : `apt-get install texlive-lang-french texlive-fonts-extra`.
+- 2026-12-05: first scan of the 1986 CNP manual « Mathématique, 5ème année de l'enseignement secondaire (Math-Sciences
+  et Math-Technique) » (old 5ème = today's 2ème Sciences): #453–476, `provenance: scan`, `year: 1986`, `professor: null`.
+  Its legend (Démonstration, Exemple, Remarque, Propriété, Exercice d'application / résolu / de recherche, Thème de
+  recherche) maps well onto `rung`. The 7 « Discuter suivant m » equations of p. 127 were split one per file (practice
+  set, `idea: signe-des-racines`). Exercises that point to a course remark not on the photo were left out.
+- 2026-12-05 (Seifeddine): **similar triangles are not in the programme.** In the 2ème Sciences manual they appear only in
+  the *Explorer* activities 35–36 of « Trigonométrie et mesure des grandeurs », not in its *Synthèse* (pp. 85–86: loi des
+  sinus, aire et 2R = abc/2S, El-Kashi, 3 cas d'isométrie, and the metric relations of the right triangle AH·BC = AB·AC,
+  AH² = HB·HC, AB² = BH·BC, which pupils may quote directly). Checked on the book by Seifeddine. In activity 35 itself,
+  question 2 is the SAS case and question 3 the SSS case. Rule: prove with programme tools (rapports trigonométriques, loi des sinus, El-Kashi,
+  Pythagore, homothéties), then **name** the similarity at the end in a `:::remark` (« ces triangles sont dits semblables »),
+  or give it as *Autre méthode, pour les curieux*. #479 was rewritten this way; practice set #481–486 (`idea: triangles-semblables`).
+  Lesson: "it's in the textbook" ≠ "it's in the programme" — check the *Synthèse* before relying on a tool.

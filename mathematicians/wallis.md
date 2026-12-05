@@ -30,3 +30,5 @@ Le problème du Bac 2001 (session principale) démontre lui aussi le produit de 
 - [Exercice n°143 : La formule de Stirling : ln(n!), intégrales de Wallis et √(2π)](/lycee/4eme/mathematiques/integrales#ex-0000143)
 
 - [Exercice n°403 : Les intégrales de 1/chⁿ(t) et le produit de Wallis (Bac 2001)](/lycee/4eme/mathematiques/integrales#ex-0000403)
+
+- [Exercice n°487 : Inégalité de Wirtinger et intégrales de Wallis](/lycee/4eme/mathematiques/integrales#ex-0000487)

@@ -21,3 +21,4 @@ Ménélaüs d'Alexandrie, astronome et géomètre du Ier siècle, est l'auteur d
 ## Dans les exercices d'AxioMath
 
 - [Exercice n°239 : Challenge : de Ménélaüs à Céva](/lycee/1ere/toutes-sections/theoreme-de-thales-et-sa-reciproque#ex-0000239)
+- [Exercice n°470 : Théorème de Ménélaüs par les homothéties](/lycee/2eme/sciences/homotheties#ex-0000470)
