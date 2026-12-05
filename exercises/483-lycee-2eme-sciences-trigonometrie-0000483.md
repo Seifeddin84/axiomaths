@@ -13,7 +13,7 @@ difficulty: "Moyen"
 points: null
 tags: ["el-kashi", "triangles", "proportionnalite", "cosinus"]
 provenance: "adapted"
-adapted_from: "activité 35 (question 2) du manuel de 2ème Sciences (tome 2), démontrée avec le théorème d'El-Kashi"
+adapted_from: "activité 35 (question 3) du manuel de 2ème Sciences (tome 2), démontrée avec le théorème d'El-Kashi"
 idea: "triangles-semblables"
 dressing: "côtés proportionnels donc angles égaux, par El-Kashi"
 rung: 2

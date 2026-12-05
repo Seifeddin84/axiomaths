@@ -374,8 +374,10 @@ Workflow for a batch (Seifeddine says "new batch", or `git ls-remote --heads ori
   recherche) maps well onto `rung`. The 7 « Discuter suivant m » equations of p. 127 were split one per file (practice
   set, `idea: signe-des-racines`). Exercises that point to a course remark not on the photo were left out.
 - 2026-12-05 (Seifeddine): **similar triangles are not in the programme.** In the 2ème Sciences manual they appear only in
-  the *Explorer* activities 35–36 of « Trigonométrie et mesure des grandeurs », not in its *Synthèse* (which has the loi des
-  sinus, El-Kashi, area formulas). Rule: prove with programme tools (rapports trigonométriques, loi des sinus, El-Kashi,
+  the *Explorer* activities 35–36 of « Trigonométrie et mesure des grandeurs », not in its *Synthèse* (pp. 85–86: loi des
+  sinus, aire et 2R = abc/2S, El-Kashi, 3 cas d'isométrie, and the metric relations of the right triangle AH·BC = AB·AC,
+  AH² = HB·HC, AB² = BH·BC, which pupils may quote directly). Checked on the book by Seifeddine. In activity 35 itself,
+  question 2 is the SAS case and question 3 the SSS case. Rule: prove with programme tools (rapports trigonométriques, loi des sinus, El-Kashi,
   Pythagore, homothéties), then **name** the similarity at the end in a `:::remark` (« ces triangles sont dits semblables »),
   or give it as *Autre méthode, pour les curieux*. #479 was rewritten this way; practice set #481–486 (`idea: triangles-semblables`).
   Lesson: "it's in the textbook" ≠ "it's in the programme" — check the *Synthèse* before relying on a tool.

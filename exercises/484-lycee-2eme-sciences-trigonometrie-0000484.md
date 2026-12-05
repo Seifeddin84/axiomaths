@@ -14,7 +14,7 @@ points: null
 tags: ["el-kashi", "loi-des-sinus", "second-degre", "contre-exemple"]
 recommended: true
 provenance: "adapted"
-adapted_from: "activité 35 (question 3) du manuel de 2ème Sciences (tome 2), avec un contre-exemple classique"
+adapted_from: "activité 35 (question 2) du manuel de 2ème Sciences (tome 2), avec un contre-exemple classique"
 idea: "triangles-semblables"
 dressing: "angle compris entre deux côtés proportionnels, et piège de l'angle non compris"
 rung: 4
