@@ -273,7 +273,7 @@ average pupil**: detailed, clean, nothing skipped.
 
 ## 10. Known quirks
 
-- UIDs run 1–486 with no gap (2026-12-05); #70 and #74 are `.mdx`.
+- UIDs run 1–489 with no gap (2026-12-05); #70 and #74 are `.mdx`.
 - Collège 9ème files #62–66 have `section: "التاسعة أساسي"` (harmless; validator ignores collège sections).
 
 ## 11. Inbox hand-off from `_maths_tutoring`
