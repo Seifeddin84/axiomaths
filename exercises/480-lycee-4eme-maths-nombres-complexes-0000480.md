@@ -119,5 +119,5 @@ Au 1., oublier de justifier que l'ordonnée de $I$ est positive : sans cela, $z_
 :::
 
 :::remark[La même identité, autrement]
-La même égalité est démontrée dans l'[exercice n°477](/lycee/1ere/toutes-sections/rapports-trigonometriques-d-un-angle-aigu-et-relations-metriques-dans-un-triangle-rectangle#ex-0000477) (tangentes et Pythagore, 1ère), l'[exercice n°478](/lycee/1ere/toutes-sections/rapports-trigonometriques-d-un-angle-aigu-et-relations-metriques-dans-un-triangle-rectangle#ex-0000478) (trigonométrie, 1ère), l'[exercice n°479](/lycee/2eme/sciences/trigonometrie#ex-0000479) (symétrie et triangles semblables, 2ème).
+La même égalité est démontrée dans l'[exercice n°477](/lycee/1ere/toutes-sections/rapports-trigonometriques-d-un-angle-aigu-et-relations-metriques-dans-un-triangle-rectangle#ex-0000477) (tangentes et Pythagore, 1ère), l'[exercice n°478](/lycee/1ere/toutes-sections/rapports-trigonometriques-d-un-angle-aigu-et-relations-metriques-dans-un-triangle-rectangle#ex-0000478) (trigonométrie, 1ère), l'[exercice n°479](/lycee/2eme/sciences/trigonometrie#ex-0000479) (symétrie et loi des sinus, 2ème).
 :::

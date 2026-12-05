@@ -273,7 +273,7 @@ average pupil**: detailed, clean, nothing skipped.
 
 ## 10. Known quirks
 
-- UIDs run 1–480 with no gap (2026-12-05); #70 and #74 are `.mdx`.
+- UIDs run 1–486 with no gap (2026-12-05); #70 and #74 are `.mdx`.
 - Collège 9ème files #62–66 have `section: "التاسعة أساسي"` (harmless; validator ignores collège sections).
 
 ## 11. Inbox hand-off from `_maths_tutoring`
@@ -373,3 +373,9 @@ Workflow for a batch (Seifeddine says "new batch", or `git ls-remote --heads ori
   Its legend (Démonstration, Exemple, Remarque, Propriété, Exercice d'application / résolu / de recherche, Thème de
   recherche) maps well onto `rung`. The 7 « Discuter suivant m » equations of p. 127 were split one per file (practice
   set, `idea: signe-des-racines`). Exercises that point to a course remark not on the photo were left out.
+- 2026-12-05 (Seifeddine): **similar triangles are not in the programme.** In the 2ème Sciences manual they appear only in
+  the *Explorer* activities 35–36 of « Trigonométrie et mesure des grandeurs », not in its *Synthèse* (which has the loi des
+  sinus, El-Kashi, area formulas). Rule: prove with programme tools (rapports trigonométriques, loi des sinus, El-Kashi,
+  Pythagore, homothéties), then **name** the similarity at the end in a `:::remark` (« ces triangles sont dits semblables »),
+  or give it as *Autre méthode, pour les curieux*. #479 was rewritten this way; practice set #481–486 (`idea: triangles-semblables`).
+  Lesson: "it's in the textbook" ≠ "it's in the programme" — check the *Synthèse* before relying on a tool.

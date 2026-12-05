@@ -99,5 +99,5 @@ Au 3., développer $r^2$ et $AE^2$ séparément : c'est long et on s'y perd. Les
 :::
 
 :::remark[La même identité, autrement]
-La même égalité est démontrée dans l'[exercice n°477](/lycee/1ere/toutes-sections/rapports-trigonometriques-d-un-angle-aigu-et-relations-metriques-dans-un-triangle-rectangle#ex-0000477) (tangentes et Pythagore, 1ère), l'[exercice n°479](/lycee/2eme/sciences/trigonometrie#ex-0000479) (symétrie et triangles semblables, 2ème), l'[exercice n°480](/lycee/4eme/mathematiques/nombres-complexes#ex-0000480) (nombres complexes, 4ème).
+La même égalité est démontrée dans l'[exercice n°477](/lycee/1ere/toutes-sections/rapports-trigonometriques-d-un-angle-aigu-et-relations-metriques-dans-un-triangle-rectangle#ex-0000477) (tangentes et Pythagore, 1ère), l'[exercice n°479](/lycee/2eme/sciences/trigonometrie#ex-0000479) (symétrie et loi des sinus, 2ème), l'[exercice n°480](/lycee/4eme/mathematiques/nombres-complexes#ex-0000480) (nombres complexes, 4ème).
 :::

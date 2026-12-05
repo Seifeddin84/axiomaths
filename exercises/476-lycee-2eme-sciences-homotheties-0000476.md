@@ -69,3 +69,7 @@ Dans un trapèze, les côtés non parallèles se coupent au centre d'une homoth�
 :::trap
 Le manuel imprime « $(AC)$ et $(BC)$ », qui se coupent en $C$ : il faut lire $(AC)$ et $(BD)$.
 :::
+
+:::remark[Les diagonales]
+Les diagonales du trapèze se coupent au centre d'une homothétie de rapport **négatif** : voir l'[exercice n°486](/lycee/2eme/sciences/homotheties#ex-0000486).
+:::

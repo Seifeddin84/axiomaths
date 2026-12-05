@@ -5,18 +5,18 @@ level: "2eme"
 section: ["Sciences", "Informatique"]
 chapter: "Trigonométrie"
 source: "Axiomaths"
-title: "Centre du cercle inscrit : la symétrie qui révèle l'angle droit"
+title: "Centre du cercle inscrit : symétrie et loi des sinus"
 country: "Tunisie"
 year: 2026
 professor: "Axiomaths"
 difficulty: "Difficile"
 points: null
-tags: ["cercle-inscrit", "triangles-semblables", "symetrie-orthogonale", "bissectrice", "triangle-rectangle"]
+tags: ["cercle-inscrit", "loi-des-sinus", "symetrie-orthogonale", "bissectrice", "triangle-rectangle"]
 recommended: true
 provenance: "adapted"
 adapted_from: "identité vue sur Instagram (@math.kashani58), énoncée sans preuve ; questions et solutions Axiomaths"
 idea: "distance-sommet-centre-inscrit"
-dressing: "symétrie par rapport à une bissectrice et triangles semblables"
+dressing: "symétrie par rapport à une bissectrice et loi des sinus"
 rung: 3
 ---
 
@@ -33,22 +33,16 @@ Soit $P$ le symétrique de $C$ par rapport à la droite $(BI)$.
 
    b. En déduire que $\widehat{IPA} = 135°$.
 
-3. Montrer que $\widehat{AIP} = \dfrac{\beta}{2}$.
+3. Montrer que $\widehat{AIP} = \dfrac{\beta}{2}$ et que $\widehat{AIB} = 135°$.
 
 4.
-   a. Montrer que les triangles $AIP$ et $ABI$ sont semblables.
+   a. En appliquant la loi des sinus dans le triangle $AIP$, montrer que $AP = \dfrac{AI\,\sin\frac{\beta}{2}}{\sin 135°}$.
 
-   b. En déduire que $AI^2 = AB \times AP$.
+   b. En appliquant la loi des sinus dans le triangle $ABI$, montrer que $AI = \dfrac{AB\,\sin\frac{\beta}{2}}{\sin 135°}$.
+
+   c. En déduire que $\dfrac{AP}{AI} = \dfrac{AI}{AB}$, puis que $AI^2 = AB \times AP$.
 
 5. Conclure que $AI^2 = AB\,(AB - BC)$. En posant $AB = a$, $BC = b$ et $AI = c$, cela s'écrit $a^2 - c^2 = ab$.
-
-6. **Et si l'angle en $C$ n'est pas droit ?** On suppose seulement que $ABC$ est un triangle tel que $BC < AB$. On note $\gamma = \widehat{ACB}$ et on définit $P$ de la même façon.
-
-   a. Montrer que $P \in [AB]$, que $\widehat{IPA} = 180° - \dfrac{\gamma}{2}$ et que $\widehat{AIP} = \dfrac{\gamma - \alpha}{2}$.
-
-   b. Montrer que $AI^2 = AB \times AP$ si et seulement si $\gamma = 90°$.
-
-   c. En déduire que, dans un triangle $ABC$ quelconque, $AI^2 = AB\,(AB - BC)$ si et seulement si $ABC$ est rectangle en $C$.
 
 ---
 ## Solution
@@ -57,10 +51,10 @@ Soit $P$ le symétrique de $C$ par rapport à la droite $(BI)$.
 Une symétrie orthogonale conserve les **distances** et les **angles**. La bissectrice d'un angle en est un **axe de symétrie** : la symétrie d'axe la bissectrice de $\widehat{xOy}$ échange les demi-droites $[Ox)$ et $[Oy)$.
 :::
 
-:::property[Triangles semblables]
-Deux triangles sont **semblables** s'ils ont leurs angles deux à deux égaux ; leurs côtés homologues sont alors proportionnels.
+:::property[Loi des sinus]
+Dans un triangle $ABC$, avec $a = BC$, $b = AC$ et $c = AB$ :
 
-Il suffit que deux angles soient égaux deux à deux, ou qu'un angle soit égal et compris entre deux côtés proportionnels.
+$$\boxed{\dfrac{a}{\sin\widehat{A}} = \dfrac{b}{\sin\widehat{B}} = \dfrac{c}{\sin\widehat{C}}}$$
 :::
 
 1. $(BI)$ est la bissectrice de $\widehat{ABC}$. La symétrie $s$ d'axe $(BI)$ transforme la demi-droite $[BC)$ en $[BA)$.
@@ -78,23 +72,32 @@ Il suffit que deux angles soient égaux deux à deux, ou qu'un angle soit égal 
 
       $$\displaystyle \widehat{IPA} = 180° - 45° = 135°$$
 
-3. Dans le triangle $AIP$ : $\widehat{IAP} = \dfrac{\alpha}{2}$ ($(AI)$ est la bissectrice et $P \in [AB]$).
+3. $(AI)$ et $(BI)$ sont des bissectrices : $\widehat{IAB} = \dfrac{\alpha}{2}$ et $\widehat{IBA} = \dfrac{\beta}{2}$. Comme $\alpha + \beta = 90°$ :
 
-   $$\displaystyle \widehat{AIP} = 180° - 135° - \dfrac{\alpha}{2} = 45° - \dfrac{\alpha}{2}$$
+   $$\displaystyle \dfrac{\alpha}{2} + \dfrac{\beta}{2} = 45°$$
 
-   Or $\alpha + \beta = 90°$, donc $45° = \dfrac{\alpha}{2} + \dfrac{\beta}{2}$ et $\boxed{\widehat{AIP} = \dfrac{\beta}{2}}$.
+   Dans le triangle $AIP$ ($P \in [AB]$, donc $\widehat{IAP} = \dfrac{\alpha}{2}$) :
+
+   $$\displaystyle \widehat{AIP} = 180° - 135° - \dfrac{\alpha}{2} = 45° - \dfrac{\alpha}{2} = \dfrac{\beta}{2}$$
+
+   Dans le triangle $AIB$ :
+
+   $$\displaystyle \widehat{AIB} = 180° - \dfrac{\alpha}{2} - \dfrac{\beta}{2} = 180° - 45° = 135°$$
 
 4.
-   a. Dans les triangles $AIP$ et $ABI$ :
+   a. Dans le triangle $AIP$, le côté $AP$ est opposé à l'angle $\widehat{AIP} = \dfrac{\beta}{2}$ et le côté $AI$ à l'angle $\widehat{IPA} = 135°$. D'après la loi des sinus :
 
-      - $\widehat{IAP} = \widehat{BAI} = \dfrac{\alpha}{2}$ (c'est le même angle) ;
-      - $\widehat{AIP} = \dfrac{\beta}{2} = \widehat{ABI}$ (question 3 et bissectrice $(BI)$).
+      $$\displaystyle \dfrac{AP}{\sin\frac{\beta}{2}} = \dfrac{AI}{\sin 135°} \implies AP = \dfrac{AI\,\sin\frac{\beta}{2}}{\sin 135°}$$
 
-      Deux angles égaux deux à deux : les triangles sont semblables, avec la correspondance $A \leftrightarrow A$, $I \leftrightarrow B$, $P \leftrightarrow I$.
+   b. Dans le triangle $ABI$, le côté $AI$ est opposé à l'angle $\widehat{ABI} = \dfrac{\beta}{2}$ et le côté $AB$ à l'angle $\widehat{AIB} = 135°$ :
 
-   b. Les côtés homologues sont proportionnels :
+      $$\displaystyle \dfrac{AI}{\sin\frac{\beta}{2}} = \dfrac{AB}{\sin 135°} \implies AI = \dfrac{AB\,\sin\frac{\beta}{2}}{\sin 135°}$$
 
-      $$\displaystyle \dfrac{AI}{AB} = \dfrac{AP}{AI} \implies \boxed{AI^2 = AB \times AP}$$
+   c. On divise chaque égalité par la longueur qui apparaît au second membre :
+
+      $$\displaystyle \dfrac{AP}{AI} = \dfrac{\sin\frac{\beta}{2}}{\sin 135°} \qquad \dfrac{AI}{AB} = \dfrac{\sin\frac{\beta}{2}}{\sin 135°}$$
+
+      Les deux rapports sont égaux : $\dfrac{AP}{AI} = \dfrac{AI}{AB}$, d'où $\boxed{AI^2 = AB \times AP}$.
 
 5. $AP = AB - BP = AB - BC$ (question 1), donc :
 
@@ -102,37 +105,20 @@ Il suffit que deux angles soient égaux deux à deux, ou qu'un angle soit égal 
 
    Avec $AB = a$, $BC = b$, $AI = c$ : $c^2 = a^2 - ab$, soit $a^2 - c^2 = ab$.
 
-6.
-   a. La question 1 n'utilisait que $BC < AB$ : $P \in [AB]$ et $BP = BC$.
-
-      $\widehat{IPB} = \widehat{ICB} = \dfrac{\gamma}{2}$ (symétrie et bissectrice $(CI)$), donc $\widehat{IPA} = 180° - \dfrac{\gamma}{2}$.
-
-      Dans le triangle $AIP$ :
-
-      $$\displaystyle \widehat{AIP} = 180° - \dfrac{\alpha}{2} - \left(180° - \dfrac{\gamma}{2}\right) = \dfrac{\gamma - \alpha}{2}$$
-
-      (Il est positif : $BC < AB$ et le plus grand côté est opposé au plus grand angle, donc $\alpha < \gamma$.)
-
-   b. Si $\gamma = 90°$, c'est la question 4.
-
-      Réciproquement, si $AI^2 = AB \times AP$, alors $\dfrac{AI}{AB} = \dfrac{AP}{AI}$. Les triangles $AIP$ et $ABI$ ont l'angle $\widehat{A}$ commun compris entre deux côtés proportionnels : ils sont semblables, avec la même correspondance.
-
-      Donc $\widehat{AIP} = \widehat{ABI}$, c'est-à-dire $\dfrac{\gamma - \alpha}{2} = \dfrac{\beta}{2}$, soit $\gamma = \alpha + \beta$.
-
-      Comme $\alpha + \beta + \gamma = 180°$ : $2\gamma = 180°$, $\boxed{\gamma = 90°}$.
-
-   c. Si $BC < AB$ : $AP = AB - BC$ et le 6.b donne l'équivalence.
-
-      Si $BC \geq AB$ : $AB\,(AB - BC) \leq 0 < AI^2$, l'égalité est fausse ; et le triangle n'est pas rectangle en $C$ (l'hypoténuse $AB$ serait le plus grand côté).
-
-      **Conclusion :** $AI^2 = AB\,(AB - BC)$ **caractérise** les triangles rectangles en $C$.
+   *Contrôle* avec $BC = 3$, $CA = 4$, $AB = 5$ : le rayon du cercle inscrit vaut $1$ et $AI^2 = 1^2 + 3^2 = 10 = 5 \times (5 - 3)$.
 
 :::intuition
-Tout repose sur $45° = \dfrac{\alpha}{2} + \dfrac{\beta}{2}$ : c'est l'angle droit en $C$, et lui seul, qui rend les deux triangles semblables.
+Les triangles $AIP$ et $ABI$ ont les mêmes angles ($\dfrac{\alpha}{2}$, $\dfrac{\beta}{2}$ et $135°$) : la loi des sinus donne alors le **même rapport** entre côtés correspondants. Tout repose sur $\dfrac{\alpha}{2} + \dfrac{\beta}{2} = 45°$, c'est-à-dire sur l'angle droit en $C$.
 :::
 
 :::trap
-Écrire les rapports des triangles semblables sans la bonne correspondance : ici $I$ correspond à $B$, pas à $I$.
+Associer un côté au mauvais angle dans la loi des sinus : chaque côté va avec l'angle **opposé** ($AP$ avec $\widehat{AIP}$, pas avec $\widehat{IAP}$).
+:::
+
+:::remark[Autre méthode, pour les curieux : les triangles semblables]
+Deux triangles dont les angles sont égaux deux à deux sont dits **semblables** : leurs côtés correspondants sont alors proportionnels (activité 35 du chapitre « Trigonométrie et mesure des grandeurs »). C'est exactement ce que la question 4 a démontré pour $AIP$ et $ABI$, avec la correspondance $A \leftrightarrow A$, $I \leftrightarrow B$, $P \leftrightarrow I$.
+
+Avec cet outil, on peut aussi prouver la **réciproque** : si $AI^2 = AB\,(AB - BC)$, le triangle est rectangle en $C$. Une preuve complète, avec les nombres complexes, est dans l'[exercice n°480](/lycee/4eme/mathematiques/nombres-complexes#ex-0000480).
 :::
 
 :::remark[La même identité, autrement]
