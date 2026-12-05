@@ -287,7 +287,7 @@ average pupil**: detailed, clean, nothing skipped.
 
 ## 10. Known quirks
 
-- UIDs run 1–516 with no gap (2026-12-05); #70 and #74 are `.mdx`.
+- UIDs run 1–519 with no gap (2026-12-05); #70 and #74 are `.mdx`.
 - Collège 9ème files #62–66 have `section: "التاسعة أساسي"` (harmless; validator ignores collège sections).
 
 ## 11. Inbox hand-off from `_maths_tutoring`
@@ -406,4 +406,8 @@ Workflow for a batch (Seifeddine says "new batch", or `git ls-remote --heads ori
   #510 8ème triangles isométriques, #511 8ème tétraèdre, #512 9ème contre-exemple, #514 1ère sinus) and Erdős–Mordell
   (#513 9ème repère, #515 2ème équilatéral, #516 3ème cas général). Pythagore is a **9ème** tool (العلاقات القياسية),
   not 8ème; the pyramid volume is 8ème (الهرم والمخروط والكرة).
+- 2026-12-05: three Saturday défis from the Instagram set, chosen by Seifeddine for recreation: #517 (p ≡ 1 [3] ⇔ p = x² + 3y²,
+  4ème Divisibilité, a² ≡ −3 admitted, pigeonhole), #518 (relation de Fuss, 3ème Produit scalaire, puissance d'un point),
+  #519 (Finsler–Hadwiger, 2ème Trigonométrie, Héron + x, y, z tangent lengths). All `defi: true`. First merge of
+  everything to main was asked explicitly by Seifeddine the same day (PRs #87–#91).
 
