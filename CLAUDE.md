@@ -368,3 +368,10 @@ Workflow for a batch (Seifeddine says "new batch", or `git ls-remote --heads ori
   « a = 1 + e^{iθ} » (Ex. 1, 2°) : lu e^{iθ}, signalé dans `sujet.yaml`. Le problème ne cite pas Wallis mais démontre la
   récurrence et le produit de Wallis (u_n = ∫₀^∞ dt/chⁿt = W_{n-1}) : la fiche Wallis le renvoie vers #403, avec la précision que
   le nom n'apparaît pas dans le sujet. Pour compiler `axiobac` dans l'environnement : `apt-get install texlive-lang-french texlive-fonts-extra`.
+- 2026-12-05 (Seifeddine): **lesson Synthèse** = last box of every lesson, programme items only (manual wording), with an
+  « Aller à la synthèse » link and « Cours / Synthèse en PDF » buttons (browser print, `LessonAccordion.tsx` + print CSS in
+  `globals.css`). Off-programme items go in a nested `:::offprogram` box, folded with a warning, never printed: pupils must
+  click on purpose (« les élèves moyens ne lisent pas l'étiquette et prennent des zéros »). Rules in `lessons/_GUIDE.md`.
+- 2026-12-05 (Seifeddine): **bac notation**: never write $\mathcal C^1$, $C^n$ ; say « dérivable sur $I$ et de dérivée continue »,
+  « admet une dérivée première / seconde ». **Cauchy–Schwarz is not taught**: either give it as an admitted result in the
+  statement, or prove it in a dedicated part (discriminant of $\int (f + \lambda g)^2 \geq 0$) before using it.

@@ -20,6 +20,12 @@ const STRINGS = {
     loadError: "Le cours n'a pas pu être chargé.",
     retry: 'Réessayer',
     loading: 'Chargement du cours',
+    toSynthese: 'Aller à la synthèse',
+    pdfLesson: 'Cours en PDF',
+    pdfSynthese: 'Synthèse en PDF',
+    pdfHint: 'Dans la fenêtre d’impression, choisis « Enregistrer au format PDF ».',
+    partLesson: 'Cours',
+    partSynthese: 'Synthèse',
   },
   ar: {
     badge: 'درس',
@@ -34,8 +40,60 @@ const STRINGS = {
     loadError: 'تعذّر تحميل الدرس.',
     retry: 'إعادة المحاولة',
     loading: 'جارٍ تحميل الدرس',
+    toSynthese: 'الانتقال إلى الخلاصة',
+    pdfLesson: 'الدرس بصيغة PDF',
+    pdfSynthese: 'الخلاصة بصيغة PDF',
+    pdfHint: 'في نافذة الطباعة اختر « حفظ بصيغة PDF ».',
+    partLesson: 'درس',
+    partSynthese: 'خلاصة',
   },
 } as const;
+
+type PrintPart = 'lesson' | 'synthese';
+
+/** Remove every mark left by a previous print. */
+function clearPrintMarks() {
+  document.querySelectorAll('[data-ax-print-path],[data-ax-print-hide]').forEach(n => {
+    n.removeAttribute('data-ax-print-path');
+    n.removeAttribute('data-ax-print-hide');
+  });
+  document.documentElement.removeAttribute('data-ax-printing');
+}
+
+/**
+ * Print only `target` (the browser's print dialog saves it as PDF). Its ancestors are marked as the print path
+ * and every other branch is hidden, through attributes read by `@media print` rules only (globals.css):
+ * the screen never changes. `.ax-print-only` siblings (the printed header) stay visible.
+ */
+function printOnly(target: HTMLElement, onDone: () => void) {
+  clearPrintMarks();
+  let el: HTMLElement | null = target;
+  while (el && el !== document.body) {
+    const parent: HTMLElement | null = el.parentElement;
+    if (!parent) break;
+    for (const sib of Array.from(parent.children)) {
+      if (sib !== el && !sib.classList.contains('ax-print-only')) sib.setAttribute('data-ax-print-hide', '');
+    }
+    if (parent !== document.body) parent.setAttribute('data-ax-print-path', '');
+    el = parent;
+  }
+  const html = document.documentElement;
+  const wasDark = html.classList.contains('dark');
+  html.classList.remove('dark'); // print on white paper whatever the screen theme
+  html.setAttribute('data-ax-printing', '');
+  let finished = false;
+  const done = () => {
+    if (finished) return;
+    finished = true;
+    clearPrintMarks();
+    if (wasDark) html.classList.add('dark');
+    onDone();
+  };
+  window.addEventListener('afterprint', done, { once: true });
+  window.print();
+  // some mobile browsers never fire afterprint: give the screen back at the next touch
+  window.setTimeout(() => window.addEventListener('pointerdown', done, { once: true }), 1500);
+}
 
 interface LessonAccordionProps {
   slug: string;
@@ -76,6 +134,17 @@ export default function LessonAccordion({ slug, title, summary, readTime, source
   // React 19 rewrites innerHTML whenever the `dangerouslySetInnerHTML` object changes identity, which would
   // replace the widget tags (and the katex--wide marks) on every re-render: keep one object per lesson body.
   const body = useMemo(() => (html === null ? null : { __html: html }), [html]);
+  const hasSynthese = html !== null && html.includes('id="synthese"');
+  const printRootRef = useRef<HTMLDivElement>(null);
+  const [printing, setPrinting] = useState<PrintPart | null>(null);
+
+  const print = (part: PrintPart) => {
+    const target = part === 'lesson' ? printRootRef.current : contentRef.current?.querySelector<HTMLElement>('#synthese');
+    if (!target) return;
+    setPrinting(part);
+    // let React paint the printed header first
+    window.setTimeout(() => printOnly(target, () => setPrinting(null)), 50);
+  };
 
   const load = useCallback(async () => {
     if (started.current) return;
@@ -210,6 +279,40 @@ export default function LessonAccordion({ slug, title, summary, readTime, source
             )
           ) : (
             <>
+              <div className="ax-no-print mb-6 flex flex-wrap items-center gap-2">
+                {hasSynthese && (
+                  <a
+                    href="#synthese"
+                    className="inline-flex items-center gap-1.5 px-3 py-2 text-sm font-black text-white bg-teal-700 hover:bg-teal-800 transition-colors"
+                  >
+                    {t.toSynthese} ↓
+                  </a>
+                )}
+                <button
+                  type="button"
+                  onClick={() => print('lesson')}
+                  className="inline-flex items-center gap-1.5 px-3 py-2 text-sm font-black text-gray-800 dark:text-gray-100 bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors"
+                >
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v11m0 0l-4-4m4 4l4-4M5 19h14" />
+                  </svg>
+                  {t.pdfLesson}
+                </button>
+                {hasSynthese && (
+                  <button
+                    type="button"
+                    onClick={() => print('synthese')}
+                    className="inline-flex items-center gap-1.5 px-3 py-2 text-sm font-black text-gray-800 dark:text-gray-100 bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors"
+                  >
+                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v11m0 0l-4-4m4 4l4-4M5 19h14" />
+                    </svg>
+                    {t.pdfSynthese}
+                  </button>
+                )}
+                <p className="w-full text-xs font-semibold text-gray-500 dark:text-gray-400">{t.pdfHint}</p>
+              </div>
+
               {toc.length > 2 && (
                 <nav aria-label={t.tocAria} className="mb-10">
                   <p className="text-xs font-black uppercase tracking-widest text-gray-500 dark:text-gray-400 mb-3 lesson-badge">
@@ -230,7 +333,16 @@ export default function LessonAccordion({ slug, title, summary, readTime, source
                 </nav>
               )}
 
-              <div ref={contentRef} className="lesson-content" lang={lang} dir={rtl ? 'rtl' : 'ltr'} dangerouslySetInnerHTML={body ?? undefined} />
+              <div ref={printRootRef}>
+                <div className="ax-print-only ax-print-header">
+                  <div className="ax-print-header__title">{title}</div>
+                  <div className="ax-print-header__meta">
+                    {printing === 'synthese' ? t.partSynthese : t.partLesson}
+                    {source ? ` · ${source}` : ''} · axiomaths.com.tn
+                  </div>
+                </div>
+                <div ref={contentRef} className="lesson-content" lang={lang} dir={rtl ? 'rtl' : 'ltr'} dangerouslySetInnerHTML={body ?? undefined} />
+              </div>
               {widgets.map((el, i) =>
                 createPortal(
                   <SieveAnimation n={el.getAttribute('n') ?? undefined} cols={el.getAttribute('cols') ?? undefined} lang={lang} />,

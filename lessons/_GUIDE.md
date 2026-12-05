@@ -57,6 +57,7 @@ Un lien interne vers une section utilise l'identifiant calculé à partir du tit
 | `tic` | Avec un tableur | non |
 | `history` | Math et culture | non |
 | `summary` | Synthèse | non |
+| `offprogram` | Hors programme (replié, avec avertissement ; à mettre dans la Synthèse) | non |
 
 ### Réponse cachée
 
@@ -137,3 +138,27 @@ chapter: "مبرهنة طالس وتطبيقاتها"   # exactement le champ ch
 - Les légendes de figure (le texte entre guillemets) sont du texte brut : **pas de `$…$`** dedans ; de même dans `summary` et `prerequisites`.
 - Figures : `python scripts/college_figures.py` régénère toutes les figures de collège (lettres latines et chiffres seulement, pas d'arabe dans les images) ; la légende arabe est dans le fichier du cours.
 - Les ancres internes `[…](#…)` utilisent l'identifiant du titre rendu (les lettres arabes sont conservées).
+
+
+## Synthèse (règle du 2026-12-05, Seifeddine)
+
+- Chaque cours **se termine** par une seule boîte `summary` (« Synthèse »), comme la rubrique *Synthèse* des manuels.
+  Elle reçoit l'id `synthese` : le haut du cours affiche « Aller à la synthèse ↓ » et le bouton « Synthèse en PDF ».
+- Contenu : **exactement ce qui est au programme**, avec les mots et les notations du manuel (pour la 2ème : les pages
+  *Synthèse* du manuel ; pour la 4ème, dont le manuel n'a pas de synthèse, les résultats encadrés du cours).
+- Tout ce qui dépasse le programme (angle double en 2ème, triangles semblables, résultats d'exercices…) va dans une boîte
+  `offprogram` **à l'intérieur** de la synthèse. Elle est repliée : l'élève doit cliquer exprès, et la première ligne
+  l'avertit qu'il ne doit pas l'utiliser en devoir sans démonstration. Elle n'est **jamais imprimée** dans les PDF.
+
+```markdown
+::::summary[Ce qu'il faut savoir]
+- …programme…
+
+:::offprogram[Pour aller plus loin]
+- …hors programme…
+:::
+::::
+```
+
+- PDF : les boutons « Cours en PDF » et « Synthèse en PDF » passent par l'impression du navigateur (« Enregistrer au
+  format PDF ») ; la feuille imprimée est blanche, avec le titre et la source en en-tête, sans les boîtes `curious` ni `offprogram`.

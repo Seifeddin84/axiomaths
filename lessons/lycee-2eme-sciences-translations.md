@@ -11,15 +11,6 @@ source: "Manuel officiel 2ème année, Tome 1, chapitre 7"
 updated: "2026-11-27"
 ---
 
-::::summary[À retenir]
-- $t_{\vec{u}}(M) = M' \iff \overrightarrow{MM'} = \vec{u}$ ; $t_{\overrightarrow{AB}}$ envoie $A$ sur $B$ ; l'antécédent de $M'$ s'obtient avec $-\vec{u}$.
-- **Propriété caractéristique** : $\overrightarrow{M'N'} = \overrightarrow{MN}$ pour tous points $M$, $N$.
-- Une translation conserve distances, alignement, milieu, barycentre, parallélisme, orthogonalité, angles et contact.
-- Image d'une droite : une **parallèle** (ou la même droite). Image d'un cercle $(\Omega, r)$ : le cercle $(\Omega', r)$.
-- En coordonnées : $\vec{u}\,(a\,;b)$ envoie $M(x\,;y)$ sur $M'(x+a\,;\,y+b)$.
-- $t_{\overrightarrow{BC}} \circ t_{\overrightarrow{AB}} = t_{\overrightarrow{AC}}$ ; $S_J \circ S_I = t_{2\overrightarrow{IJ}}$.
-::::
-
 ## 1. Définition et premières propriétés
 
 Fais glisser une équerre sur une table : tous ses points avancent **du même déplacement**. C'est exactement ce que décrit une translation.
@@ -238,3 +229,12 @@ Soit $I$ le milieu de $[AB]$ : $\overrightarrow{AI} = \overrightarrow{IB}$. La p
 :::history[Le mot translation]
 « Translation » vient du latin *translatio*, « action de transporter d'un lieu à un autre » : on transporte la figure sans la changer. Le même mot latin a donné « traduction » : on transporte un texte d'une langue dans une autre.
 :::
+
+::::summary[À retenir]
+- $t_{\vec{u}}(M) = M' \iff \overrightarrow{MM'} = \vec{u}$ ; $t_{\overrightarrow{AB}}$ envoie $A$ sur $B$ ; l'antécédent de $M'$ s'obtient avec $-\vec{u}$.
+- **Propriété caractéristique** : $\overrightarrow{M'N'} = \overrightarrow{MN}$ pour tous points $M$, $N$.
+- Une translation conserve distances, alignement, milieu, barycentre, parallélisme, orthogonalité, angles et contact.
+- Image d'une droite : une **parallèle** (ou la même droite). Image d'un cercle $(\Omega, r)$ : le cercle $(\Omega', r)$.
+- En coordonnées : $\vec{u}\,(a\,;b)$ envoie $M(x\,;y)$ sur $M'(x+a\,;\,y+b)$.
+- $t_{\overrightarrow{BC}} \circ t_{\overrightarrow{AB}} = t_{\overrightarrow{AC}}$ ; $S_J \circ S_I = t_{2\overrightarrow{IJ}}$.
+::::
