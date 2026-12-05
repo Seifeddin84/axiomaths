@@ -15,15 +15,6 @@ updated: "2026-11-13"
 
 Pour résoudre $3x = 6$, on divise par $3$. Pour un système de trois équations à trois inconnues, on aimerait faire pareil. Les matrices rendent cela possible : le système s'écrit **une seule égalité** $AX = B$, et on le résout en « divisant » par $A$, c'est-à-dire en multipliant par son **inverse** : $X = A^{-1}B$.
 
-:::summary[L'essentiel]
-- Une matrice d'ordre $n \times p$ a $n$ lignes et $p$ colonnes ; $a_{ij}$ est à la ligne $i$, colonne $j$.
-- **Somme** : terme à terme (même ordre). **$\alpha A$** : on multiplie tous les termes par $\alpha$.
-- **Produit $A \times B$** : possible si le nombre de **colonnes de $A$** égale le nombre de **lignes de $B$**. En général $AB \neq BA$.
-- $\det \begin{pmatrix} a & b \\ c & d \end{pmatrix} = ad - bc$. Une matrice carrée est **inversible** $\iff \det \neq 0$.
-- Ordre 2 : $A^{-1} = \dfrac{1}{\det A} \begin{pmatrix} d & -b \\ -c & a \end{pmatrix}$.
-- Un système s'écrit $AX = B$, donc $X = A^{-1}B$.
-:::
-
 ## 1. Matrice, ordre, éléments
 
 :::definition[Matrice]
@@ -186,3 +177,12 @@ $$X = A^{-1}\begin{pmatrix} 1 \\ -1 \end{pmatrix} = \begin{pmatrix} 2 \times 1 -
 Vérification : $2 \times 3 + (-5) = 1$ et $3 \times 3 + 2 \times (-5) = -1$. Solution : $(x, y) = (3, -5)$.
 :::
 ::::
+
+:::summary[L'essentiel]
+- Une matrice d'ordre $n \times p$ a $n$ lignes et $p$ colonnes ; $a_{ij}$ est à la ligne $i$, colonne $j$.
+- **Somme** : terme à terme (même ordre). **$\alpha A$** : on multiplie tous les termes par $\alpha$.
+- **Produit $A \times B$** : possible si le nombre de **colonnes de $A$** égale le nombre de **lignes de $B$**. En général $AB \neq BA$.
+- $\det \begin{pmatrix} a & b \\ c & d \end{pmatrix} = ad - bc$. Une matrice carrée est **inversible** $\iff \det \neq 0$.
+- Ordre 2 : $A^{-1} = \dfrac{1}{\det A} \begin{pmatrix} d & -b \\ -c & a \end{pmatrix}$.
+- Un système s'écrit $AX = B$, donc $X = A^{-1}B$.
+:::

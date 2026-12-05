@@ -284,12 +284,36 @@ $\tan\alpha + \cot\alpha = \dfrac{\sin^2\alpha + \cos^2\alpha}{\sin\alpha\cos\al
 :::
 ::::
 
-:::summary
-- $\pi$ rad $= 180°$ ; longueur d'un arc : $L = r\alpha$.
-- $M(\cos\alpha\,;\sin\alpha)$ sur le demi-cercle trigonométrique ; $-1 \leq \cos \leq 1$, $0 \leq \sin \leq 1$ ; $\tan = \frac{\sin}{\cos}$, $\cot = \frac{\cos}{\sin}$.
-- $\cos^2 + \sin^2 = 1$ ; $1 + \tan^2 = \frac{1}{\cos^2}$ ; $1 + \cot^2 = \frac{1}{\sin^2}$. **Le signe** : $\sin \geq 0$, $\cos < 0$ si l'angle est obtus.
-- $\cos(\pi - \alpha) = -\cos\alpha$, $\sin(\pi - \alpha) = \sin\alpha$ ; $\cos(\frac{\pi}{2} - \alpha) = \sin\alpha$, $\sin(\frac{\pi}{2} - \alpha) = \cos\alpha$.
-- Triangle rectangle : adjacent/hypoténuse, opposé/hypoténuse, opposé/adjacent ; $AH^2 = HB \cdot HC$.
-- Triangle quelconque : $S = \frac12 bc\sin\widehat{A}$, $\frac{a}{\sin\widehat{A}} = \cdots = 2R$, $a^2 = b^2 + c^2 - 2bc\cos\widehat{A}$.
-- Angle double : $\sin 2\alpha = 2\sin\alpha\cos\alpha$, $\cos 2\alpha = \cos^2\alpha - \sin^2\alpha$.
+::::summary[Ce qu'il faut savoir (synthèse du manuel, p. 85–86)]
+**Le radian.** $\pi$ rad $= 180°$ ; un arc de rayon $r$ et d'angle $\alpha$ rad mesure $L = r\alpha$. Sur le demi-cercle trigonométrique, $M(\cos\alpha\,;\sin\alpha)$, avec $\tan\alpha = \dfrac{\sin\alpha}{\cos\alpha}$ et $\cot\alpha = \dfrac{\cos\alpha}{\sin\alpha}$.
+
+**Lignes trigonométriques des angles remarquables.**
+
+| $\alpha$ | $0$ | $\frac{\pi}{6}$ | $\frac{\pi}{4}$ | $\frac{\pi}{3}$ | $\frac{\pi}{2}$ | $\pi$ |
+|---|---|---|---|---|---|---|
+| $\sin\alpha$ | $0$ | $\frac12$ | $\frac{\sqrt2}{2}$ | $\frac{\sqrt3}{2}$ | $1$ | $0$ |
+| $\cos\alpha$ | $1$ | $\frac{\sqrt3}{2}$ | $\frac{\sqrt2}{2}$ | $\frac12$ | $0$ | $-1$ |
+| $\tan\alpha$ | $0$ | $\frac{\sqrt3}{3}$ | $1$ | $\sqrt3$ | | $0$ |
+| $\cot\alpha$ | | $\sqrt3$ | $1$ | $\frac{\sqrt3}{3}$ | $0$ | |
+
+**Relations fondamentales.** Pour $x \in [0\,;\pi]$ : $\cos^2 x + \sin^2 x = 1$. Pour $x \neq \frac{\pi}{2}$ : $1 + \tan^2 x = \dfrac{1}{\cos^2 x}$. Pour $x \in\, ]0\,;\pi[$ : $1 + \cot^2 x = \dfrac{1}{\sin^2 x}$.
+
+**Angles complémentaires.** Pour $x \in \left[0\,;\frac{\pi}{2}\right]$ : $\cos\left(\frac{\pi}{2} - x\right) = \sin x$ et $\sin\left(\frac{\pi}{2} - x\right) = \cos x$ ; $\tan\left(\frac{\pi}{2} - x\right) = \cot x$ et $\cot\left(\frac{\pi}{2} - x\right) = \tan x$ là où ils existent.
+
+**Angles supplémentaires.** Pour $x \in [0\,;\pi]$ : $\cos(\pi - x) = -\cos x$ et $\sin(\pi - x) = \sin x$ ; $\tan(\pi - x) = -\tan x$ ($x \neq \frac{\pi}{2}$) et $\cot(\pi - x) = -\cot x$ ($x \in\, ]0\,;\pi[$).
+
+**Dans un triangle $ABC$** ($a = BC$, $b = AC$, $c = AB$, $S$ l'aire, $R$ le rayon du cercle circonscrit) :
+
+- aire : $S = \frac12 ab\sin\widehat{C} = \frac12 bc\sin\widehat{A} = \frac12 ac\sin\widehat{B}$ ;
+- loi des sinus : $\dfrac{a}{\sin\widehat{A}} = \dfrac{b}{\sin\widehat{B}} = \dfrac{c}{\sin\widehat{C}} = 2R = \dfrac{abc}{2S}$ ;
+- El-Kashi : $a^2 = b^2 + c^2 - 2bc\cos\widehat{A}$, $b^2 = a^2 + c^2 - 2ac\cos\widehat{B}$, $c^2 = a^2 + b^2 - 2ab\cos\widehat{C}$.
+
+**Triangles isométriques.** Deux triangles sont isométriques s'ils ont : un côté égal compris entre deux angles respectivement égaux (1er cas) ; ou un angle égal compris entre deux côtés respectivement égaux (2e cas) ; ou trois côtés respectivement égaux (3e cas).
+
+**Relations métriques dans le triangle rectangle.** $ABC$ rectangle en $A$, $H$ pied de la hauteur issue de $A$ : $BC^2 = AB^2 + AC^2$ ; $AH \cdot BC = AB \cdot AC$ ; $AH^2 = HB \cdot HC$ ; $AB^2 = BH \cdot BC$ ; $AC^2 = CH \cdot CB$.
+
+:::offprogram[Pour aller plus loin]
+- **Angle double** (section 8) : $\sin 2\alpha = 2\sin\alpha\cos\alpha$ et $\cos 2\alpha = \cos^2\alpha - \sin^2\alpha = 2\cos^2\alpha - 1 = 1 - 2\sin^2\alpha$.
+- **Triangles semblables** (activité 35 du manuel, rubrique *Explorer*) : deux triangles qui ont les mêmes angles ont leurs côtés proportionnels. Au programme, on le démontre avec la loi des sinus ou El-Kashi, comme dans l'[exercice n°482](/lycee/2eme/sciences/trigonometrie#ex-0000482).
 :::
+::::

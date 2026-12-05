@@ -11,14 +11,6 @@ source: "Manuel officiel 2ème année Sciences – Technologie de l'informatique
 updated: "2026-12-04"
 ---
 
-::::summary[À retenir]
-- $p$ est **premier** si $p \geq 2$ et si ses seuls diviseurs sont $1$ et $p$. $1$ n'est pas premier ; $2$ est le seul premier pair.
-- Pour savoir si $n$ est premier, on le divise par $2, 3, 5, 7, \ldots$ **tant que $p^2 \leq n$**.
-- Tout entier $n \geq 2$ se décompose en produit de facteurs premiers, d'une seule façon (à l'ordre près).
-- **PGCD** : facteurs communs, chacun avec son **plus petit** exposant. **PPCM** : tous les facteurs, chacun avec son **plus grand** exposant.
-- $\operatorname{PGCD}(a, b) \times \operatorname{PPCM}(a, b) = a \times b$.
-::::
-
 ## 1. Nombres premiers
 
 :::definition[Nombre premier]
@@ -83,3 +75,11 @@ $\operatorname{PPCM}(252, 600) = 2^3 \times 3^2 \times 5^2 \times 7 = 12\,600$ (
 :::warning
 Pour le PGCD, on ne garde que les facteurs **communs** : $5$ n'apparaît pas dans $252$, donc il n'est pas dans le PGCD. Pour le PPCM, on n'oublie **aucun** facteur : $7$ et $5$ y sont tous les deux.
 :::
+
+::::summary[À retenir]
+- $p$ est **premier** si $p \geq 2$ et si ses seuls diviseurs sont $1$ et $p$. $1$ n'est pas premier ; $2$ est le seul premier pair.
+- Pour savoir si $n$ est premier, on le divise par $2, 3, 5, 7, \ldots$ **tant que $p^2 \leq n$**.
+- Tout entier $n \geq 2$ se décompose en produit de facteurs premiers, d'une seule façon (à l'ordre près).
+- **PGCD** : facteurs communs, chacun avec son **plus petit** exposant. **PPCM** : tous les facteurs, chacun avec son **plus grand** exposant.
+- $\operatorname{PGCD}(a, b) \times \operatorname{PPCM}(a, b) = a \times b$.
+::::

@@ -11,14 +11,6 @@ source: "Manuel officiel 1ère année secondaire, Tome 2, « Activités numériq
 updated: "2026-12-04"
 ---
 
-::::summary[À retenir]
-- Un entier naturel est **premier** s'il a **exactement deux diviseurs** : $1$ et lui-même. $1$ n'est pas premier.
-- Tout entier naturel différent de $0$ et de $1$ se décompose en produit de facteurs premiers.
-- **PGCD** : facteurs communs avec le plus petit exposant. **PPCM** : tous les facteurs avec le plus grand exposant.
-- $\operatorname{PPCM}(a, b) \times \operatorname{PGCD}(a, b) = a \times b$.
-- $a$ et $b$ sont **premiers entre eux** si $\operatorname{PGCD}(a, b) = 1$ ; alors $\dfrac{a}{b}$ est irréductible.
-::::
-
 ## 1. Nombres premiers
 
 :::definition[Nombre premier]
@@ -90,3 +82,11 @@ Deux entiers naturels sont **premiers entre eux** si leur seul diviseur commun e
 $\operatorname{PGCD}(175, 196) = 7$, avec $175 = 7 \times 25$ et $196 = 7 \times 28$. Comme $25$ et $28$ sont premiers entre eux,
 $$\frac{175}{196} = \frac{25}{28} \quad \text{est irréductible.}$$
 :::
+
+::::summary[À retenir]
+- Un entier naturel est **premier** s'il a **exactement deux diviseurs** : $1$ et lui-même. $1$ n'est pas premier.
+- Tout entier naturel différent de $0$ et de $1$ se décompose en produit de facteurs premiers.
+- **PGCD** : facteurs communs avec le plus petit exposant. **PPCM** : tous les facteurs avec le plus grand exposant.
+- $\operatorname{PPCM}(a, b) \times \operatorname{PGCD}(a, b) = a \times b$.
+- $a$ et $b$ sont **premiers entre eux** si $\operatorname{PGCD}(a, b) = 1$ ; alors $\dfrac{a}{b}$ est irréductible.
+::::
