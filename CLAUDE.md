@@ -273,7 +273,7 @@ average pupil**: detailed, clean, nothing skipped.
 
 ## 10. Known quirks
 
-- UIDs run 1–452 with no gap (2026-12-04); #70 and #74 are `.mdx`.
+- UIDs run 1–476 with no gap (2026-12-05); #70 and #74 are `.mdx`.
 - Collège 9ème files #62–66 have `section: "التاسعة أساسي"` (harmless; validator ignores collège sections).
 
 ## 11. Inbox hand-off from `_maths_tutoring`
@@ -368,3 +368,8 @@ Workflow for a batch (Seifeddine says "new batch", or `git ls-remote --heads ori
   « a = 1 + e^{iθ} » (Ex. 1, 2°) : lu e^{iθ}, signalé dans `sujet.yaml`. Le problème ne cite pas Wallis mais démontre la
   récurrence et le produit de Wallis (u_n = ∫₀^∞ dt/chⁿt = W_{n-1}) : la fiche Wallis le renvoie vers #403, avec la précision que
   le nom n'apparaît pas dans le sujet. Pour compiler `axiobac` dans l'environnement : `apt-get install texlive-lang-french texlive-fonts-extra`.
+- 2026-12-05: first scan of the 1986 CNP manual « Mathématique, 5ème année de l'enseignement secondaire (Math-Sciences
+  et Math-Technique) » (old 5ème = today's 2ème Sciences): #453–476, `provenance: scan`, `year: 1986`, `professor: null`.
+  Its legend (Démonstration, Exemple, Remarque, Propriété, Exercice d'application / résolu / de recherche, Thème de
+  recherche) maps well onto `rung`. The 7 « Discuter suivant m » equations of p. 127 were split one per file (practice
+  set, `idea: signe-des-racines`). Exercises that point to a course remark not on the photo were left out.
