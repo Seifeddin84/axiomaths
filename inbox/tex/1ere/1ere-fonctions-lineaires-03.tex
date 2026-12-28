@@ -1,0 +1,142 @@
+% uid: ""
+% school: "lycee"
+% level: "1ere"
+% chapter: "Fonctions Linéaires et Affines"
+% title: "Synthèse : droites perpendiculaires et carré"
+% difficulty: "Moyen"
+% tags: ["fonctions-lineaires", "perpendicularite", "repere-orthonorme", "carre", "pythagore", "pilote"]
+% provenance: "own"
+% dressing: "produit des coefficients égal à -1, diagonale d'un carré"
+% rung: 3
+% batch: "2026-12-28-fonctions-lineaires-1ere-pilote"
+% audience: "pilote"
+% Exercice d'une série 1ère lycée pilote (corrigé détaillé, thème régulier). XeLaTeX + axiomath.sty.
+\documentclass[12pt,a4paper]{article}
+\usepackage[level=1,color=2563EB]{axiomath}
+\axsetup{title={Fonctions linéaires}, corrige}
+
+\begin{document}
+
+\begin{corr}[title={Synthèse : droites perpendiculaires et carré}, stars=3, source={Axiomaths}]
+Le plan est muni d'un repère orthonormé $(O,I,J)$. Soient $f$ et $g$ deux fonctions linéaires de coefficients non nuls $m$ et $p$, et $\Delta$ et $\Delta'$ leurs représentations graphiques. On note $M(1\,;m)$ et $N(1\,;p)$.
+% alt: Repère orthonormé, droites Delta et Delta' perpendiculaires en O, et carré OACB avec A(4;3), B(-3;4), C(1;7)
+\begin{center}
+\begin{tikzpicture}[scale=0.46,font=\small]
+  \draw[line width=0.4pt,->] (-4.4,0)--(5.6,0) node[below]{$x$};
+  \draw[line width=0.4pt,->] (0,-1.5)--(0,8) node[left]{$y$};
+  \draw[line width=0.4pt] (-1.9,-1.425)--(5.4,4.05) node[right]{$\Delta$};
+  \draw[line width=0.4pt] (1.05,-1.4)--(-4.2,5.6) node[above]{$\Delta'$};
+  \draw[line width=1.1pt] (0,0)--(4,3)--(1,7)--(-3,4)--cycle;
+  \draw[line width=0.4pt,dashed] (0,0)--(1,7);
+  \draw[line width=0.4pt,dashed] (4,3)--(-3,4);
+  \draw[line width=0.4pt] (0.36,0.27)--(0.09,0.63)--(-0.27,0.36);
+  \foreach \x/\y/\n/\pos in {0/0/{}/below,4/3/A/below right,1/7/C/above right,-3/4/B/left,1/0/I/below,0/1/{}/right}
+    \draw[line width=0.4pt,fill=white] (\x,\y) circle (3pt) node[\pos]{$\n$};
+  \node at (-0.36,-0.72) {$O$}; \node at (-0.42,1.3) {$J$};
+  \node at (0.6,-2.2) {Fig. 1};
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}
+  \item
+  \begin{enumerate}
+    \item Exprimer $OM^2$, $ON^2$ et $MN^2$ en fonction de $m$ et $p$.
+    \item Démontrer que $\Delta$ et $\Delta'$ sont perpendiculaires si et seulement si $mp=-1$.
+  \end{enumerate}
+  \item On prend $m=\dfrac34$ et $\Delta'$ perpendiculaire à $\Delta$. Soient $A$ le point de $\Delta$ d'abscisse $4$ et $B$ le point de $\Delta'$ d'abscisse $-3$ (fig.~1).
+  \begin{enumerate}
+    \item Déterminer $g(x)$, puis les coordonnées de $A$ et de $B$.
+    \item Démontrer que le triangle $OAB$ est rectangle et isocèle.
+  \end{enumerate}
+  \item Soit $C$ le point tel que $OACB$ soit un carré.
+  \begin{enumerate}
+    \item Calculer les coordonnées de $C$. Déterminer la fonction linéaire dont la représentation graphique est $(OC)$.
+    \item En utilisant 1) b), déterminer la fonction linéaire dont la représentation graphique est la parallèle à $(AB)$ passant par $O$.
+  \end{enumerate}
+  \item \emph{Cas général.} Le réel $m$ est de nouveau quelconque, non nul. Soient $F(-m\,;1)$ et $G$ le point tel que $OMGF$ soit un parallélogramme.
+  \begin{enumerate}
+    \item Démontrer que $OMGF$ est un carré.
+    \item Démontrer que, si $m\neq1$, la droite $(OG)$ représente la fonction linéaire de coefficient $\dfrac{1+m}{1-m}$. Retrouver le résultat de 3) a).
+    \item Que se passe-t-il lorsque $m=1$ ?
+  \end{enumerate}
+\end{enumerate}
+\axsol
+\begin{prop}[Distance dans un repère orthonormé]
+Pour $A(x_A\,;y_A)$ et $B(x_B\,;y_B)$ : \ib{$AB^2=(x_B-x_A)^2+(y_B-y_A)^2$}.
+\end{prop}
+\begin{enumerate}[itemsep=14pt]
+  \item
+  \begin{enumerate}[itemsep=10pt]
+    \item $M$ est sur $\Delta$ car $f(1)=m$, et $N$ est sur $\Delta'$ car $g(1)=p$. On calcule :
+    \[OM^2=\ib{$1+m^2$}\qquad ON^2=\ib{$1+p^2$}\]
+    $M$ et $N$ ont la même abscisse :
+    \[MN^2=(1-1)^2+(p-m)^2=\ib{$(p-m)^2$}\]
+
+    \item \textbf{Premier cas : $m=p$.} Les droites $\Delta$ et $\Delta'$ sont confondues, donc elles ne sont pas perpendiculaires. Et $mp=m^2>0$, donc $mp\neq-1$ : l'équivalence est vraie.
+
+    \textbf{Second cas : $m\neq p$.} Alors $O$, $M$, $N$ ne sont pas alignés.
+    \begin{prop}[Pythagore et sa réciproque]
+    Le triangle $OMN$ est rectangle en $O$ si et seulement si \ib{$MN^2=OM^2+ON^2$}.
+    \end{prop}
+    Comme $\Delta=(OM)$ et $\Delta'=(ON)$, les droites sont perpendiculaires si et seulement si
+    \[(p-m)^2=(1+m^2)+(1+p^2)\]
+    On développe le membre de gauche :
+    \[p^2-2mp+m^2=2+m^2+p^2\]
+    On simplifie par $m^2+p^2$ :
+    \[-2mp=2\qquad\text{c'est-à-dire}\qquad\ib{$mp=-1$}\]
+  \end{enumerate}
+
+  \item
+  \begin{enumerate}[itemsep=10pt]
+    \item D'après 1) b), $\dfrac34\,p=-1$, donc $p=-\dfrac43$ et \ib{$g(x)=-\dfrac43\,x$}.
+    \[f(4)=\dfrac34\times4=3\qquad\text{donc}\qquad\ib{$A(4\,;3)$}\]
+    \[g(-3)=-\dfrac43\times(-3)=4\qquad\text{donc}\qquad\ib{$B(-3\,;4)$}\]
+
+    \item $A\in\Delta$, $B\in\Delta'$ et $\Delta\perp\Delta'$, donc $OAB$ est rectangle en $O$.
+    \[OA=\sqrt{4^2+3^2}=\sqrt{25}=5\qquad OB=\sqrt{(-3)^2+4^2}=\sqrt{25}=5\]
+    $OA=OB$ : \ib{$OAB$ est rectangle et isocèle en $O$}.
+  \end{enumerate}
+
+  \item
+  \begin{enumerate}[itemsep=10pt]
+    \item $OACB$ est un carré, donc un parallélogramme : $\vect{OC}=\vect{OA}+\vect{OB}$.
+    \[\left\{\begin{aligned} x_C&=4+(-3)=1\\ y_C&=3+4=7\end{aligned}\right.\qquad\text{donc}\qquad\ib{$C(1\,;7)$}\]
+    $(OC)$ passe par $O$ et par $C(1\,;7)$ : l'image de $1$ est $7$, donc le coefficient est $7$. C'est la fonction \ib{$x\mapsto7x$}.
+
+    \item Les diagonales d'un carré sont perpendiculaires : $(OC)\perp(AB)$.
+
+    La parallèle à $(AB)$ passant par $O$ est donc perpendiculaire à $(OC)$. Soit $q$ le coefficient de la fonction cherchée. D'après 1) b) :
+    \[7q=-1\qquad\text{donc}\qquad q=-\dfrac17\]
+    C'est la fonction \ib{$x\mapsto-\dfrac17\,x$}.
+  \end{enumerate}
+
+  \item
+  \begin{enumerate}[itemsep=10pt]
+    \item $M$ est sur la droite de coefficient $m$.
+
+    $F(-m\,;1)$ est sur la droite de coefficient $-\dfrac1m$, car $-\dfrac1m\times(-m)=1$.
+
+    Le produit des coefficients est $m\times\Big(-\dfrac1m\Big)=-1$, donc $(OM)\perp(OF)$.
+
+    De plus
+    \[OM^2=1+m^2\qquad\text{et}\qquad OF^2=(-m)^2+1^2=1+m^2\]
+    donc $OM=OF$.
+
+    $OMGF$ est un parallélogramme qui a un angle droit et deux côtés consécutifs égaux : \ib{c'est un carré}.
+
+    \item $\vect{OG}=\vect{OM}+\vect{OF}$, donc \ib{$G(1-m\,;1+m)$}.
+
+    Si $m\neq1$, l'abscisse de $G$ n'est pas nulle, et $(OG)$ représente une fonction linéaire. Son coefficient $k$ vérifie
+    \[k(1-m)=1+m\qquad\text{donc}\qquad\ib{$k=\dfrac{1+m}{1-m}$}\]
+    Pour $m=\dfrac34$ :
+    \[k=\dfrac{1+\dfrac34}{1-\dfrac34}=\dfrac{\ \dfrac74\ }{\dfrac14}=7\]
+    On retrouve le résultat de 3) a).
+
+    \item Si $m=1$, alors $G(0\,;2)$ : la droite $(OG)$ est \ib{l'axe des ordonnées $(OJ)$}. Elle ne représente aucune fonction linéaire, car $0$ aurait une infinité d'images.
+  \end{enumerate}
+\end{enumerate}
+\textbf{Idée :} la diagonale d'un carré fait un angle de $45^\circ$ avec le côté. La formule $\dfrac{1+m}{1-m}$ donne donc le coefficient de la droite obtenue quand on tourne $\Delta$ de $45^\circ$ autour de $O$.
+
+\textbf{Piège :} oublier que l'axe des ordonnées passe par $O$ sans être la représentation graphique d'une fonction linéaire : le cas $m=1$ se traite à part.
+\end{corr}
+
+\end{document}

@@ -1,0 +1,157 @@
+% uid: ""
+% school: "lycee"
+% level: "1ere"
+% chapter: "Fonctions Linéaires et Affines"
+% title: "Synthèse : une parallèle qui glisse et le cercle inscrit"
+% difficulty: "Difficile"
+% tags: ["fonctions-lineaires", "thales", "bissectrice", "cercle-inscrit", "aires", "pilote"]
+% provenance: "own"
+% dressing: "longueurs linéaires en x dans une configuration de Thalès"
+% rung: 3
+% batch: "2026-12-28-fonctions-lineaires-1ere-pilote"
+% audience: "pilote"
+% Exercice d'une série 1ère lycée pilote (corrigé détaillé, thème régulier). XeLaTeX + axiomath.sty.
+\documentclass[12pt,a4paper]{article}
+\usepackage[level=1,color=2563EB]{axiomath}
+\axsetup{title={Fonctions linéaires}, corrige}
+
+\begin{document}
+
+\begin{corr}[title={Synthèse : une parallèle qui glisse et le cercle inscrit}, stars=4, source={Axiomaths}]
+Soit $ABC$ un triangle tel que $AB=13$, $BC=14$ et $AC=15$, et $H$ le pied de la hauteur issue de $A$ ; on admet que $H\in[BC]$. Soit $M$ un point de $[AB]$, distinct de $A$ et de $B$. La parallèle à $(BC)$ passant par $M$ coupe $[AC]$ en $N$ et $[AH]$ en $K$ (fig.~2). On pose $AM=x$.
+% alt: Triangle ABC, hauteur AH, parallèle (MN) à (BC) coupant [AH] en K
+\begin{center}
+\begin{tikzpicture}[scale=0.31,font=\small]
+  \coordinate (A) at (5,12); \coordinate (B) at (0,0); \coordinate (C) at (14,0); \coordinate (H) at (5,0);
+  \coordinate (M) at (2.692,6.462); \coordinate (N) at (9.154,6.462); \coordinate (K) at (5,6.462);
+  \draw[line width=1.1pt] (A)--(B)--(C)--cycle;
+  \draw[line width=0.4pt,dashed] (A)--(H);
+  \draw[line width=0.4pt] (M)--(N);
+  \draw[line width=0.4pt] (5,0.5)--(5.5,0.5)--(5.5,0);
+  \foreach \p/\pos in {A/above,B/below left,C/below right,H/below,M/left,N/right,K/below right}
+    \draw[line width=0.4pt,fill=white] (\p) circle (4pt) node[\pos]{$\p$};
+  \node[left] at (3.75,9.5) {$x$};
+  \node at (7,-2.3) {Fig. 2};
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}
+  \item On pose $BH=t$. En calculant $AH^2$ de deux façons, démontrer que $t=5$. En déduire $AH$.
+  \item
+  \begin{enumerate}
+    \item Démontrer que $AN$, $MN$ et $AK$ sont des fonctions linéaires de $x$, de coefficients respectifs $\dfrac{15}{13}$, $\dfrac{14}{13}$ et $\dfrac{12}{13}$.
+    \item Démontrer que le périmètre $p(x)$ du triangle $AMN$ est une fonction linéaire de $x$. Quel est son coefficient ?
+    \item Exprimer l'aire $S(x)$ du triangle $AMN$ en fonction de $x$. Est-ce une fonction linéaire de $x$ ?
+  \end{enumerate}
+  \item
+  \begin{enumerate}
+    \item Démontrer que $MN=MB+NC$ si et seulement si $x=\dfrac{26}{3}$.
+    \item Pour cette valeur de $x$, calculer $p(x)$ et vérifier que $p(x)=AB+AC$.
+  \end{enumerate}
+  \item On prend $x=\dfrac{26}{3}$. La bissectrice de l'angle $\widehat{ABC}$ coupe $[MN]$ en $E$.
+  \begin{enumerate}
+    \item Démontrer que $ME=MB$. En déduire que $NE=NC$.
+    \item Démontrer que $(CE)$ est la bissectrice de l'angle $\widehat{ACB}$. Que représente $E$ pour le triangle $ABC$ ?
+    \item Calculer la distance de $E$ à $(BC)$. En déduire le rayon $r$ du cercle inscrit dans $ABC$, et vérifier que l'aire de $ABC$ est égale à $\dfrac12\,r\,(AB+BC+CA)$.
+  \end{enumerate}
+\end{enumerate}
+\axsol
+\begin{enumerate}[itemsep=14pt]
+  \item $H\in[BC]$, donc $HC=14-t$.
+
+  Pythagore dans $ABH$ rectangle en $H$ : $AH^2=13^2-t^2=169-t^2$.
+
+  Pythagore dans $ACH$ rectangle en $H$ : $AH^2=15^2-(14-t)^2=225-(196-28t+t^2)$.
+
+  On égale les deux expressions :
+  \[169-t^2=29+28t-t^2\]
+  Les termes $-t^2$ s'éliminent :
+  \[28t=140\qquad\text{donc}\qquad\ib{$t=5$}\]
+  Alors $AH^2=169-25=144$, donc \ib{$AH=12$}.
+
+  \item
+  \begin{enumerate}[itemsep=10pt]
+    \item\leavevmode
+    \begin{prop}[Thalès de sommet A dans ABC]
+    $M\in[AB]$, $N\in[AC]$ et $(MN)\parallel(BC)$ : \ib{$\dfrac{AM}{AB}=\dfrac{AN}{AC}=\dfrac{MN}{BC}$}.
+    \end{prop}
+    \[\dfrac{x}{13}=\dfrac{AN}{15}=\dfrac{MN}{14}\]
+    \[\text{donc}\qquad\ib{$AN=\dfrac{15}{13}\,x$}\qquad\text{et}\qquad\ib{$MN=\dfrac{14}{13}\,x$}\]
+    Thalès de sommet $A$ dans $ABH$, avec $M\in[AB]$, $K\in[AH]$ et $(MK)\parallel(BH)$ :
+    \[\dfrac{AK}{AH}=\dfrac{AM}{AB}\qquad\text{donc}\qquad AK=12\times\dfrac{x}{13}=\ib{$\dfrac{12}{13}\,x$}\]
+    Chaque longueur est de la forme $kx$, avec $k$ constant : ce sont des fonctions linéaires de $x$.
+
+    \item On additionne les trois côtés :
+    \[p(x)=AM+MN+AN=x+\dfrac{14}{13}\,x+\dfrac{15}{13}\,x=\ib{$\dfrac{42}{13}\,x$}\]
+    $p$ est linéaire de coefficient $\dfrac{42}{13}$ : c'est le périmètre de $ABC$, qui vaut $42$, divisé par $AB$.
+
+    \item $(MN)\parallel(BC)$ et $(AH)\perp(BC)$, donc $(AK)\perp(MN)$ : $AK$ est la hauteur de $AMN$ issue de $A$.
+    \[S(x)=\dfrac12\times MN\times AK=\dfrac12\times\dfrac{14}{13}\,x\times\dfrac{12}{13}\,x=\ib{$\dfrac{84}{169}\,x^2$}\]
+    Si $S$ était linéaire, doubler $x$ doublerait l'aire. Or
+    \[S(2)=\dfrac{84}{169}\times4=4\,S(1)\neq2\,S(1)\]
+    \ib{$S$ n'est pas une fonction linéaire de $x$}.
+  \end{enumerate}
+
+  \item
+  \begin{enumerate}[itemsep=10pt]
+    \item $MB=13-x$ et $NC=15-\dfrac{15}{13}\,x$. L'égalité $MN=MB+NC$ équivaut à
+    \[\dfrac{14}{13}\,x=13-x+15-\dfrac{15}{13}\,x\]
+    On regroupe les termes en $x$ à gauche :
+    \[\dfrac{14}{13}\,x+x+\dfrac{15}{13}\,x=28\qquad\text{c'est-à-dire}\qquad\dfrac{42}{13}\,x=28\]
+    \[x=\dfrac{28\times13}{42}=\ib{$\dfrac{26}{3}$}\]
+    Cette valeur convient, car $0<\dfrac{26}{3}<13$.
+
+    \item On utilise le coefficient trouvé en 2) b) :
+    \[p\Big(\dfrac{26}{3}\Big)=\dfrac{42}{13}\times\dfrac{26}{3}=\ib{$28$}\qquad\text{et}\qquad AB+AC=13+15=28\]
+  \end{enumerate}
+
+  \item Pour $x=\dfrac{26}{3}$ :
+  \[MB=13-\dfrac{26}{3}=\dfrac{13}{3}\qquad MN=\dfrac{14}{13}\times\dfrac{26}{3}=\dfrac{28}{3}\qquad NC=15-10=5\]
+  \begin{center}
+  \begin{tikzpicture}[scale=0.42,font=\small]
+    \coordinate (A) at (5,12); \coordinate (B) at (0,0); \coordinate (C) at (14,0); \coordinate (H) at (5,0);
+    \coordinate (M) at (1.667,4); \coordinate (N) at (11,4); \coordinate (K) at (5,4); \coordinate (E) at (6,4);
+    \draw[line width=1.1pt] (A)--(B)--(C)--cycle;
+    \draw[line width=0.4pt] (E) circle (4);
+    \draw[line width=0.4pt] (M)--(N);
+    \draw[line width=0.4pt,dashed] (B)--(E)--(C);
+    \draw[line width=0.4pt,dashed] (A)--(H);
+    \foreach \p/\pos in {A/above,B/below left,C/below right,H/below,M/left,N/right,K/above left,E/above right}
+      \draw[line width=0.4pt,fill=white] (\p) circle (4pt) node[\pos]{$\p$};
+  \end{tikzpicture}
+  \end{center}
+  \begin{enumerate}[itemsep=10pt]
+    \item\leavevmode
+    \begin{prop}[Angles alternes-internes]
+    Deux droites parallèles coupées par une sécante forment \ib{des angles alternes-internes égaux}.
+    \end{prop}
+    $(MN)\parallel(BC)$ et $(BE)$ est une sécante : $\widehat{MEB}=\widehat{EBC}$.
+
+    $(BE)$ est la bissectrice de $\widehat{ABC}$ : $\widehat{EBC}=\widehat{MBE}$.
+
+    Donc $\widehat{MEB}=\widehat{MBE}$ : le triangle $MBE$ est isocèle en $M$, et \ib{$ME=MB$}.
+
+    $E\in[MN]$, et $MN=MB+NC$ d'après 3) a) :
+    \[NE=MN-ME=MN-MB=\ib{$NC$}\]
+
+    \item $NE=NC$, donc le triangle $NEC$ est isocèle en $N$ : $\widehat{NCE}=\widehat{NEC}$.
+
+    $(MN)\parallel(BC)$ et $(CE)$ est une sécante : $\widehat{NEC}=\widehat{ECB}$ (alternes-internes).
+
+    Donc $\widehat{NCE}=\widehat{ECB}$ : \ib{$(CE)$ est la bissectrice de $\widehat{ACB}$}.
+
+    $E$ est le point d'intersection de deux bissectrices de $ABC$ : c'est \ib{le centre du cercle inscrit} dans $ABC$.
+
+    \item $E\in(MN)$ et $(MN)\parallel(BC)$ : la distance de $E$ à $(BC)$ est $KH$.
+    \[AK=\dfrac{12}{13}\times\dfrac{26}{3}=8\qquad\text{donc}\qquad KH=12-8=4\]
+    Le rayon du cercle inscrit est la distance de son centre à un côté : \ib{$r=4$}.
+
+    Vérification :
+    \[\text{aire}(ABC)=\dfrac12\times14\times12=84\qquad\text{et}\qquad\dfrac12\times4\times42=\ib{$84$}\]
+  \end{enumerate}
+\end{enumerate}
+\textbf{Idée :} quand la parallèle glisse, toutes les longueurs de $AMN$ sont proportionnelles à $x$. La position où $MN=MB+NC$ est celle où la parallèle passe par le centre du cercle inscrit.
+
+\textbf{Piège :} croire que l'aire est linéaire parce que les longueurs le sont. Un produit de deux longueurs linéaires donne $x^2$ : si $x$ double, l'aire est multipliée par $4$.
+\end{corr}
+
+\end{document}
