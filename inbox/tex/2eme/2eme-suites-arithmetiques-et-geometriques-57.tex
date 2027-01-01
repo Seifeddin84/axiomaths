@@ -1,0 +1,169 @@
+%----------------------------------------------------------------------------------------
+% METADATA BLOCK (YAML)
+%----------------------------------------------------------------------------------------
+% uid: ""
+% school: "lycee"
+% level: "2eme"
+% section: ["Sciences", "Informatique"]
+% chapter: "Suites Arithmétiques et Géométriques"
+% title: "Le triangle de Sierpiński"
+% difficulty: "Moyen"
+% tags: ["suites", "suite-geometrique", "aire", "perimetre", "figure", "fractale"]
+% provenance: "own"
+% dressing: "nombre, aire et périmètre : trois raisons différentes"
+% rung: 3
+% batch: "2027-01-01-suites-2sc-figures"
+%----------------------------------------------------------------------------------------
+\newcommand{\N}{\mathbb{N}}
+
+% ---STATEMENT---
+On part d'un triangle équilatéral plein (étape $0$), de côté $8$ cm. À chaque étape, on partage chaque triangle plein en quatre triangles équilatéraux identiques, à l'aide des milieux des côtés, et on enlève celui du centre.
+
+% alt: Quatre étapes du triangle de Sierpinski : à chaque étape, chaque triangle plein est remplacé par trois triangles plus petits.
+\begin{center}
+\begin{tikzpicture}[scale=1,line width=0.4pt]
+  \draw (0.000,0.000) -- (3.000,0.000) -- (1.500,2.598) -- cycle;
+  \fill (0.000,0.000) -- (3.000,0.000) -- (1.500,2.598) -- cycle;
+  \node at (1.5,-0.45) {étape $0$};
+  \draw (3.600,0.000) -- (6.600,0.000) -- (5.100,2.598) -- cycle;
+  \fill (3.600,0.000) -- (5.100,0.000) -- (4.350,1.299) -- cycle;
+  \fill (5.100,0.000) -- (6.600,0.000) -- (5.850,1.299) -- cycle;
+  \fill (4.350,1.299) -- (5.850,1.299) -- (5.100,2.598) -- cycle;
+  \node at (5.1,-0.45) {étape $1$};
+  \draw (7.200,0.000) -- (10.200,0.000) -- (8.700,2.598) -- cycle;
+  \fill (7.200,0.000) -- (7.950,0.000) -- (7.575,0.650) -- cycle;
+  \fill (7.950,0.000) -- (8.700,0.000) -- (8.325,0.650) -- cycle;
+  \fill (7.575,0.650) -- (8.325,0.650) -- (7.950,1.299) -- cycle;
+  \fill (8.700,0.000) -- (9.450,0.000) -- (9.075,0.650) -- cycle;
+  \fill (9.450,0.000) -- (10.200,0.000) -- (9.825,0.650) -- cycle;
+  \fill (9.075,0.650) -- (9.825,0.650) -- (9.450,1.299) -- cycle;
+  \fill (7.950,1.299) -- (8.700,1.299) -- (8.325,1.949) -- cycle;
+  \fill (8.700,1.299) -- (9.450,1.299) -- (9.075,1.949) -- cycle;
+  \fill (8.325,1.949) -- (9.075,1.949) -- (8.700,2.598) -- cycle;
+  \node at (8.7,-0.45) {étape $2$};
+  \draw (10.800,0.000) -- (13.800,0.000) -- (12.300,2.598) -- cycle;
+  \fill (10.800,0.000) -- (11.175,0.000) -- (10.988,0.325) -- cycle;
+  \fill (11.175,0.000) -- (11.550,0.000) -- (11.363,0.325) -- cycle;
+  \fill (10.988,0.325) -- (11.363,0.325) -- (11.175,0.650) -- cycle;
+  \fill (11.550,0.000) -- (11.925,0.000) -- (11.738,0.325) -- cycle;
+  \fill (11.925,0.000) -- (12.300,0.000) -- (12.113,0.325) -- cycle;
+  \fill (11.738,0.325) -- (12.113,0.325) -- (11.925,0.650) -- cycle;
+  \fill (11.175,0.650) -- (11.550,0.650) -- (11.363,0.974) -- cycle;
+  \fill (11.550,0.650) -- (11.925,0.650) -- (11.738,0.974) -- cycle;
+  \fill (11.363,0.974) -- (11.738,0.974) -- (11.550,1.299) -- cycle;
+  \fill (12.300,0.000) -- (12.675,0.000) -- (12.488,0.325) -- cycle;
+  \fill (12.675,0.000) -- (13.050,0.000) -- (12.863,0.325) -- cycle;
+  \fill (12.488,0.325) -- (12.863,0.325) -- (12.675,0.650) -- cycle;
+  \fill (13.050,0.000) -- (13.425,0.000) -- (13.238,0.325) -- cycle;
+  \fill (13.425,0.000) -- (13.800,0.000) -- (13.613,0.325) -- cycle;
+  \fill (13.238,0.325) -- (13.613,0.325) -- (13.425,0.650) -- cycle;
+  \fill (12.675,0.650) -- (13.050,0.650) -- (12.863,0.974) -- cycle;
+  \fill (13.050,0.650) -- (13.425,0.650) -- (13.238,0.974) -- cycle;
+  \fill (12.863,0.974) -- (13.238,0.974) -- (13.050,1.299) -- cycle;
+  \fill (11.550,1.299) -- (11.925,1.299) -- (11.738,1.624) -- cycle;
+  \fill (11.925,1.299) -- (12.300,1.299) -- (12.113,1.624) -- cycle;
+  \fill (11.738,1.624) -- (12.113,1.624) -- (11.925,1.949) -- cycle;
+  \fill (12.300,1.299) -- (12.675,1.299) -- (12.488,1.624) -- cycle;
+  \fill (12.675,1.299) -- (13.050,1.299) -- (12.863,1.624) -- cycle;
+  \fill (12.488,1.624) -- (12.863,1.624) -- (12.675,1.949) -- cycle;
+  \fill (11.925,1.949) -- (12.300,1.949) -- (12.113,2.273) -- cycle;
+  \fill (12.300,1.949) -- (12.675,1.949) -- (12.488,2.273) -- cycle;
+  \fill (12.113,2.273) -- (12.488,2.273) -- (12.300,2.598) -- cycle;
+  \node at (12.3,-0.45) {étape $3$};
+\end{tikzpicture}
+\end{center}
+
+On note, à l'étape $n$ : $N_n$ le nombre de triangles pleins, $c_n$ le côté d'un triangle plein en cm, et $P_n$ la somme des périmètres de tous les triangles pleins.
+
+\begin{enumerate}
+  \item Calculer $N_0$, $N_1$, $N_2$ et $c_0$, $c_1$, $c_2$.
+
+  \item Montrer que $(N_n)$ et $(c_n)$ sont des suites géométriques, puis les exprimer en fonction de $n$. Combien y a-t-il de triangles pleins à l'étape $5$ ?
+
+  \item On note $\mathcal{A}_n$ l'aire totale de la partie pleine à l'étape $n$, et $\mathcal{A}_0 = a$.
+
+  \begin{enumerate}
+    \item Montrer que $\mathcal{A}_{n+1} = \dfrac{3}{4}\,\mathcal{A}_n$, puis exprimer $\mathcal{A}_n$ en fonction de $a$ et de $n$.
+
+    \item Quelle est la première étape où il reste moins de la moitié de l'aire de départ ?
+
+  \end{enumerate}
+
+  \item Montrer que $P_n = 24 \times \left(\dfrac{3}{2}\right)^n$. Calculer $P_3$.
+
+  \item Quand $n$ augmente, comment varient l'aire totale et la somme des périmètres ?
+
+\end{enumerate}
+
+% ---SOLUTION---
+\begin{prop}[Terme général d'une suite géométrique]
+Si $(U_n)$ est géométrique de raison $q$ non nulle, alors pour tout $n \in \N$ :
+
+\ib{$U_n = U_0 \times q^n$}
+\end{prop}
+
+\begin{enumerate}
+  \item Chaque triangle plein est remplacé par $3$ triangles pleins de côté deux fois plus petit :
+
+\[N_0 = 1 \;;\quad N_1 = 3 \;;\quad N_2 = 9\]
+
+\[c_0 = 8 \;;\quad c_1 = 4 \;;\quad c_2 = 2\]
+
+  \item À chaque étape :
+
+\[N_{n+1} = 3N_n \quad \text{et} \quad c_{n+1} = \dfrac{1}{2}\,c_n\]
+
+$(N_n)$ est géométrique de raison $3$ et de premier terme $1$ :
+
+\ib{$N_n = 3^n$}
+
+$(c_n)$ est géométrique de raison $\dfrac{1}{2}$ et de premier terme $8$ :
+
+\ib{$c_n = 8 \times \left(\dfrac{1}{2}\right)^n$}
+
+À l'étape $5$ : $N_5 = 3^5 = 243$ triangles pleins.
+
+  \item 
+
+  \begin{enumerate}
+    \item Chaque triangle plein est partagé en $4$ parties de même aire, et on en garde $3$ :
+
+\ib{$\mathcal{A}_{n+1} = \dfrac{3}{4}\,\mathcal{A}_n$}
+
+Donc $(\mathcal{A}_n)$ est géométrique de raison $\dfrac{3}{4}$ et de premier terme $a$ :
+
+\ib{$\mathcal{A}_n = a \times \left(\dfrac{3}{4}\right)^n$}
+
+    \item On calcule les puissances de $\dfrac{3}{4}$ :
+
+\[\left(\dfrac{3}{4}\right)^2 = \dfrac{9}{16} > \dfrac{1}{2}\]
+
+\[\left(\dfrac{3}{4}\right)^3 = \dfrac{27}{64} < \dfrac{1}{2}\]
+
+C'est à partir de l'étape $3$.
+
+  \end{enumerate}
+
+  \item Un triangle plein de l'étape $n$ a pour périmètre $3c_n$, et il y en a $N_n$ :
+
+\[P_n = N_n \times 3c_n = 3^n \times 3 \times 8 \times \left(\dfrac{1}{2}\right)^n\]
+
+\[P_n = 24 \times 3^n \times \left(\dfrac{1}{2}\right)^n\]
+
+On réunit les deux puissances de même exposant :
+
+\ib{$P_n = 24 \times \left(\dfrac{3}{2}\right)^n$}
+
+\[P_3 = 24 \times \dfrac{27}{8} = 81\]
+
+La somme des périmètres est $81$ cm à l'étape $3$.
+
+  \item L'aire est multipliée par $\dfrac{3}{4} < 1$ à chaque étape : elle \textbf{diminue}, en se rapprochant de $0$.
+
+La somme des périmètres est multipliée par $\dfrac{3}{2} > 1$ : elle \textbf{augmente}, et dépasse n'importe quel nombre.
+
+\end{enumerate}
+
+\textbf{Idée :} une aire totale de plus en plus petite, bordée par une longueur de plus en plus grande : tout se lit sur les raisons $\dfrac{3}{4}$ et $\dfrac{3}{2}$.
+
+\textbf{Piège :} quand le côté est divisé par $2$, l'aire d'un triangle est divisée par $4$, pas par $2$.

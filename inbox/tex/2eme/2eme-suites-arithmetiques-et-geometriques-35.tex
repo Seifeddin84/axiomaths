@@ -1,0 +1,135 @@
+%----------------------------------------------------------------------------------------
+% METADATA BLOCK (YAML)
+%----------------------------------------------------------------------------------------
+% uid: ""
+% school: "lycee"
+% level: "2eme"
+% section: ["Sciences", "Informatique"]
+% chapter: "Suites Arithmétiques et Géométriques"
+% title: "Une relation entre deux termes"
+% difficulty: "Moyen"
+% tags: ["suites", "suite-arithmetique", "raison", "premier-terme", "equation"]
+% provenance: "own"
+% dressing: "équation entre deux termes de la suite"
+% rung: 3
+% batch: "2027-01-01-suites-2sc-applications-arithmetiques"
+%----------------------------------------------------------------------------------------
+\newcommand{\N}{\mathbb{N}}
+
+% ---STATEMENT---
+\begin{enumerate}
+  \item $(U_n)$ est une suite arithmétique de premier terme $U_0 = 5$ telle que $U_7 = 2U_3$.
+
+  \begin{enumerate}
+    \item Exprimer $U_3$ et $U_7$ en fonction de la raison $r$.
+
+    \item Montrer que $r = 5$, puis calculer $U_3$, $U_7$ et $U_{20}$.
+
+  \end{enumerate}
+
+  \item $(V_n)$ est une suite arithmétique de raison $3$ telle que $V_{10} = 4V_1$.
+
+  \begin{enumerate}
+    \item Exprimer $V_1$ et $V_{10}$ en fonction de $V_0$.
+
+    \item Calculer $V_0$, puis exprimer $V_n$ en fonction de $n$.
+
+  \end{enumerate}
+
+  \item $(W_n)$ est une suite arithmétique telle que $W_2 + W_4 = 22$ et $W_6 = 20$. Calculer sa raison et $W_0$.
+
+\end{enumerate}
+
+% ---SOLUTION---
+\begin{prop}[Terme général d'une suite arithmétique]
+Si $(U_n)$ est arithmétique de raison $r$, alors pour tout $n \in \N$ :
+
+\ib{$U_n = U_0 + n\,r$}
+\end{prop}
+
+\begin{enumerate}
+  \item 
+
+  \begin{enumerate}
+    \item On remplace $U_0$ par $5$ :
+
+\[U_3 = 5 + 3r\]
+
+\[U_7 = 5 + 7r\]
+
+    \item On écrit l'égalité $U_7 = 2U_3$ :
+
+\[5 + 7r = 2(5 + 3r)\]
+
+\[5 + 7r = 10 + 6r\]
+
+\[7r - 6r = 10 - 5\]
+
+\ib{$r = 5$}
+
+\[U_3 = 5 + 15 = 20\]
+
+\[U_7 = 5 + 35 = 40\]
+
+Contrôle : $40$ est bien le double de $20$.
+
+\[U_{20} = 5 + 100 = 105\]
+
+  \end{enumerate}
+
+  \item 
+
+  \begin{enumerate}
+    \item On remplace $r$ par $3$ :
+
+\[V_1 = V_0 + 3\]
+
+\[V_{10} = V_0 + 30\]
+
+    \item On écrit l'égalité $V_{10} = 4V_1$ :
+
+\[V_0 + 30 = 4(V_0 + 3)\]
+
+\[V_0 + 30 = 4V_0 + 12\]
+
+\[30 - 12 = 4V_0 - V_0\]
+
+\[18 = 3V_0\]
+
+\ib{$V_0 = 6$}
+
+\ib{$V_n = 6 + 3n$}
+
+Contrôle : $V_1 = 9$ et $V_{10} = 36 = 4 \times 9$.
+
+  \end{enumerate}
+
+  \item On écrit les deux égalités avec $W_0$ et $r$ :
+
+\[W_2 + W_4 = (W_0 + 2r) + (W_0 + 4r) = 2W_0 + 6r\]
+
+On obtient un système :
+
+\[\begin{cases} 2W_0 + 6r = 22 \\ W_0 + 6r = 20 \end{cases}\]
+
+On soustrait la deuxième équation de la première :
+
+\[2W_0 - W_0 = 22 - 20\]
+
+\ib{$W_0 = 2$}
+
+On remplace dans la deuxième équation :
+
+\[2 + 6r = 20\]
+
+\[6r = 18\]
+
+\ib{$r = 3$}
+
+Contrôle : $W_2 + W_4 = 8 + 14 = 22$ et $W_6 = 20$.
+
+\end{enumerate}
+
+\textbf{Idée :} on traduit chaque renseignement avec $U_0$ et $r$ : il ne reste plus qu'à résoudre une équation ou un système.
+
+\textbf{Piège :} $2U_3 = 2(5 + 3r) = 10 + 6r$ : le $2$ multiplie aussi le $5$.

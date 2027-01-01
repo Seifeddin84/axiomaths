@@ -1,0 +1,81 @@
+%----------------------------------------------------------------------------------------
+% METADATA BLOCK (YAML)
+%----------------------------------------------------------------------------------------
+% uid: ""
+% school: "lycee"
+% level: "2eme"
+% section: ["Sciences", "Informatique"]
+% chapter: "Suites Arithmétiques et Géométriques"
+% title: "Remonter au premier terme"
+% difficulty: "Facile"
+% tags: ["suites", "suite-arithmetique", "premier-terme", "terme-general", "signe"]
+% provenance: "own"
+% dressing: "un terme et la raison donnés, puis le signe"
+% rung: 2
+% batch: "2027-01-01-suites-2sc-applications-arithmetiques"
+%----------------------------------------------------------------------------------------
+\newcommand{\N}{\mathbb{N}}
+
+% ---STATEMENT---
+$(U_n)$ est la suite arithmétique de raison $r = 5$ telle que $U_3 = -2$.
+
+\begin{enumerate}
+  \item Calculer $U_0$.
+
+  \item Exprimer $U_n$ en fonction de $n$.
+
+  \item Calculer $U_{10}$ et $U_{20}$.
+
+  \item Déterminer le plus petit entier $n$ tel que $U_n > 0$.
+
+\end{enumerate}
+
+% ---SOLUTION---
+\begin{prop}[Passer d'un terme à un autre]
+Si $(U_n)$ est arithmétique de raison $r$, alors pour tous entiers naturels $n$ et $p$ :
+
+\ib{$U_n = U_p + (n - p)\,r$}
+\end{prop}
+
+\begin{enumerate}
+  \item On applique le rappel avec $n = 3$ et $p = 0$ :
+
+\[U_3 = U_0 + 3r\]
+
+\[-2 = U_0 + 15\]
+
+\[U_0 = -2 - 15\]
+
+\ib{$U_0 = -17$}
+
+  \item On connaît $U_0 = -17$ et $r = 5$ :
+
+\ib{$U_n = -17 + 5n$}
+
+Contrôle : $U_3 = -17 + 15 = -2$.
+
+  \item On remplace $n$ par $10$, puis par $20$ :
+
+\[U_{10} = -17 + 50 = 33\]
+
+\[U_{20} = -17 + 100 = 83\]
+
+  \item On résout l'inéquation $U_n > 0$ :
+
+\[-17 + 5n > 0\]
+
+\[5n > 17\]
+
+\[n > \dfrac{17}{5}\]
+
+Or $\dfrac{17}{5} = 3{,}4$. Le plus petit entier strictement supérieur à $3{,}4$ est $4$.
+
+\ib{$n = 4$}
+
+Contrôle : $U_3 = -2$ est négatif et $U_4 = 3$ est positif.
+
+\end{enumerate}
+
+\textbf{Idée :} dès que l'on connaît un terme et la raison, on peut remonter à $U_0$, puis tout calculer.
+
+\textbf{Piège :} $n$ est un entier : on n'écrit pas $n = 3{,}4$, et on n'arrondit pas à $3$.

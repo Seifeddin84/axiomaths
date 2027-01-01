@@ -1,0 +1,87 @@
+%----------------------------------------------------------------------------------------
+% METADATA BLOCK (YAML)
+%----------------------------------------------------------------------------------------
+% uid: ""
+% school: "lycee"
+% level: "2eme"
+% section: ["Sciences", "Informatique"]
+% chapter: "Suites Arithmétiques et Géométriques"
+% title: "Deux suites qui se croisent"
+% difficulty: "Facile"
+% tags: ["suites", "suite-arithmetique", "terme-general", "equation", "rang"]
+% provenance: "own"
+% dressing: "comparer deux suites arithmétiques"
+% rung: 3
+% batch: "2027-01-01-suites-2sc-applications-arithmetiques"
+%----------------------------------------------------------------------------------------
+\newcommand{\N}{\mathbb{N}}
+
+% ---STATEMENT---
+$(U_n)$ est la suite arithmétique de premier terme $U_0 = 2$ et de raison $3$. $(V_n)$ est la suite arithmétique de premier terme $V_0 = 37$ et de raison $-2$.
+
+\begin{enumerate}
+  \item Exprimer $U_n$ et $V_n$ en fonction de $n$.
+
+  \item Calculer $U_{10}$ et $V_{10}$. Lequel est le plus grand ?
+
+  \item Déterminer l'entier $n$ tel que $U_n = V_n$. Quelle est la valeur commune ?
+
+  \item Pour tout $n \in \N$, on pose $W_n = U_n + V_n$. Montrer que $(W_n)$ est arithmétique, puis calculer $W_{20}$.
+
+\end{enumerate}
+
+% ---SOLUTION---
+\begin{prop}[Terme général d'une suite arithmétique]
+Si $(U_n)$ est arithmétique de raison $r$, alors pour tout $n \in \N$ :
+
+\ib{$U_n = U_0 + n\,r$}
+\end{prop}
+
+\begin{enumerate}
+  \item On applique la formule à chaque suite :
+
+\ib{$U_n = 2 + 3n$}
+
+\ib{$V_n = 37 - 2n$}
+
+  \item On remplace $n$ par $10$ :
+
+\[U_{10} = 2 + 30 = 32\]
+
+\[V_{10} = 37 - 20 = 17\]
+
+Donc $U_{10} > V_{10}$, alors qu'au départ $U_0 < V_0$ : les deux suites se sont croisées.
+
+  \item On résout l'équation $U_n = V_n$ :
+
+\[2 + 3n = 37 - 2n\]
+
+\[3n + 2n = 37 - 2\]
+
+\[5n = 35\]
+
+\ib{$n = 7$}
+
+La valeur commune est :
+
+\[U_7 = 2 + 21 = 23\]
+
+Contrôle : $V_7 = 37 - 14 = 23$.
+
+  \item On additionne les deux formules :
+
+\[W_n = (2 + 3n) + (37 - 2n) = 39 + n\]
+
+On calcule la différence de deux termes consécutifs :
+
+\[W_{n+1} - W_n = 39 + (n + 1) - (39 + n) = 1\]
+
+Le résultat est constant : $(W_n)$ est arithmétique de raison $1$ et de premier terme $39$.
+
+\[W_{20} = 39 + 20 = 59\]
+
+\end{enumerate}
+
+\textbf{Idée :} la raison de la somme est la somme des raisons : $3 + (-2) = 1$.
+
+\textbf{Piège :} il faut comparer les deux suites au \textbf{même} rang $n$.

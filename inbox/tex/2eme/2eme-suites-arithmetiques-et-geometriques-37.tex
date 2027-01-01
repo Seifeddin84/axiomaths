@@ -1,0 +1,89 @@
+%----------------------------------------------------------------------------------------
+% METADATA BLOCK (YAML)
+%----------------------------------------------------------------------------------------
+% uid: ""
+% school: "lycee"
+% level: "2eme"
+% section: ["Sciences", "Informatique"]
+% chapter: "Suites Arithmétiques et Géométriques"
+% title: "Une formule, quatre inconnues (suite géométrique)"
+% difficulty: "Facile"
+% tags: ["suites", "suite-geometrique", "terme-general", "raison", "rang"]
+% provenance: "own"
+% dressing: "retrouver U0, q, n ou Un dans un tableau"
+% rung: 1
+% batch: "2027-01-01-suites-2sc-applications-geometriques"
+%----------------------------------------------------------------------------------------
+\newcommand{\N}{\mathbb{N}}
+
+% ---STATEMENT---
+Chaque ligne du tableau concerne une suite géométrique de premier terme $U_0$ et de raison $q > 0$. Calculer le nombre manquant.
+
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+Cas & $U_0$ & $q$ & $n$ & $U_n$ \\
+\hline
+a & $3$ & $2$ & $5$ & $\square$ \\
+\hline
+b & $\square$ & $3$ & $4$ & $162$ \\
+\hline
+c & $5$ & $\square$ & $2$ & $80$ \\
+\hline
+d & $7$ & $2$ & $\square$ & $448$ \\
+\hline
+e & $\square$ & $\dfrac{1}{2}$ & $3$ & $6$ \\
+\hline
+\end{tabular}
+
+% ---SOLUTION---
+\begin{prop}[Terme général d'une suite géométrique]
+Si $(U_n)$ est géométrique de raison $q$ non nulle, alors pour tout $n \in \N$ :
+
+\ib{$U_n = U_0 \times q^n$}
+\end{prop}
+
+On remplace dans cette égalité les trois nombres connus, puis on calcule le quatrième.
+
+\textbf{Cas a.} On cherche $U_5$.
+
+\[U_5 = 3 \times 2^5 = 3 \times 32\]
+
+\ib{$U_5 = 96$}
+
+\textbf{Cas b.} On cherche $U_0$.
+
+\[162 = U_0 \times 3^4 = 81\,U_0\]
+
+\[U_0 = \dfrac{162}{81}\]
+
+\ib{$U_0 = 2$}
+
+\textbf{Cas c.} On cherche $q$, avec $q > 0$.
+
+\[80 = 5 \times q^2\]
+
+\[q^2 = 16\]
+
+\ib{$q = 4$}
+
+\textbf{Cas d.} On cherche le rang $n$.
+
+\[448 = 7 \times 2^n\]
+
+\[2^n = \dfrac{448}{7} = 64\]
+
+Or $64 = 2^6$.
+
+\ib{$n = 6$}
+
+\textbf{Cas e.} On cherche $U_0$.
+
+\[6 = U_0 \times \left(\dfrac{1}{2}\right)^3 = \dfrac{U_0}{8}\]
+
+\[U_0 = 6 \times 8\]
+
+\ib{$U_0 = 48$}
+
+\textbf{Idée :} une seule formule relie les quatre nombres $U_0$, $q$, $n$ et $U_n$ : trois d'entre eux donnent le quatrième.
+
+\textbf{Piège :} au cas c, $q^2 = 16$ donne aussi $q = -4$ : c'est la condition $q > 0$ qui permet de choisir.

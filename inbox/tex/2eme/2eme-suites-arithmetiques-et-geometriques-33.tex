@@ -1,0 +1,85 @@
+%----------------------------------------------------------------------------------------
+% METADATA BLOCK (YAML)
+%----------------------------------------------------------------------------------------
+% uid: ""
+% school: "lycee"
+% level: "2eme"
+% section: ["Sciences", "Informatique"]
+% chapter: "Suites Arithmétiques et Géométriques"
+% title: "Termes positifs, termes négatifs"
+% difficulty: "Facile"
+% tags: ["suites", "suite-arithmetique", "inequation", "rang", "signe"]
+% provenance: "own"
+% dressing: "signe d'une suite décroissante et nombre de termes"
+% rung: 2
+% batch: "2027-01-01-suites-2sc-applications-arithmetiques"
+%----------------------------------------------------------------------------------------
+\newcommand{\N}{\mathbb{N}}
+
+% ---STATEMENT---
+$(U_n)$ est la suite arithmétique de premier terme $U_0 = 45$ et de raison $r = -4$.
+
+\begin{enumerate}
+  \item Exprimer $U_n$ en fonction de $n$, puis calculer $U_{10}$ et $U_{20}$.
+
+  \item Résoudre l'inéquation $U_n > 0$.
+
+  \item Quel est le dernier terme positif ? Quel est le premier terme négatif ?
+
+  \item Combien la suite a-t-elle de termes positifs ?
+
+  \item Existe-t-il un entier $n$ tel que $U_n = 0$ ?
+
+\end{enumerate}
+
+% ---SOLUTION---
+\begin{prop}[Terme général d'une suite arithmétique]
+Si $(U_n)$ est arithmétique de raison $r$, alors pour tout $n \in \N$ :
+
+\ib{$U_n = U_0 + n\,r$}
+\end{prop}
+
+\begin{enumerate}
+  \item On remplace $U_0$ par $45$ et $r$ par $-4$ :
+
+\ib{$U_n = 45 - 4n$}
+
+\[U_{10} = 45 - 40 = 5\]
+
+\[U_{20} = 45 - 80 = -35\]
+
+  \item On résout :
+
+\[45 - 4n > 0\]
+
+\[45 > 4n\]
+
+\[n < \dfrac{45}{4}\]
+
+Or $\dfrac{45}{4} = 11{,}25$. Les entiers naturels qui conviennent sont $0, 1, 2, \dots, 11$.
+
+  \item Le dernier terme positif a pour rang $11$ :
+
+\ib{$U_{11} = 45 - 44 = 1$}
+
+Le premier terme négatif a pour rang $12$ :
+
+\ib{$U_{12} = 45 - 48 = -3$}
+
+  \item Les rangs vont de $0$ à $11$ :
+
+\[11 - 0 + 1 = 12\]
+
+Il y a $12$ termes positifs.
+
+  \item On résout $45 - 4n = 0$ :
+
+\[n = \dfrac{45}{4}\]
+
+Ce n'est pas un entier : aucun terme n'est nul. La suite passe directement de $1$ à $-3$.
+
+\end{enumerate}
+
+\textbf{Idée :} la raison est négative, donc la suite descend : elle finit toujours par devenir négative.
+
+\textbf{Piège :} de $0$ à $11$, il y a $12$ entiers et non $11$ : il faut compter le rang $0$.

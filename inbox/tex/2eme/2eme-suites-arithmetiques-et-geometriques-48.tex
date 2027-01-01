@@ -1,0 +1,123 @@
+%----------------------------------------------------------------------------------------
+% METADATA BLOCK (YAML)
+%----------------------------------------------------------------------------------------
+% uid: ""
+% school: "lycee"
+% level: "2eme"
+% section: ["Sciences", "Informatique"]
+% chapter: "Suites Arithmétiques et Géométriques"
+% title: "Quand le rang et la valeur s'échangent"
+% difficulty: "Difficile"
+% tags: ["suites", "suite-arithmetique", "raison", "terme-general", "somme"]
+% provenance: "own"
+% dressing: "cas numérique, puis cas général avec p et q"
+% rung: 4
+% batch: "2027-01-01-suites-2sc-variantes-difficiles"
+%----------------------------------------------------------------------------------------
+\newcommand{\N}{\mathbb{N}}
+
+% ---STATEMENT---
+\begin{enumerate}
+  \item $(U_n)$ est une suite arithmétique telle que $U_3 = 8$ et $U_8 = 3$.
+
+  \begin{enumerate}
+    \item Calculer la raison et $U_0$.
+
+    \item Calculer $U_{11}$.
+
+  \end{enumerate}
+
+  \item On généralise. Soit $p$ et $q$ deux entiers naturels distincts, et $(V_n)$ une suite arithmétique telle que $V_p = q$ et $V_q = p$.
+
+  \begin{enumerate}
+    \item Montrer que la raison de $(V_n)$ est $-1$.
+
+    \item En déduire que $V_n = p + q - n$ pour tout $n \in \N$.
+
+    \item Calculer $V_{p+q}$.
+
+  \end{enumerate}
+
+  \item Montrer que $V_0 + V_1 + \dots + V_{p+q} = \dfrac{(p+q)(p+q+1)}{2}$.
+
+\end{enumerate}
+
+% ---SOLUTION---
+\begin{prop}[Passer d'un terme à un autre]
+Si $(U_n)$ est arithmétique de raison $r$, alors pour tous entiers naturels $n$ et $p$ :
+
+\ib{$U_n = U_p + (n - p)\,r$}
+\end{prop}
+
+\begin{prop}[Somme de termes consécutifs d'une suite arithmétique]
+\ib{$S = (\text{nombre de termes}) \times \dfrac{\text{premier terme} + \text{dernier terme}}{2}$}
+
+En particulier : $1 + 2 + \dots + n = \dfrac{n(n+1)}{2}$.
+\end{prop}
+
+\begin{enumerate}
+  \item 
+
+  \begin{enumerate}
+    \item De $U_3$ à $U_8$, il y a $5$ pas :
+
+\[3 = 8 + 5r\]
+
+\[5r = -5\]
+
+\ib{$r = -1$}
+
+\[U_0 = U_3 - 3r = 8 + 3\]
+
+\ib{$U_0 = 11$}
+
+    \item On applique $U_n = U_0 + n\,r$ :
+
+\ib{$U_{11} = 11 - 11 = 0$}
+
+  \end{enumerate}
+
+  \item 
+
+  \begin{enumerate}
+    \item On applique le rappel entre les rangs $p$ et $q$ :
+
+\[V_q = V_p + (q - p)\,r\]
+
+On remplace $V_q$ par $p$ et $V_p$ par $q$ :
+
+\[p = q + (q - p)\,r\]
+
+\[(q - p)\,r = p - q = -(q - p)\]
+
+Comme $p \neq q$, le nombre $q - p$ n'est pas nul. On divise :
+
+\ib{$r = -1$}
+
+    \item On part du terme $V_p = q$ :
+
+\[V_n = V_p + (n - p) \times (-1)\]
+
+\[V_n = q - n + p\]
+
+\ib{$V_n = p + q - n$}
+
+Contrôle : avec $p = 3$ et $q = 8$, on retrouve $U_0 = 11$.
+
+    \item On remplace $n$ par $p + q$ :
+
+\ib{$V_{p+q} = p + q - (p + q) = 0$}
+
+  \end{enumerate}
+
+  \item La somme contient $p + q + 1$ termes, de $V_0 = p + q$ à $V_{p+q} = 0$ :
+
+\[S = (p + q + 1) \times \dfrac{(p + q) + 0}{2}\]
+
+\ib{$S = \dfrac{(p+q)(p+q+1)}{2}$}
+
+\end{enumerate}
+
+\textbf{Idée :} si l'on échange le rang et la valeur, les points $(p\,;q)$ et $(q\,;p)$ sont symétriques par rapport à la droite d'équation $y = x$ : la pente est forcément $-1$.
+
+\textbf{Piège :} on ne peut diviser par $q - p$ que parce que l'énoncé précise $p \neq q$.

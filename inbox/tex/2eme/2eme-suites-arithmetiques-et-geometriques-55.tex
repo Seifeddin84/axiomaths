@@ -1,0 +1,253 @@
+%----------------------------------------------------------------------------------------
+% METADATA BLOCK (YAML)
+%----------------------------------------------------------------------------------------
+% uid: ""
+% school: "lycee"
+% level: "2eme"
+% section: ["Sciences", "Informatique"]
+% chapter: "Suites Arithmétiques et Géométriques"
+% title: "Hexagones de points et cubes"
+% difficulty: "Difficile"
+% tags: ["suites", "nombres-hexagonaux", "somme", "cubes", "figure", "suite-auxiliaire"]
+% provenance: "own"
+% dressing: "suite dont les différences sont arithmétiques"
+% rung: 5
+% batch: "2027-01-01-suites-2sc-figures"
+%----------------------------------------------------------------------------------------
+\newcommand{\N}{\mathbb{N}}
+
+% ---STATEMENT---
+On construit des hexagones de points : on part d'un point central, puis on l'entoure d'anneaux hexagonaux successifs. On note $H_n$ le nombre de points de la figure numéro $n$ ($n \geq 1$). Ainsi $H_1 = 1$ et $H_2 = 7$.
+
+% alt: Quatre figures hexagonales formées de 1, 7, 19 et 37 points, avec des anneaux alternativement noirs et blancs.
+\begin{center}
+\begin{tikzpicture}[scale=0.42,line width=0.5pt]
+  \fill (0.000,0.000) circle (0.2);
+  \node at (0.000,-4) {$H_1$};
+  \draw (2.200,0.000) circle (0.2);
+  \draw (2.700,0.866) circle (0.2);
+  \draw (2.700,-0.866) circle (0.2);
+  \fill (3.200,0.000) circle (0.2);
+  \draw (3.700,0.866) circle (0.2);
+  \draw (3.700,-0.866) circle (0.2);
+  \draw (4.200,0.000) circle (0.2);
+  \node at (3.200,-4) {$H_2$};
+  \fill (6.400,0.000) circle (0.2);
+  \fill (6.900,0.866) circle (0.2);
+  \fill (7.400,1.732) circle (0.2);
+  \fill (6.900,-0.866) circle (0.2);
+  \draw (7.400,0.000) circle (0.2);
+  \draw (7.900,0.866) circle (0.2);
+  \fill (8.400,1.732) circle (0.2);
+  \fill (7.400,-1.732) circle (0.2);
+  \draw (7.900,-0.866) circle (0.2);
+  \fill (8.400,0.000) circle (0.2);
+  \draw (8.900,0.866) circle (0.2);
+  \fill (9.400,1.732) circle (0.2);
+  \fill (8.400,-1.732) circle (0.2);
+  \draw (8.900,-0.866) circle (0.2);
+  \draw (9.400,0.000) circle (0.2);
+  \fill (9.900,0.866) circle (0.2);
+  \fill (9.400,-1.732) circle (0.2);
+  \fill (9.900,-0.866) circle (0.2);
+  \fill (10.400,0.000) circle (0.2);
+  \node at (8.400,-4) {$H_3$};
+  \draw (12.600,0.000) circle (0.2);
+  \draw (13.100,0.866) circle (0.2);
+  \draw (13.600,1.732) circle (0.2);
+  \draw (14.100,2.598) circle (0.2);
+  \draw (13.100,-0.866) circle (0.2);
+  \fill (13.600,0.000) circle (0.2);
+  \fill (14.100,0.866) circle (0.2);
+  \fill (14.600,1.732) circle (0.2);
+  \draw (15.100,2.598) circle (0.2);
+  \draw (13.600,-1.732) circle (0.2);
+  \fill (14.100,-0.866) circle (0.2);
+  \draw (14.600,0.000) circle (0.2);
+  \draw (15.100,0.866) circle (0.2);
+  \fill (15.600,1.732) circle (0.2);
+  \draw (16.100,2.598) circle (0.2);
+  \draw (14.100,-2.598) circle (0.2);
+  \fill (14.600,-1.732) circle (0.2);
+  \draw (15.100,-0.866) circle (0.2);
+  \fill (15.600,0.000) circle (0.2);
+  \draw (16.100,0.866) circle (0.2);
+  \fill (16.600,1.732) circle (0.2);
+  \draw (17.100,2.598) circle (0.2);
+  \draw (15.100,-2.598) circle (0.2);
+  \fill (15.600,-1.732) circle (0.2);
+  \draw (16.100,-0.866) circle (0.2);
+  \draw (16.600,0.000) circle (0.2);
+  \fill (17.100,0.866) circle (0.2);
+  \draw (17.600,1.732) circle (0.2);
+  \draw (16.100,-2.598) circle (0.2);
+  \fill (16.600,-1.732) circle (0.2);
+  \fill (17.100,-0.866) circle (0.2);
+  \fill (17.600,0.000) circle (0.2);
+  \draw (18.100,0.866) circle (0.2);
+  \draw (17.100,-2.598) circle (0.2);
+  \draw (17.600,-1.732) circle (0.2);
+  \draw (18.100,-0.866) circle (0.2);
+  \draw (18.600,0.000) circle (0.2);
+  \node at (15.600,-4) {$H_4$};
+\end{tikzpicture}
+\end{center}
+
+\begin{enumerate}
+  \item Lire $H_3$ et $H_4$ sur la figure. La suite $(H_n)$ est-elle arithmétique ? géométrique ?
+
+  \item Pour tout $n \geq 1$, on note $D_n = H_{n+1} - H_n$ le nombre de points du nouvel anneau. On admet que $D_n = 6n$ (un hexagone a six côtés).
+
+  \begin{enumerate}
+    \item Montrer que $(D_n)$ est une suite arithmétique.
+
+    \item Montrer que, pour tout $n \geq 2$, $H_n = 1 + D_1 + D_2 + \dots + D_{n-1}$.
+
+    \item En déduire que $H_n = 3n^2 - 3n + 1$.
+
+  \end{enumerate}
+
+  \item Montrer que $H_n = n^3 - (n-1)^3$.
+
+  \item En déduire que $H_1 + H_2 + \dots + H_n = n^3$, puis calculer $H_1 + H_2 + \dots + H_{10}$.
+
+  \item La figure ci-dessous montre un grand cube formé de $4^3$ petits cubes. Combien de petits cubes sont visibles ? Quel est le lien avec $H_4$ ?
+
+% alt: Un cube de 4 petits cubes d'arête vu en perspective : trois faces sont visibles et le contour est un hexagone.
+\begin{center}
+\begin{tikzpicture}[scale=0.62,line width=0.5pt]
+  \draw (0.000,4.000) -- (-3.464,2.000);
+  \draw (0.000,4.000) -- (3.464,2.000);
+  \draw (3.464,-2.000) -- (3.464,2.000);
+  \draw (3.464,-2.000) -- (0.000,-4.000);
+  \draw (-3.464,-2.000) -- (-3.464,2.000);
+  \draw (-3.464,-2.000) -- (0.000,-4.000);
+  \draw (0.866,3.500) -- (-2.598,1.500);
+  \draw (-0.866,3.500) -- (2.598,1.500);
+  \draw (2.598,-2.500) -- (2.598,1.500);
+  \draw (3.464,-1.000) -- (0.000,-3.000);
+  \draw (-2.598,-2.500) -- (-2.598,1.500);
+  \draw (-3.464,-1.000) -- (0.000,-3.000);
+  \draw (1.732,3.000) -- (-1.732,1.000);
+  \draw (-1.732,3.000) -- (1.732,1.000);
+  \draw (1.732,-3.000) -- (1.732,1.000);
+  \draw (3.464,0.000) -- (0.000,-2.000);
+  \draw (-1.732,-3.000) -- (-1.732,1.000);
+  \draw (-3.464,-0.000) -- (0.000,-2.000);
+  \draw (2.598,2.500) -- (-0.866,0.500);
+  \draw (-2.598,2.500) -- (0.866,0.500);
+  \draw (0.866,-3.500) -- (0.866,0.500);
+  \draw (3.464,1.000) -- (0.000,-1.000);
+  \draw (-0.866,-3.500) -- (-0.866,0.500);
+  \draw (-3.464,1.000) -- (0.000,-1.000);
+  \draw (3.464,2.000) -- (0.000,0.000);
+  \draw (-3.464,2.000) -- (0.000,0.000);
+  \draw (0.000,-4.000) -- (0.000,0.000);
+  \draw (3.464,2.000) -- (0.000,0.000);
+  \draw (0.000,-4.000) -- (0.000,0.000);
+  \draw (-3.464,2.000) -- (0.000,0.000);
+\end{tikzpicture}
+\end{center}
+
+\end{enumerate}
+
+% ---SOLUTION---
+\begin{prop}[Somme de termes consécutifs d'une suite arithmétique]
+\ib{$S = (\text{nombre de termes}) \times \dfrac{\text{premier terme} + \text{dernier terme}}{2}$}
+
+En particulier : $1 + 2 + \dots + n = \dfrac{n(n+1)}{2}$.
+\end{prop}
+
+\begin{enumerate}
+  \item On compte :
+
+\[H_3 = 19 \quad \text{et} \quad H_4 = 37\]
+
+On compare trois termes consécutifs :
+
+\[H_1 + H_3 = 20 \quad \text{et} \quad 2H_2 = 14\]
+
+Comme $20 \neq 14$, la suite n'est pas arithmétique.
+
+\[H_1 \times H_3 = 19 \quad \text{et} \quad H_2^2 = 49\]
+
+Comme $19 \neq 49$, la suite n'est pas géométrique.
+
+  \item 
+
+  \begin{enumerate}
+    \item On calcule la différence de deux termes consécutifs :
+
+\[D_{n+1} - D_n = 6(n + 1) - 6n = 6\]
+
+$(D_n)$ est arithmétique de raison $6$ et de premier terme $D_1 = 6$.
+
+    \item On part du point central, puis on ajoute les anneaux un par un :
+
+\[H_2 = H_1 + D_1\]
+
+\[H_3 = H_2 + D_2\]
+
+\[\dots\]
+
+\[H_n = H_{n-1} + D_{n-1}\]
+
+On additionne ces égalités membre à membre. Les termes $H_2, \dots, H_{n-1}$ se simplifient, et $H_1 = 1$ :
+
+\ib{$H_n = 1 + D_1 + D_2 + \dots + D_{n-1}$}
+
+    \item On met $6$ en facteur :
+
+\[H_n = 1 + 6\,(1 + 2 + \dots + (n - 1)) = 1 + 6 \times \dfrac{(n-1)n}{2}\]
+
+\[H_n = 1 + 3n(n - 1)\]
+
+\ib{$H_n = 3n^2 - 3n + 1$}
+
+Pour $n = 1$, la formule donne $1$ : elle est encore vraie.
+
+Contrôle : pour $n = 4$, $48 - 12 + 1 = 37$.
+
+  \end{enumerate}
+
+  \item On développe $(n-1)^3$ :
+
+\[(n-1)^3 = n^3 - 3n^2 + 3n - 1\]
+
+\[n^3 - (n-1)^3 = n^3 - n^3 + 3n^2 - 3n + 1\]
+
+\ib{$n^3 - (n-1)^3 = 3n^2 - 3n + 1 = H_n$}
+
+  \item On écrit l'égalité précédente pour $1, 2, \dots, n$ :
+
+\[H_1 = 1^3 - 0^3\]
+
+\[H_2 = 2^3 - 1^3\]
+
+\[H_3 = 3^3 - 2^3\]
+
+\[\dots\]
+
+\[H_n = n^3 - (n-1)^3\]
+
+On additionne : chaque cube apparaît une fois avec $+$ et une fois avec $-$, sauf $n^3$ et $0^3$.
+
+\ib{$H_1 + H_2 + \dots + H_n = n^3$}
+
+Pour $n = 10$ :
+
+\[H_1 + H_2 + \dots + H_{10} = 10^3 = 1000\]
+
+  \item Les petits cubes cachés forment un cube de $3$ petits cubes d'arête. Il y en a $3^3 = 27$.
+
+\[4^3 - 3^3 = 64 - 27 = 37\]
+
+On voit $37$ petits cubes : c'est exactement $H_4$.
+
+Le cube de côté $n$ est donc formé de $n$ couches emboîtées, qui contiennent $H_1, H_2, \dots, H_n$ petits cubes : la somme vaut $n^3$.
+
+\end{enumerate}
+
+\textbf{Idée :} l'hexagone de points est le dessin d'une couche du cube vue de face : une égalité de l'espace se lit dans le plan.
+
+\textbf{Piège :} sur le cube, on ne compte pas $3 \times 16 = 48$ petits cubes : ceux des arêtes seraient comptés plusieurs fois.
