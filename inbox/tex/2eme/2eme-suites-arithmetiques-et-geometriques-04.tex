@@ -1,0 +1,81 @@
+%----------------------------------------------------------------------------------------
+% METADATA BLOCK (YAML)
+%----------------------------------------------------------------------------------------
+% uid: ""
+% school: "lycee"
+% level: "2eme"
+% section: ["Sciences", "Informatique"]
+% chapter: "Suites Arithmétiques et Géométriques"
+% title: "Écrire le terme général à partir du premier terme et de la raison"
+% difficulty: "Facile"
+% tags: ["suites", "suite-arithmetique", "terme-general", "premier-terme"]
+% provenance: "own"
+% dressing: "application directe de la formule"
+% rung: 1
+% batch: "2027-01-01-suites-2sc-arithmetiques"
+%----------------------------------------------------------------------------------------
+\newcommand{\N}{\mathbb{N}}
+
+% ---STATEMENT---
+Dans chaque cas, la suite est arithmétique, de terme de rang $0$ et de raison $r$ donnés. Exprimer le terme général en fonction de $n$, puis calculer le terme de rang $10$.
+\begin{enumerate}
+  \item $U_0 = 2$ et $r = 5$
+  \item $V_0 = 20$ et $r = -3$
+  \item $W_0 = -1$ et $r = \dfrac{1}{2}$
+  \item $T_0 = \sqrt{2}$ et $r = \sqrt{2}$
+\end{enumerate}
+
+% ---SOLUTION---
+\begin{prop}[Terme général d'une suite arithmétique]
+Si $(U_n)$ est arithmétique de premier terme $U_0$ et de raison $r$, alors pour tout $n \in \N$ :
+
+\ib{$U_n = U_0 + n\,r$}
+\end{prop}
+
+\begin{enumerate}
+  \item On remplace $U_0$ par $2$ et $r$ par $5$ :
+
+  \[U_n = 2 + n \times 5\]
+
+  \ib{$U_n = 2 + 5n$}
+
+  Pour $n = 10$ :
+
+  \[U_{10} = 2 + 5 \times 10 = 2 + 50 = 52\]
+
+  \item On remplace $V_0$ par $20$ et $r$ par $-3$ :
+
+  \[V_n = 20 + n \times (-3)\]
+
+  \ib{$V_n = 20 - 3n$}
+
+  Pour $n = 10$ :
+
+  \[V_{10} = 20 - 3 \times 10 = 20 - 30 = -10\]
+
+  \item On remplace $W_0$ par $-1$ et $r$ par $\dfrac{1}{2}$ :
+
+  \[W_n = -1 + n \times \dfrac{1}{2}\]
+
+  \ib{$W_n = -1 + \dfrac{n}{2}$}
+
+  Pour $n = 10$ :
+
+  \[W_{10} = -1 + \dfrac{10}{2} = -1 + 5 = 4\]
+
+  \item On remplace $T_0$ et $r$ par $\sqrt{2}$ :
+
+  \[T_n = \sqrt{2} + n\sqrt{2}\]
+
+  On met $\sqrt{2}$ en facteur :
+
+  \ib{$T_n = (n + 1)\sqrt{2}$}
+
+  Pour $n = 10$ :
+
+  \[T_{10} = (10 + 1)\sqrt{2} = 11\sqrt{2}\]
+\end{enumerate}
+
+\textbf{Idée :} le terme général donne n'importe quel terme d'un seul coup, sans calculer les précédents.
+
+\textbf{Piège :} $20 - 3n$ n'est pas égal à $17n$ : la multiplication $3 \times n$ passe avant la soustraction.

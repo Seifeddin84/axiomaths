@@ -1,0 +1,65 @@
+%----------------------------------------------------------------------------------------
+% METADATA BLOCK (YAML)
+%----------------------------------------------------------------------------------------
+% uid: ""
+% school: "lycee"
+% level: "2eme"
+% section: ["Sciences", "Informatique"]
+% chapter: "Suites Arithmétiques et Géométriques"
+% title: "Avancer et reculer dans une suite géométrique"
+% difficulty: "Facile"
+% tags: ["suites", "suite-geometrique", "terme-general", "raison"]
+% provenance: "own"
+% dressing: "partir d'un terme quelconque"
+% rung: 2
+% batch: "2027-01-01-suites-2sc-geometriques"
+%----------------------------------------------------------------------------------------
+\newcommand{\N}{\mathbb{N}}
+
+% ---STATEMENT---
+$(U_n)$ est la suite géométrique définie sur $\N$, de raison $q = 3$ et telle que $U_2 = 45$.
+\begin{enumerate}
+  \item Calculer $U_3$ et $U_4$.
+  \item Calculer $U_1$ et $U_0$.
+  \item Calculer $U_6$ directement à partir de $U_2$.
+  \item Exprimer $U_n$ en fonction de $n$, puis vérifier que la formule redonne $U_2 = 45$.
+\end{enumerate}
+
+% ---SOLUTION---
+\begin{prop}[Passer d'un terme à un autre]
+Si $(U_n)$ est géométrique de raison $q$ non nulle, alors pour tous entiers naturels $n$ et $p$ :
+
+\ib{$U_n = U_p \times q^{\,n - p}$}
+
+L'exposant $n - p$ est la différence des rangs.
+\end{prop}
+
+\begin{enumerate}
+  \item Pour avancer d'un rang, on multiplie par $3$ :
+
+  \[U_3 = 3 \times U_2 = 3 \times 45 = 135\]
+
+  \[U_4 = 3 \times U_3 = 3 \times 135 = 405\]
+
+  \item Pour reculer d'un rang, on divise par $3$ :
+
+  \[U_1 = \dfrac{U_2}{3} = \dfrac{45}{3} = 15\]
+
+  \[U_0 = \dfrac{U_1}{3} = \dfrac{15}{3} = 5\]
+
+  \item On applique le rappel avec $p = 2$ et $n = 6$ :
+
+  \[U_6 = U_2 \times 3^{6 - 2} = 45 \times 3^4\]
+
+  \[U_6 = 45 \times 81 = 3645\]
+
+  \item On connaît $U_0 = 5$ et $q = 3$ :
+
+  \ib{$U_n = 5 \times 3^n$}
+
+  Vérification pour $n = 2$ : $5 \times 3^2 = 5 \times 9 = 45$.
+\end{enumerate}
+
+\textbf{Idée :} n'importe quel terme connu peut servir de point de départ ; il suffit de compter les pas.
+
+\textbf{Piège :} de $U_2$ à $U_6$, on multiplie $4$ fois par $3$, donc par $3^4 = 81$, et non par $3 \times 4 = 12$.

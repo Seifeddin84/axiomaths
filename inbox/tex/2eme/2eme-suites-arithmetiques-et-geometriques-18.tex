@@ -1,0 +1,96 @@
+%----------------------------------------------------------------------------------------
+% METADATA BLOCK (YAML)
+%----------------------------------------------------------------------------------------
+% uid: ""
+% school: "lycee"
+% level: "2eme"
+% section: ["Sciences", "Informatique"]
+% chapter: "Suites Arithmétiques et Géométriques"
+% title: "Retrouver le rang d'un terme dans une suite géométrique"
+% difficulty: "Facile"
+% tags: ["suites", "suite-geometrique", "terme-general", "rang", "puissances"]
+% provenance: "own"
+% dressing: "reconnaître une puissance"
+% rung: 2
+% batch: "2027-01-01-suites-2sc-geometriques"
+%----------------------------------------------------------------------------------------
+\newcommand{\N}{\mathbb{N}}
+
+% ---STATEMENT---
+On donne les puissances de $3$ suivantes :
+
+\begin{tabular}{|c|c|c|c|c|c|c|}
+\hline
+$n$ & $1$ & $2$ & $3$ & $4$ & $5$ & $6$ \\
+\hline
+$3^n$ & $3$ & $9$ & $27$ & $81$ & $243$ & $729$ \\
+\hline
+\end{tabular}
+
+$(U_n)$ est la suite géométrique de premier terme $U_0 = 2$ et de raison $q = 3$.
+\begin{enumerate}
+  \item Exprimer $U_n$ en fonction de $n$.
+  \item Déterminer l'entier $n$ tel que $U_n = 162$.
+  \item Déterminer l'entier $n$ tel que $U_n = 1458$.
+  \item Le nombre $500$ est-il un terme de la suite $(U_n)$ ?
+  \item $(V_n)$ est la suite géométrique de premier terme $V_0 = 64$ et de raison $\dfrac{1}{2}$. Déterminer l'entier $n$ tel que $V_n = 1$.
+\end{enumerate}
+
+% ---SOLUTION---
+\begin{prop}[Égalité de deux puissances]
+Si $a$ est un réel strictement positif et différent de $1$, et si $n$ et $p$ sont deux entiers naturels :
+
+\ib{$a^n = a^p \quad \text{équivaut à} \quad n = p$}
+\end{prop}
+
+\begin{enumerate}
+  \item On utilise $U_n = U_0 \times q^n$ :
+
+  \ib{$U_n = 2 \times 3^n$}
+
+  \item On résout $U_n = 162$ :
+
+  \[2 \times 3^n = 162\]
+
+  \[3^n = \dfrac{162}{2} = 81\]
+
+  Dans le tableau, $81 = 3^4$. Donc $3^n = 3^4$.
+
+  \ib{$n = 4$}
+
+  \item On résout $U_n = 1458$ :
+
+  \[2 \times 3^n = 1458\]
+
+  \[3^n = \dfrac{1458}{2} = 729\]
+
+  Dans le tableau, $729 = 3^6$. Donc $3^n = 3^6$.
+
+  \ib{$n = 6$}
+
+  \item On résout $U_n = 500$ :
+
+  \[2 \times 3^n = 500\]
+
+  \[3^n = 250\]
+
+  Or $3^5 = 243$ et $3^6 = 729$. Comme les puissances de $3$ augmentent avec $n$, aucune n'est égale à $250$.
+
+  Donc $500$ \textbf{n'est pas} un terme de la suite.
+
+  \item Le terme général est $V_n = 64 \times \left(\dfrac{1}{2}\right)^n = \dfrac{64}{2^n}$.
+
+  On résout $V_n = 1$ :
+
+  \[\dfrac{64}{2^n} = 1\]
+
+  \[2^n = 64\]
+
+  Or $64 = 2 \times 2 \times 2 \times 2 \times 2 \times 2 = 2^6$. Donc $2^n = 2^6$.
+
+  \ib{$n = 6$}
+\end{enumerate}
+
+\textbf{Idée :} on isole la puissance, puis on écrit l'autre membre comme une puissance du \textbf{même} nombre.
+
+\textbf{Piège :} on divise d'abord par $2$ : $162$ n'est pas une puissance de $3$, c'est $2 \times 3^4$.

@@ -1,0 +1,97 @@
+%----------------------------------------------------------------------------------------
+% METADATA BLOCK (YAML)
+%----------------------------------------------------------------------------------------
+% uid: ""
+% school: "lycee"
+% level: "2eme"
+% section: ["Sciences", "Informatique"]
+% chapter: "Suites Arithmétiques et Géométriques"
+% title: "Lire une suite arithmétique sur un graphique"
+% difficulty: "Facile"
+% tags: ["suites", "suite-arithmetique", "representation-graphique", "terme-general"]
+% provenance: "own"
+% dressing: "lecture graphique, points alignés"
+% rung: 3
+% batch: "2027-01-01-suites-2sc-arithmetiques"
+%----------------------------------------------------------------------------------------
+\newcommand{\N}{\mathbb{N}}
+
+% ---STATEMENT---
+Sur la figure, on a placé les points $A_n(n\,;U_n)$ pour $n = 0, 1, 2, 3, 4$. Tous les points $A_n$, pour $n \in \N$, sont sur la droite $(D)$.
+
+% alt: Les points A0(0;7), A1(1;5), A2(2;3), A3(3;1) et A4(4;-1) alignés sur une droite (D) qui descend.
+\begin{center}
+\begin{tikzpicture}[x=1.15cm,y=0.62cm,>=latex,line width=0.5pt]
+  \draw[->] (-0.6,0) -- (5.6,0) node[right] {$n$};
+  \draw[->] (0,-2.6) -- (0,8.8) node[above] {$U_n$};
+  \foreach \i in {1,2,3,5} \draw (\i,0.12) -- (\i,-0.12) node[below] {$\i$};
+  \draw (4,0.12) -- (4,-0.12); \node[above] at (4,0.1) {$4$};
+  \foreach \j in {-2,-1,1,2,...,8} \draw (0.06,\j) -- (-0.06,\j) node[left] {$\j$};
+  \node[below left] at (0,0) {$0$};
+  \draw (-0.5,8) -- (4.7,-2.4) node[right] {$(D)$};
+  \draw[dashed] (1,0) -- (1,5) -- (0,5);
+  \draw[dashed] (2,0) -- (2,3) -- (0,3);
+  \draw[dashed] (3,0) -- (3,1) -- (0,1);
+  \draw[dashed] (4,0) -- (4,-1) -- (0,-1);
+  \foreach \i/\v in {0/7,1/5,2/3,3/1,4/-1} \fill (\i,\v) circle (2pt);
+  \node[right] at (0.08,7.15) {$A_0$};
+  \node[above right] at (1,5) {$A_1$};
+  \node[above right] at (2,3) {$A_2$};
+  \node[above right] at (3,1) {$A_3$};
+  \node[right] at (4.1,-0.8) {$A_4$};
+\end{tikzpicture}
+\end{center}
+
+\begin{enumerate}
+  \item Lire $U_0$, $U_1$, $U_2$, $U_3$ et $U_4$.
+  \item De combien varie l'ordonnée quand on passe d'un point au suivant ? En déduire la raison de la suite arithmétique $(U_n)$.
+  \item Exprimer $U_n$ en fonction de $n$.
+  \item Le point $B(10\,;-13)$ est-il l'un des points $A_n$ ? Et le point $C(15\,;-20)$ ?
+\end{enumerate}
+
+% ---SOLUTION---
+\begin{prop}[Représentation graphique]
+Si $(U_n)$ est arithmétique de raison $r$, les points $A_n(n\,;U_n)$ sont \textbf{alignés}.
+
+L'ordonnée de $A_0$ est $U_0$. Quand $n$ augmente de $1$, l'ordonnée varie de $r$.
+\end{prop}
+
+\begin{enumerate}
+  \item $U_n$ est l'ordonnée du point d'abscisse $n$. On lit :
+
+  \[U_0 = 7 \;;\quad U_1 = 5 \;;\quad U_2 = 3 \;;\quad U_3 = 1 \;;\quad U_4 = -1\]
+
+  \item On calcule les différences :
+
+  \[5 - 7 = -2\]
+
+  \[3 - 5 = -2\]
+
+  \[1 - 3 = -2\]
+
+  \[-1 - 1 = -2\]
+
+  L'ordonnée diminue de $2$ à chaque pas. Donc :
+
+  \ib{$r = -2$}
+
+  \item On utilise $U_n = U_0 + n\,r$ avec $U_0 = 7$ et $r = -2$ :
+
+  \ib{$U_n = 7 - 2n$}
+
+  \item Le point $A_{10}$ a pour abscisse $10$ et pour ordonnée :
+
+  \[U_{10} = 7 - 2 \times 10 = 7 - 20 = -13\]
+
+  C'est l'ordonnée de $B$. Donc $B$ est le point $A_{10}$.
+
+  Le point $A_{15}$ a pour abscisse $15$ et pour ordonnée :
+
+  \[U_{15} = 7 - 2 \times 15 = 7 - 30 = -23\]
+
+  Or l'ordonnée de $C$ est $-20$, et $-20 \neq -23$. Donc $C$ \textbf{n'est pas} un point $A_n$.
+\end{enumerate}
+
+\textbf{Idée :} une droite qui monte correspond à une raison positive, une droite qui descend à une raison négative.
+
+\textbf{Piège :} la raison se lit entre deux points \textbf{consécutifs} ($n$ augmente de $1$).

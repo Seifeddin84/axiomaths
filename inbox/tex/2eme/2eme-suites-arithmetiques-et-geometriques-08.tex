@@ -1,0 +1,83 @@
+%----------------------------------------------------------------------------------------
+% METADATA BLOCK (YAML)
+%----------------------------------------------------------------------------------------
+% uid: ""
+% school: "lycee"
+% level: "2eme"
+% section: ["Sciences", "Informatique"]
+% chapter: "Suites Arithmétiques et Géométriques"
+% title: "Retrouver le rang d'un terme"
+% difficulty: "Facile"
+% tags: ["suites", "suite-arithmetique", "terme-general", "rang", "equation"]
+% provenance: "own"
+% dressing: "équation et inéquation d'inconnue n"
+% rung: 2
+% batch: "2027-01-01-suites-2sc-arithmetiques"
+%----------------------------------------------------------------------------------------
+\newcommand{\N}{\mathbb{N}}
+
+% ---STATEMENT---
+$(U_n)$ est la suite arithmétique de premier terme $U_0 = 5$ et de raison $r = 3$.
+\begin{enumerate}
+  \item Exprimer $U_n$ en fonction de $n$.
+  \item Déterminer l'entier $n$ tel que $U_n = 65$.
+  \item Le nombre $100$ est-il un terme de la suite $(U_n)$ ?
+  \item Déterminer le plus petit entier $n$ tel que $U_n > 200$.
+\end{enumerate}
+
+% ---SOLUTION---
+\begin{prop}[Le rang est un entier naturel]
+Un nombre $k$ est un terme de la suite $(U_n)$ lorsque l'équation $U_n = k$ a une solution $n$ qui est un \textbf{entier naturel}.
+\end{prop}
+
+\begin{enumerate}
+  \item On utilise $U_n = U_0 + n\,r$ :
+
+  \ib{$U_n = 5 + 3n$}
+
+  \item On résout l'équation $U_n = 65$ :
+
+  \[5 + 3n = 65\]
+
+  \[3n = 65 - 5 = 60\]
+
+  \[n = \dfrac{60}{3} = 20\]
+
+  $20$ est un entier naturel.
+
+  \ib{$U_{20} = 65$}
+
+  \item On résout l'équation $U_n = 100$ :
+
+  \[5 + 3n = 100\]
+
+  \[3n = 100 - 5 = 95\]
+
+  \[n = \dfrac{95}{3}\]
+
+  Or $3 \times 31 = 93$ et $3 \times 32 = 96$ : le nombre $\dfrac{95}{3}$ n'est pas un entier.
+
+  Donc $100$ \textbf{n'est pas} un terme de la suite.
+
+  Contrôle : $U_{31} = 98$ et $U_{32} = 101$. La suite saute par-dessus $100$.
+
+  \item On résout l'inéquation $U_n > 200$ :
+
+  \[5 + 3n > 200\]
+
+  \[3n > 195\]
+
+  \[n > \dfrac{195}{3}\]
+
+  \[n > 65\]
+
+  Le plus petit entier strictement supérieur à $65$ est $66$.
+
+  \ib{$n = 66$}
+
+  Contrôle : $U_{65} = 200$ et $U_{66} = 203$.
+\end{enumerate}
+
+\textbf{Idée :} chercher un rang, c'est résoudre une équation du premier degré, puis vérifier que la solution est un entier naturel.
+
+\textbf{Piège :} à la question 4, $n = 65$ ne convient pas : $U_{65} = 200$ n'est pas strictement supérieur à $200$.

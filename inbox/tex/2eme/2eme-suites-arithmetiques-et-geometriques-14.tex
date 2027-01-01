@@ -1,0 +1,79 @@
+%----------------------------------------------------------------------------------------
+% METADATA BLOCK (YAML)
+%----------------------------------------------------------------------------------------
+% uid: ""
+% school: "lycee"
+% level: "2eme"
+% section: ["Sciences", "Informatique"]
+% chapter: "Suites Arithmétiques et Géométriques"
+% title: "Écrire le terme général d'une suite géométrique"
+% difficulty: "Facile"
+% tags: ["suites", "suite-geometrique", "terme-general", "premier-terme", "puissances"]
+% provenance: "own"
+% dressing: "application directe de la formule"
+% rung: 1
+% batch: "2027-01-01-suites-2sc-geometriques"
+%----------------------------------------------------------------------------------------
+\newcommand{\N}{\mathbb{N}}
+
+% ---STATEMENT---
+Dans chaque cas, la suite est géométrique, de terme de rang $0$ et de raison $q$ donnés. Exprimer le terme général en fonction de $n$, puis calculer les termes demandés.
+\begin{enumerate}
+  \item $U_0 = 7$ et $q = 2$ ; calculer $U_5$.
+  \item $V_0 = 81$ et $q = \dfrac{1}{3}$ ; calculer $V_4$ et $V_6$.
+  \item $W_0 = 5$ et $q = -1$ ; calculer $W_{10}$ et $W_{11}$.
+  \item $T_0 = -4$ et $q = 10$ ; calculer $T_3$.
+\end{enumerate}
+
+% ---SOLUTION---
+\begin{prop}[Terme général d'une suite géométrique]
+Si $(U_n)$ est géométrique de premier terme $U_0$ et de raison $q$ non nulle, alors pour tout $n \in \N$ :
+
+\ib{$U_n = U_0 \times q^n$}
+\end{prop}
+
+\begin{enumerate}
+  \item On remplace $U_0$ par $7$ et $q$ par $2$ :
+
+  \ib{$U_n = 7 \times 2^n$}
+
+  Pour $n = 5$, on calcule d'abord la puissance : $2^5 = 32$.
+
+  \[U_5 = 7 \times 32 = 224\]
+
+  \item On remplace $V_0$ par $81$ et $q$ par $\dfrac{1}{3}$ :
+
+  \ib{$V_n = 81 \times \left(\dfrac{1}{3}\right)^n$}
+
+  Pour $n = 4$ :
+
+  \[V_4 = 81 \times \dfrac{1}{3^4} = \dfrac{81}{81} = 1\]
+
+  Pour $n = 6$ :
+
+  \[V_6 = 81 \times \dfrac{1}{3^6} = \dfrac{81}{729} = \dfrac{1}{9}\]
+
+  \item On remplace $W_0$ par $5$ et $q$ par $-1$ :
+
+  \ib{$W_n = 5 \times (-1)^n$}
+
+  $10$ est pair, donc $(-1)^{10} = 1$ :
+
+  \[W_{10} = 5 \times 1 = 5\]
+
+  $11$ est impair, donc $(-1)^{11} = -1$ :
+
+  \[W_{11} = 5 \times (-1) = -5\]
+
+  \item On remplace $T_0$ par $-4$ et $q$ par $10$ :
+
+  \ib{$T_n = -4 \times 10^n$}
+
+  Pour $n = 3$ :
+
+  \[T_3 = -4 \times 10^3 = -4 \times 1000 = -4000\]
+\end{enumerate}
+
+\textbf{Idée :} l'exposant compte le nombre de multiplications par la raison depuis $U_0$.
+
+\textbf{Piège :} quand la raison est négative, les parenthèses sont obligatoires : $(-1)^{10} = 1$, alors que $-1^{10} = -1$.
