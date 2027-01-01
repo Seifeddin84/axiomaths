@@ -1,0 +1,46 @@
+% uid: ""
+% school: "college"
+% level: "7eme"
+% chapter: "الأعداد الصحيحة الطبيعية"
+% chapter_slug: "nombres-entiers-naturels"
+% title: "أسئلة متعددة الخيارات : مراجعة مبسّطة (2)"
+% difficulty: "Facile"
+% points: 4
+% tags: ["qcm", "divisibilite", "nombres-premiers", "angles-opposes-par-le-sommet", "bissectrice"]
+% provenance: "own"
+% batch: "2026-12-04-revision-7eme-facile-2"
+% Exercice d'un devoir de révision 7ème (statement + \axsol + solution). XeLaTeX + axiomath.sty. Devoir facile (élèves faibles).
+\documentclass[12pt,a4paper]{article}
+\usepackage[level=7b,color=0F766E]{axiomath}
+\newcommand{\cm}{\,\mathrm{cm}}
+\newcommand{\pgcd}{ق.م.أ}
+\newcommand{\ppcm}{م.م.أ}
+\axsetup{title={الأعداد الصحيحة الطبيعية}, corrige}
+
+\begin{document}
+
+\begin{corr}[title={أسئلة متعددة الخيارات}, stars=1, pts=4, source={Axiomaths}]
+لكل سؤال إجابة صحيحة واحدة أو أكثر. نصف نقطة لكل سؤال. لا يُطلب أي تعليل.
+\begin{qcm}
+\qitem[ACD]{العدد $120$ يقبل القسمة على :}{$4$}{$9$}{$5$}{$8$}
+\qitem[AD]{العدد $2^3\times5$ يساوي :}{$40$}{$30$}{$15$}{$2\times20$}
+\qitem[B]{العدد الأولي من بين الأعداد التالية هو :}{$21$}{$17$}{$27$}{$1$}
+\qitem[A]{\pgcd\,$(16\,;24)$ يساوي :}{$8$}{$4$}{$48$}{$2$}
+\qitem[A]{\ppcm\,$(10\,;15)$ يساوي :}{$30$}{$150$}{$5$}{$60$}
+\qitem[A]{$(xx')$ و $(yy')$ يتقاطعان في $O$ و $\widehat{xOy}=70^\circ$. قيس $\widehat{x'Oy'}$ هو :}{$70^\circ$}{$110^\circ$}{$20^\circ$}{$140^\circ$}
+\qitem[AD]{$\widehat{xOz}=\widehat{zOy}=30^\circ$ و $[Oz)$ بين $[Ox)$ و $[Oy)$. إذن :}{$[Oz)$ منصف $\widehat{xOy}$}{$(Ox)\perp(Oy)$}{$\widehat{xOy}=30^\circ$}{$\widehat{xOy}=60^\circ$}
+\qitem[A]{عدد محاور تناظر المربع هو :}{$4$}{$2$}{$1$}{$0$}
+\end{qcm}
+\axsol
+\axanswerkey{1/ACD, 2/AD, 3/B, 4/A, 5/A, 6/A, 7/AD, 8/A}
+\begin{itemize}[itemsep=8pt]
+  \item س1 : $120=4\times30=5\times24=8\times15$ ؛ مجموع أرقامه $3$ فلا يقبل القسمة على $9$.
+  \item س2 : $2^3\times5=8\times5=40=2\times20$.
+  \item س3 : $21=3\times7$ و $27=3\times9$ ليسا أوليين، و $1$ ليس أوليا. $17$ أولي.
+  \item س4 : قواسم $16$ : $1,2,4,8,16$ ؛ أكبرها يقسم $24$ هو $8$. \quad س5 : $15,\ 30$ ؛ $30$ يقبل القسمة على $10$.
+  \item س6 : زاويتان متقابلتان بالرأس متقايستان. \quad س7 : $30^\circ+30^\circ=60^\circ$ والزاويتان متقايستان.
+  \item س8 : قطراه ومحورا ضلعيه : $4$ محاور.
+\end{itemize}
+\end{corr}
+
+\end{document}

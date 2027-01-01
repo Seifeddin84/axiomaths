@@ -1,0 +1,95 @@
+%----------------------------------------------------------------------------------------
+% METADATA BLOCK (YAML)
+%----------------------------------------------------------------------------------------
+% uid: ""
+% school: "lycee"
+% level: "2eme"
+% section: ["Sciences", "Informatique"]
+% chapter: "Suites Arithmétiques et Géométriques"
+% title: "Quand la raison est une fraction"
+% difficulty: "Facile"
+% tags: ["suites", "suite-arithmetique", "raison", "terme-general", "fractions"]
+% provenance: "own"
+% dressing: "deux termes donnés, calcul fractionnaire"
+% rung: 2
+% batch: "2027-01-01-suites-2sc-applications-arithmetiques"
+%----------------------------------------------------------------------------------------
+\newcommand{\N}{\mathbb{N}}
+
+% ---STATEMENT---
+$(U_n)$ est une suite arithmétique telle que $U_2 = \dfrac{5}{2}$ et $U_8 = 7$.
+
+\begin{enumerate}
+  \item Montrer que la raison est $r = \dfrac{3}{4}$.
+
+  \item Calculer $U_0$.
+
+  \item Exprimer $U_n$ en fonction de $n$, puis calculer $U_{20}$.
+
+  \item Le nombre $10$ est-il un terme de la suite ? Et le nombre $12$ ?
+
+\end{enumerate}
+
+% ---SOLUTION---
+\begin{prop}[Passer d'un terme à un autre]
+Si $(U_n)$ est arithmétique de raison $r$, alors pour tous entiers naturels $n$ et $p$ :
+
+\ib{$U_n = U_p + (n - p)\,r$}
+\end{prop}
+
+\begin{enumerate}
+  \item De $U_2$ à $U_8$, il y a $8 - 2 = 6$ pas :
+
+\[U_8 = U_2 + 6r\]
+
+\[7 = \dfrac{5}{2} + 6r\]
+
+\[6r = 7 - \dfrac{5}{2} = \dfrac{14}{2} - \dfrac{5}{2} = \dfrac{9}{2}\]
+
+On divise par $6$ :
+
+\[r = \dfrac{9}{2} \times \dfrac{1}{6} = \dfrac{9}{12}\]
+
+\ib{$r = \dfrac{3}{4}$}
+
+  \item De $U_0$ à $U_2$, il y a $2$ pas :
+
+\[U_2 = U_0 + 2 \times \dfrac{3}{4} = U_0 + \dfrac{3}{2}\]
+
+\[U_0 = \dfrac{5}{2} - \dfrac{3}{2} = \dfrac{2}{2}\]
+
+\ib{$U_0 = 1$}
+
+  \item On connaît $U_0$ et $r$ :
+
+\ib{$U_n = 1 + \dfrac{3n}{4}$}
+
+\[U_{20} = 1 + \dfrac{3 \times 20}{4} = 1 + 15 = 16\]
+
+  \item On résout $U_n = 10$ :
+
+\[1 + \dfrac{3n}{4} = 10\]
+
+\[\dfrac{3n}{4} = 9\]
+
+\[3n = 36\]
+
+\[n = 12\]
+
+$12$ est un entier naturel : $10$ \textbf{est} un terme de la suite, c'est $U_{12}$.
+
+On résout $U_n = 12$ :
+
+\[\dfrac{3n}{4} = 11\]
+
+\[3n = 44\]
+
+\[n = \dfrac{44}{3}\]
+
+$44$ n'est pas un multiple de $3$, donc $n$ n'est pas entier : $12$ \textbf{n'est pas} un terme de la suite.
+
+\end{enumerate}
+
+\textbf{Idée :} la méthode est la même qu'avec des entiers, seuls les calculs changent.
+
+\textbf{Piège :} un nombre entier n'est pas forcément un terme de la suite : c'est le \textbf{rang} qui doit être entier.

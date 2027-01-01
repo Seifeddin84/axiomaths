@@ -1,0 +1,78 @@
+% uid: ""
+% school: "college"
+% level: "7eme"
+% chapter: "التناظر المحوري"
+% chapter_slug: "symetrie-axiale"
+% title: "مناظر مثلث على الشبكة"
+% difficulty: "Facile"
+% points: 5
+% tags: ["symetrie-axiale", "quadrillage", "perimetre", "parallelisme"]
+% provenance: "own"
+% batch: "2026-12-04-revision-7eme-facile-1"
+% Exercice d'un devoir de révision 7ème (statement + \axsol + solution). XeLaTeX + axiomath.sty. Devoir facile (élèves faibles).
+\documentclass[12pt,a4paper]{article}
+\usepackage[level=7b,color=0F766E]{axiomath}
+\newcommand{\cm}{\,\mathrm{cm}}
+\newcommand{\pgcd}{ق.م.أ}
+\newcommand{\ppcm}{م.م.أ}
+\axsetup{title={التناظر المحوري}, corrige}
+
+\begin{document}
+
+\begin{corr}[title={مناظر مثلث على الشبكة}, stars=2, pts=5, source={Axiomaths}]
+في الشبكة، ضلع المربع الصغير $1\cm$. $ABC$ مثلث و $\Delta$ مستقيم، و $BC=5\cm$.
+\begin{center}
+\begin{tikzpicture}[scale=0.55]
+  \draw[gray!45,very thin] (0,0) grid (12,6);
+  \draw[very thick] (6,-0.4)--(6,6.4) node[above] {$\Delta$};
+  \draw[thick] (2,1)--(5,1)--(2,5)--cycle;
+  \fill (2,1) circle (2.5pt) node[below left] {$A$};
+  \fill (5,1) circle (2.5pt) node[below] {$B$};
+  \fill (2,5) circle (2.5pt) node[above left] {$C$};
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}
+  \item ابنِ $A'$ و $B'$ و $C'$ مناظرات $A$ و $B$ و $C$ بالنسبة إلى $\Delta$ ، ثم المثلث $A'B'C'$.
+  \item احسب $AB$ و $AC$ بعدّ المربعات، ثم محيط المثلث $ABC$. استنتج محيط $A'B'C'$.
+  \item ما قيس الزاوية $\widehat{BAC}$ ؟ استنتج قيس $\widehat{B'A'C'}$.
+  \item بين أن $(AA')\parallel(CC')$.
+\end{enumerate}
+\axsol
+\begin{prop}[التناظر المحوري]
+$A'$ مناظرة $A$ بالنسبة إلى $\Delta$ : \ib{$(AA')\perp\Delta$} و $\Delta$ يمرّ من منتصف $[AA']$. التناظر يحفظ \ib{الأطوال} و \ib{قيس الزوايا}.
+\end{prop}
+\begin{enumerate}[itemsep=14pt]
+  \item على الشبكة : $A$ تبعد $4$ مربعات عن $\Delta$ ، فنعدّ $4$ مربعات من الجهة الأخرى على نفس السطر. وبنفس الطريقة $B'$ ($1$ مربع) و $C'$ ($4$ مربعات).
+  \begin{center}
+  \begin{tikzpicture}[scale=0.55]
+    \draw[gray!45,very thin] (0,0) grid (12,6);
+    \draw[very thick] (6,-0.4)--(6,6.4) node[above] {$\Delta$};
+    \draw[thick] (2,1)--(5,1)--(2,5)--cycle;
+    \draw[thick,densely dashed] (10,1)--(7,1)--(10,5)--cycle;
+    \draw[thin] (2,1)--(10,1); \draw[thin] (2,5)--(10,5);
+    \fill (2,1) circle (2.5pt) node[below left] {$A$};
+    \fill (5,1) circle (2.5pt) node[below] {$B$};
+    \fill (2,5) circle (2.5pt) node[above left] {$C$};
+    \fill (10,1) circle (2.5pt) node[below right] {$A'$};
+    \fill (7,1) circle (2.5pt) node[below] {$B'$};
+    \fill (10,5) circle (2.5pt) node[above right] {$C'$};
+  \end{tikzpicture}
+  \end{center}
+
+  \item $AB=3\cm$ و $AC=4\cm$ و $BC=5\cm$ :
+  \[\text{محيط } ABC=3+4+5=\ib{$12\cm$}\]
+  التناظر يحفظ الأطوال : $A'B'=3$ و $A'C'=4$ و $B'C'=5$ ، فمحيط $A'B'C'$ هو أيضا \ib{$12\cm$}.
+
+  \item $[AB]$ أفقية و $[AC]$ عمودية على الشبكة : $\widehat{BAC}=$\ib{$90^\circ$}. التناظر يحفظ قيس الزوايا :
+  \[\widehat{B'A'C'}=\widehat{BAC}=\ib{$90^\circ$}\]
+
+  \item $(AA')\perp\Delta$ و $(CC')\perp\Delta$ (تعريف المناظرة).
+  \begin{prop}[التعامد والتوازي]
+  \ib{مستقيمان عموديان على نفس المستقيم متوازيان}.
+  \end{prop}
+  إذن \ib{$(AA')\parallel(CC')$}.
+\end{enumerate}
+\textbf{الفكرة :} على الشبكة نعدّ المربعات حتى المحور ثم نواصل بنفس العدد. \quad \textbf{انتبه :} المناظرة ليست انسحابا : $B$ القريبة من $\Delta$ تبقى قريبة منه.
+\end{corr}
+
+\end{document}

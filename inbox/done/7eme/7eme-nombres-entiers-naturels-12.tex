@@ -1,0 +1,100 @@
+% uid: ""
+% school: "college"
+% level: "7eme"
+% chapter: "الأعداد الصحيحة الطبيعية"
+% chapter_slug: "nombres-entiers-naturels"
+% title: "جدول فيثاغور لقواسم 72 ، ق.م.أ و م.م.أ"
+% difficulty: "Facile"
+% points: 6
+% tags: ["diviseurs", "table-de-pythagore", "pgcd", "ppcm", "probleme"]
+% provenance: "own"
+% batch: "2026-12-04-revision-7eme"
+% Exercice d'un devoir de révision 7ème (statement + \axsol + solution). XeLaTeX + axiomath.sty.
+\documentclass[12pt,a4paper]{article}
+\usepackage[level=7b,color=0F766E]{axiomath}
+\newcommand{\cm}{\,\mathrm{cm}}
+\newcommand{\pgcd}{ق.م.أ}
+\newcommand{\ppcm}{م.م.أ}
+\axsetup{title={الأعداد الصحيحة الطبيعية}, corrige}
+
+\begin{document}
+
+\begin{corr}[title={جدول فيثاغور، ق.م.أ و م.م.أ}, stars=2, pts=6, source={Axiomaths}]
+\begin{enumerate}
+  \item فكّك العددين $72$ و $120$ إلى جذاء عوامل أولية.
+  \item أتمم جدول فيثاغور التالي : الخانة الموجودة في السطر $a$ والعمود $b$ تحتوي على $a\times b$.
+  \begin{center}
+  \begin{tabular}{|c|c|c|c|}
+  \hline
+  $\times$ & $\mathbf{1}$ & $\mathbf{3}$ & $\mathbf{9}$ \\ \hline
+  $\mathbf{1}$ & $1$ & $3$ & $9$ \\ \hline
+  $\mathbf{2}$ & $2$ &  & $18$ \\ \hline
+  $\mathbf{4}$ &  & $12$ &  \\ \hline
+  $\mathbf{8}$ & $8$ &  &  \\ \hline
+  \end{tabular}
+  \end{center}
+  استنتج قائمة قواسم العدد $72$ وعددها.
+  \item من بين قواسم $72$ ، ما هي التي تقسم $120$ ؟ استنتج \pgcd\,$(72\,;120)$.
+  \item أوجد \ppcm\,$(72\,;120)$.
+  \item لدى أستاذ $72$ قلما أحمر و $120$ قلما أزرق. يريد توزيعها كلها على أكبر عدد ممكن من الحزم المتماثلة (نفس عدد الأقلام الحمراء ونفس عدد الأقلام الزرقاء في كل حزمة). كم حزمة يكوّن ؟ وماذا تحتوي كل حزمة ؟
+  \item تنطلق حافلة من المحطة كل $72$ دقيقة وحافلة أخرى كل $120$ دقيقة. انطلقتا معا على الساعة السادسة صباحا. متى تنطلقان معا من جديد لأول مرة ؟
+\end{enumerate}
+\axsol
+\begin{enumerate}[itemsep=14pt]
+  \item\leavevmode
+  \begin{prop}[التفكيك إلى جذاء عوامل أولية]
+  نقسم العدد على أصغر عدد أولي يقسمه ($2$ ثم $3$ ثم $5$ ...) ونعيد حتى نصل إلى $1$.
+  \end{prop}
+  \[72=2\times36=2\times2\times18=2\times2\times2\times9=2\times2\times2\times3\times3\]
+  \[\ib{$72=2^3\times3^2$}\]
+  \[120=2\times60=2\times2\times30=2\times2\times2\times15=2\times2\times2\times3\times5\]
+  \[\ib{$120=2^3\times3\times5$}\]
+
+  \item الجدول المتمَّم :
+  \begin{center}
+  \begin{tabular}{|c|c|c|c|}
+  \hline
+  $\times$ & $\mathbf{1}$ & $\mathbf{3}$ & $\mathbf{9}$ \\ \hline
+  $\mathbf{1}$ & $1$ & $3$ & $9$ \\ \hline
+  $\mathbf{2}$ & $2$ & $6$ & $18$ \\ \hline
+  $\mathbf{4}$ & $4$ & $12$ & $36$ \\ \hline
+  $\mathbf{8}$ & $8$ & $24$ & $72$ \\ \hline
+  \end{tabular}
+  \end{center}
+  \begin{prop}[قواسم عدد]
+  $72=2^3\times3^2$ : كل قاسم لـ $72$ هو جذاء \ib{قاسم من $1,\,2,\,4,\,8$} في \ib{قاسم من $1,\,3,\,9$}. الجدول يعطي كل هذه الجذاءات مرة واحدة.
+  \end{prop}
+  قواسم $72$ هي الأعداد الموجودة في الجدول :
+  \[1,\ 2,\ 3,\ 4,\ 6,\ 8,\ 9,\ 12,\ 18,\ 24,\ 36,\ 72\]
+  عددها هو عدد خانات الجدول : $4\times3=$\ib{$12$} قاسما.
+
+  \item\leavevmode
+  \begin{prop}[القاسم المشترك الأكبر]
+  \pgcd\,$(a\,;b)$ هو \ib{أكبر عدد يقسم $a$ و $b$ في آن واحد}.
+  \end{prop}
+  نختبر قواسم $72$ واحدا واحدا : $120$ يقبل القسمة على $1,\ 2,\ 3,\ 4,\ 6,\ 8,\ 12,\ 24$ ، ولا يقبل القسمة على $9,\ 18,\ 36,\ 72$ (مجموع أرقام $120$ هو $3$ ، فهو لا يقبل القسمة على $9$).
+
+  القواسم المشتركة : $1,\ 2,\ 3,\ 4,\ 6,\ 8,\ 12,\ 24$. أكبرها $24$ :
+  \[\text{\pgcd}\,(72\,;120)=\ib{$24$}\]
+  تحقق بالتفكيك : $24=2^3\times3$ هو جذاء العوامل المشتركة.
+
+  \item\leavevmode
+  \begin{prop}[المضاعف المشترك الأصغر]
+  \ppcm\,$(a\,;b)$ هو \ib{أصغر مضاعف غير منعدم مشترك بين $a$ و $b$}.
+  \end{prop}
+  مضاعفات $120$ : $120,\ 240,\ 360,\dots$ ؛ نبحث عن أوّلها يقبل القسمة على $72$ :
+  \[120=72\times1+48\qquad240=72\times3+24\qquad360=72\times5\]
+  \[\text{\ppcm}\,(72\,;120)=\ib{$360$}\]
+
+  \item عدد الحزم يقسم $72$ ويقسم $120$ (كل الأقلام توزّع)، وهو أكبر عدد ممكن : هو \pgcd\,$(72\,;120)=24$.
+  \[72\div24=3\qquad\qquad120\div24=5\]
+  يكوّن \ib{$24$ حزمة}، في كل حزمة \ib{$3$ أقلام حمراء و $5$ أقلام زرقاء}.
+
+  \item المدة التي تمرّ قبل الانطلاق المشترك الموالي هي مضاعف لـ $72$ ومضاعف لـ $120$ ، وهي أصغر مضاعف مشترك : \ppcm\,$(72\,;120)=360$ دقيقة.
+  \[360\ \text{دقيقة}=360\div60=6\ \text{ساعات}\]
+  تنطلقان معا من جديد على \ib{الساعة الثانية عشرة (منتصف النهار)}.
+\end{enumerate}
+\textbf{الفكرة :} «أكبر عدد من الحزم» هو ق.م.أ ، و«أوّل لقاء» هو م.م.أ. \quad \textbf{انتبه :} في السؤال 6 الجواب ساعة وليس $360$ : نحوّل الدقائق إلى ساعات ثم نضيفها إلى السادسة.
+\end{corr}
+
+\end{document}

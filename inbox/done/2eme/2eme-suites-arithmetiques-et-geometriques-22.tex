@@ -1,0 +1,147 @@
+%----------------------------------------------------------------------------------------
+% METADATA BLOCK (YAML)
+%----------------------------------------------------------------------------------------
+% uid: ""
+% school: "lycee"
+% level: "2eme"
+% section: ["Sciences", "Informatique"]
+% chapter: "Suites Arithmétiques et Géométriques"
+% title: "Prouver qu'une suite n'est pas arithmétique avec trois termes"
+% difficulty: "Facile"
+% tags: ["suites", "suite-arithmetique", "montrer-non-arithmetique", "trois-termes-consecutifs"]
+% provenance: "own"
+% dressing: "le test utilisé comme contre-exemple, et sa limite"
+% rung: 4
+% batch: "2027-01-01-suites-2sc-trois-termes"
+%----------------------------------------------------------------------------------------
+\newcommand{\N}{\mathbb{N}}
+
+% ---STATEMENT---
+\begin{enumerate}
+  \item Soit $(U_n)$ une suite arithmétique de raison $r$. Exprimer $U_0$ et $U_2$ en fonction de $U_1$ et de $r$, puis montrer que $U_0 + U_2 = 2U_1$.
+  \item Pour chacune des suites suivantes, calculer les termes de rang $0$, $1$ et $2$, puis montrer que la suite n'est pas arithmétique.
+  \begin{enumerate}
+    \item $A_n = n^2 + 1$
+    \item $B_n = 2^n$
+    \item $C_n = \dfrac{12}{n + 1}$
+  \end{enumerate}
+  \item Soit $(T_n)$ la suite définie sur $\N$ par $T_n = n(n-1)(n-2) + 2n$.
+  \begin{enumerate}
+    \item Calculer $T_0$, $T_1$, $T_2$ et $T_3$.
+    \item Comparer $T_0 + T_2$ et $2T_1$. Peut-on en déduire que la suite $(T_n)$ est arithmétique ?
+    \item Comparer $T_1 + T_3$ et $2T_2$. Conclure.
+  \end{enumerate}
+\end{enumerate}
+
+% ---SOLUTION---
+\begin{enumerate}
+  \item Pour avancer d'un rang, on ajoute $r$. Pour reculer d'un rang, on retire $r$.
+
+  \[U_2 = U_1 + r\]
+
+  \[U_0 = U_1 - r\]
+
+  On additionne :
+
+  \[U_0 + U_2 = (U_1 - r) + (U_1 + r)\]
+
+  Les termes $-r$ et $+r$ se simplifient :
+
+  \ib{$U_0 + U_2 = 2U_1$}
+
+  \item
+  \begin{prop}[Montrer qu'une suite n'est pas arithmétique]
+  Dans une suite arithmétique, trois termes consécutifs $A$, $B$, $C$ vérifient \textbf{toujours} $A + C = 2B$.
+
+  Donc, si trois termes consécutifs vérifient
+
+  \ib{$A + C \neq 2B$}
+
+  alors la suite \textbf{n'est pas} arithmétique.
+  \end{prop}
+
+  \begin{enumerate}
+    \item Les trois premiers termes sont :
+
+    \[A_0 = 0^2 + 1 = 1\]
+
+    \[A_1 = 1^2 + 1 = 2\]
+
+    \[A_2 = 2^2 + 1 = 5\]
+
+    On compare :
+
+    \[A_0 + A_2 = 1 + 5 = 6\]
+
+    \[2A_1 = 2 \times 2 = 4\]
+
+    Comme $6 \neq 4$, la suite $(A_n)$ n'est pas arithmétique.
+
+    \item Les trois premiers termes sont :
+
+    \[B_0 = 2^0 = 1\]
+
+    \[B_1 = 2^1 = 2\]
+
+    \[B_2 = 2^2 = 4\]
+
+    On compare :
+
+    \[B_0 + B_2 = 1 + 4 = 5\]
+
+    \[2B_1 = 2 \times 2 = 4\]
+
+    Comme $5 \neq 4$, la suite $(B_n)$ n'est pas arithmétique.
+
+    \item Les trois premiers termes sont :
+
+    \[C_0 = \dfrac{12}{0 + 1} = 12\]
+
+    \[C_1 = \dfrac{12}{1 + 1} = 6\]
+
+    \[C_2 = \dfrac{12}{2 + 1} = 4\]
+
+    On compare :
+
+    \[C_0 + C_2 = 12 + 4 = 16\]
+
+    \[2C_1 = 2 \times 6 = 12\]
+
+    Comme $16 \neq 12$, la suite $(C_n)$ n'est pas arithmétique.
+  \end{enumerate}
+
+  \item
+  \begin{enumerate}
+    \item On remplace $n$ par $0$, $1$, $2$ et $3$ :
+
+    \[T_0 = 0 \times (-1) \times (-2) + 2 \times 0 = 0\]
+
+    \[T_1 = 1 \times 0 \times (-1) + 2 \times 1 = 2\]
+
+    \[T_2 = 2 \times 1 \times 0 + 2 \times 2 = 4\]
+
+    \[T_3 = 3 \times 2 \times 1 + 2 \times 3 = 6 + 6 = 12\]
+
+    \item On compare :
+
+    \[T_0 + T_2 = 0 + 4 = 4\]
+
+    \[2T_1 = 2 \times 2 = 4\]
+
+    Les deux résultats sont égaux.
+
+    Mais on \textbf{ne peut pas} en déduire que la suite est arithmétique : on n'a testé que trois termes, et il y en a une infinité.
+
+    \item On compare :
+
+    \[T_1 + T_3 = 2 + 12 = 14\]
+
+    \[2T_2 = 2 \times 4 = 8\]
+
+    Comme $14 \neq 8$, la suite $(T_n)$ \textbf{n'est pas} arithmétique.
+  \end{enumerate}
+\end{enumerate}
+
+\textbf{Idée :} $A + C \neq 2B$ pour trois termes consécutifs suffit pour dire NON ; une égalité sur trois termes ne suffit jamais pour dire OUI.
+
+\textbf{Piège :} pour prouver qu'une suite est arithmétique, il faut montrer que $U_{n+1} - U_n$ est constant \textbf{pour tout} $n$.

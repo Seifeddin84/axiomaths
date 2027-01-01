@@ -1,0 +1,105 @@
+%----------------------------------------------------------------------------------------
+% METADATA BLOCK (YAML)
+%----------------------------------------------------------------------------------------
+% uid: ""
+% school: "lycee"
+% level: "2eme"
+% section: ["Sciences", "Informatique"]
+% chapter: "Suites Arithmétiques et Géométriques"
+% title: "Trois rangs plus loin"
+% difficulty: "Facile"
+% tags: ["suites", "suite-geometrique", "terme-general", "calcul-de-termes", "puissances"]
+% provenance: "own"
+% dressing: "calculer U3, U6, U9 et observer le facteur"
+% rung: 1
+% batch: "2027-01-01-suites-2sc-applications-geometriques"
+%----------------------------------------------------------------------------------------
+\newcommand{\N}{\mathbb{N}}
+
+% ---STATEMENT---
+\begin{enumerate}
+  \item $(U_n)$ est la suite géométrique de premier terme $U_0 = 2$ et de raison $q = 3$.
+
+  \begin{enumerate}
+    \item Exprimer $U_n$ en fonction de $n$.
+
+    \item Calculer $U_3$ et $U_6$.
+
+    \item Calculer $\dfrac{U_6}{U_3}$. Quel est le lien avec la raison ? En déduire $U_9$ à partir de $U_6$.
+
+  \end{enumerate}
+
+  \item $(V_n)$ est la suite géométrique de premier terme $V_0 = 1000$ et de raison $q' = \dfrac{1}{10}$.
+
+  \begin{enumerate}
+    \item Exprimer $V_n$ en fonction de $n$.
+
+    \item Calculer $V_3$ et $V_6$, puis vérifier que $\dfrac{V_6}{V_3} = q'^3$.
+
+  \end{enumerate}
+
+\end{enumerate}
+
+% ---SOLUTION---
+\begin{prop}[Terme général d'une suite géométrique]
+Si $(U_n)$ est géométrique de raison $q$ non nulle, alors pour tout $n \in \N$ :
+
+\ib{$U_n = U_0 \times q^n$}
+\end{prop}
+
+\begin{enumerate}
+  \item 
+
+  \begin{enumerate}
+    \item On remplace $U_0$ par $2$ et $q$ par $3$ :
+
+\ib{$U_n = 2 \times 3^n$}
+
+    \item On remplace $n$ par $3$, puis par $6$ :
+
+\[U_3 = 2 \times 27 = 54\]
+
+\[U_6 = 2 \times 729 = 1458\]
+
+    \item On calcule :
+
+\[\dfrac{U_6}{U_3} = \dfrac{1458}{54} = 27 = 3^3\]
+
+De $U_3$ à $U_6$, on multiplie $3$ fois par la raison, donc par $q^3 = 27$.
+
+De $U_6$ à $U_9$, on multiplie encore par $27$ :
+
+\ib{$U_9 = 1458 \times 27 = 39366$}
+
+  \end{enumerate}
+
+  \item 
+
+  \begin{enumerate}
+    \item On remplace $V_0$ par $1000$ et $q'$ par $\dfrac{1}{10}$ :
+
+\ib{$V_n = 1000 \times \left(\dfrac{1}{10}\right)^n$}
+
+    \item On remplace $n$ par $3$, puis par $6$ :
+
+\[V_3 = \dfrac{1000}{1000} = 1\]
+
+\[V_6 = \dfrac{1000}{1000000} = \dfrac{1}{1000} = 0{,}001\]
+
+On calcule le quotient :
+
+\[\dfrac{V_6}{V_3} = \dfrac{1}{1000}\]
+
+D'autre part :
+
+\[q'^3 = \left(\dfrac{1}{10}\right)^3 = \dfrac{1}{1000}\]
+
+Les deux résultats sont égaux.
+
+  \end{enumerate}
+
+\end{enumerate}
+
+\textbf{Idée :} trois pas de facteur $q$ font un grand pas de facteur $q^3$.
+
+\textbf{Piège :} $U_6$ n'est pas le double de $U_3$ : on multiplie par $q^3 = 27$, pas par $2$.

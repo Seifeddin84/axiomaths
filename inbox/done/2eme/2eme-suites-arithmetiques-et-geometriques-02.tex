@@ -1,0 +1,87 @@
+%----------------------------------------------------------------------------------------
+% METADATA BLOCK (YAML)
+%----------------------------------------------------------------------------------------
+% uid: ""
+% school: "lycee"
+% level: "2eme"
+% section: ["Sciences", "Informatique"]
+% chapter: "Suites Arithmétiques et Géométriques"
+% title: "Compléter une suite arithmétique"
+% difficulty: "Facile"
+% tags: ["suites", "suite-arithmetique", "termes-consecutifs", "raison"]
+% provenance: "own"
+% dressing: "termes manquants à retrouver"
+% rung: 2
+% batch: "2027-01-01-suites-2sc-arithmetiques"
+%----------------------------------------------------------------------------------------
+\newcommand{\N}{\mathbb{N}}
+
+% ---STATEMENT---
+Dans chaque cas, les nombres écrits sont des termes consécutifs d'une suite arithmétique. Trouver la raison, puis remplacer chaque carré par le nombre qui convient.
+\begin{enumerate}
+  \item $5 \;;\; 8 \;;\; 11 \;;\; \square \;;\; \square$
+  \item $20 \;;\; \square \;;\; 12 \;;\; \square$
+  \item $\square \;;\; 7 \;;\; \square \;;\; 15$
+  \item $1 \;;\; \square \;;\; \square \;;\; 10$
+\end{enumerate}
+
+% ---SOLUTION---
+\begin{prop}[Compter les pas]
+Dans une suite arithmétique de raison $r$, on passe d'un terme au suivant en ajoutant $r$.
+
+Si on fait $2$ pas, on ajoute $2r$. Si on fait $3$ pas, on ajoute $3r$.
+\end{prop}
+
+\begin{enumerate}
+  \item La raison est la différence de deux termes qui se suivent :
+
+  \[r = 8 - 5 = 3\]
+
+  Contrôle : $11 - 8 = 3$.
+
+  Les termes suivants sont $11 + 3 = 14$ et $14 + 3 = 17$.
+
+  \ib{$5 \;;\; 8 \;;\; 11 \;;\; 14 \;;\; 17$}
+
+  \item De $20$ à $12$, on fait $2$ pas :
+
+  \[20 + 2r = 12\]
+
+  \[2r = 12 - 20 = -8\]
+
+  \[r = \dfrac{-8}{2} = -4\]
+
+  Les termes manquants sont $20 - 4 = 16$ et $12 - 4 = 8$.
+
+  \ib{$20 \;;\; 16 \;;\; 12 \;;\; 8$}
+
+  \item De $7$ à $15$, on fait $2$ pas :
+
+  \[7 + 2r = 15\]
+
+  \[2r = 15 - 7 = 8\]
+
+  \[r = \dfrac{8}{2} = 4\]
+
+  Le terme placé entre $7$ et $15$ est $7 + 4 = 11$.
+
+  Le terme placé \textbf{avant} $7$ s'obtient en retirant la raison : $7 - 4 = 3$.
+
+  \ib{$3 \;;\; 7 \;;\; 11 \;;\; 15$}
+
+  \item De $1$ à $10$, on fait $3$ pas :
+
+  \[1 + 3r = 10\]
+
+  \[3r = 10 - 1 = 9\]
+
+  \[r = \dfrac{9}{3} = 3\]
+
+  Les termes manquants sont $1 + 3 = 4$ et $4 + 3 = 7$.
+
+  \ib{$1 \;;\; 4 \;;\; 7 \;;\; 10$}
+\end{enumerate}
+
+\textbf{Idée :} avancer, c'est ajouter $r$ ; reculer, c'est retirer $r$.
+
+\textbf{Piège :} il faut compter les \textbf{pas} et non les termes : $1 \;;\; \square \;;\; \square \;;\; 10$ contient $4$ termes mais seulement $3$ pas.

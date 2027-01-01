@@ -1,0 +1,64 @@
+% uid: ""
+% school: "college"
+% level: "7eme"
+% chapter: "الأعداد الصحيحة الطبيعية"
+% chapter_slug: "nombres-entiers-naturels"
+% title: "قواسم 30 و 45 : جدول فيثاغور وق.م.أ"
+% difficulty: "Facile"
+% points: 5
+% tags: ["decomposition", "diviseurs", "table-de-pythagore", "pgcd", "probleme"]
+% provenance: "own"
+% batch: "2026-12-04-revision-7eme-facile-3"
+% Exercice d'un devoir de révision 7ème (statement + \axsol + solution). XeLaTeX + axiomath.sty. Devoir facile (élèves faibles).
+\documentclass[12pt,a4paper]{article}
+\usepackage[level=7b,color=0F766E]{axiomath}
+\newcommand{\cm}{\,\mathrm{cm}}
+\newcommand{\pgcd}{ق.م.أ}
+\newcommand{\ppcm}{م.م.أ}
+\axsetup{title={الأعداد الصحيحة الطبيعية}, corrige}
+
+\begin{document}
+
+\begin{corr}[title={قواسم 30 و 45}, stars=1, pts=5, source={Axiomaths}]
+\begin{enumerate}
+  \item فكّك العددين $30$ و $45$ إلى جذاء عوامل أولية.
+  \item أنجز جدول فيثاغور لقواسم $45$ ، ثم اكتب قائمة قواسم $45$ وعددها.
+  \item اكتب قائمة قواسم $30$ ، ثم استنتج \pgcd\,$(30\,;45)$.
+  \item أوجد \ppcm\,$(30\,;45)$.
+  \item لدينا شريطان طولهما $30\cm$ و $45\cm$. نريد قصّهما إلى قطع لها نفس الطول، أطول ما يمكن، دون بقايا. ما هو طول القطعة ؟ كم قطعة نحصل عليها ؟
+\end{enumerate}
+\axsol
+\begin{enumerate}[itemsep=14pt]
+  \item
+  \[30=2\times15=\ib{$2\times3\times5$}\qquad\qquad45=3\times15=3\times3\times5=\ib{$3^2\times5$}\]
+
+  \item\leavevmode
+  \begin{prop}[جدول فيثاغور]
+  $45=3^2\times5$ : قواسم $45$ هي جذاءات \ib{قاسم من $1,3,9$} في \ib{قاسم من $1,5$}.
+  \end{prop}
+  \begin{center}
+  \begin{tabular}{|c|c|c|}
+  \hline
+  $\times$ & $\mathbf{1}$ & $\mathbf{5}$ \\ \hline
+  $\mathbf{1}$ & $1$ & $5$ \\ \hline
+  $\mathbf{3}$ & $3$ & $15$ \\ \hline
+  $\mathbf{9}$ & $9$ & $45$ \\ \hline
+  \end{tabular}
+  \end{center}
+  قواسم $45$ : $1,\ 3,\ 5,\ 9,\ 15,\ 45$ ، عددها $3\times2=$\ib{$6$}.
+
+  \item قواسم $30$ : $1,\ 2,\ 3,\ 5,\ 6,\ 10,\ 15,\ 30$.
+
+  القواسم المشتركة : $1,\ 3,\ 5,\ 15$. أكبرها :
+  \[\text{\pgcd}\,(30\,;45)=\ib{$15$}\]
+
+  \item مضاعفات $45$ : $45,\ 90,\dots$ ؛ $45$ لا يقبل القسمة على $30$ ، و $90=30\times3$ :
+  \[\text{\ppcm}\,(30\,;45)=\ib{$90$}\]
+
+  \item طول القطعة يقسم $30$ ويقسم $45$ (دون بقايا)، وهو أطول ما يمكن : هو \pgcd\,$(30\,;45)=15$.
+  \[30\div15=2\qquad\qquad45\div15=3\]
+  طول القطعة \ib{$15\cm$} ، ونحصل على $2+3=$ \ib{$5$ قطع}.
+\end{enumerate}
+\end{corr}
+
+\end{document}

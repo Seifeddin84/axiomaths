@@ -287,7 +287,7 @@ average pupil**: detailed, clean, nothing skipped.
 
 ## 10. Known quirks
 
-- UIDs run 1–519 with no gap (2026-12-05); #70 and #74 are `.mdx`.
+- UIDs run 1–619 with no gap (2027-01-01); #70 and #74 are `.mdx`.
 - Collège 9ème files #62–66 have `section: "التاسعة أساسي"` (harmless; validator ignores collège sections).
 
 ## 11. Inbox hand-off from `_maths_tutoring`
@@ -417,3 +417,8 @@ Workflow for a batch (Seifeddine says "new batch", or `git ls-remote --heads ori
 - 2026-12-05 (Seifeddine): **bac notation**: never write $\mathcal C^1$, $C^n$ ; say « dérivable sur $I$ et de dérivée continue »,
   « admet une dérivée première / seconde ». **Cauchy–Schwarz is not taught**: either give it as an admitted result in the
   statement, or prove it in a dedicated part (discriminant of $\int (f + \lambda g)^2 \geq 0$) before using it.
+- 2027-01-01: three inbox batches converted together (#520–619: 1ère pilote, 2ème Suites, 7ème révision). Converter fixes:
+  `$a=$\ib{$b$}` no longer gives the broken `$a=$$\boxed{b}$` (`check_katex.mjs` does not catch it), `\vect` is mapped in inline
+  math too, and the Arabic lines « الفكرة » / « انتبه » become `:::intuition` / `:::trap`. Corrections to remember: the word
+  « الجذر » (racine carrée) is 8ème, not 7ème; a « Piège » must describe a *false* move (BP/PA = BH/HC is true, BP/PA = PH/AC is not);
+  an exercise taken out of a série keeps neither its « Fig. 2 » number nor a title shared by several others.

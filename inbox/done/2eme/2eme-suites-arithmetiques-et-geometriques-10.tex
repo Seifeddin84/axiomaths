@@ -1,0 +1,123 @@
+%----------------------------------------------------------------------------------------
+% METADATA BLOCK (YAML)
+%----------------------------------------------------------------------------------------
+% uid: ""
+% school: "lycee"
+% level: "2eme"
+% section: ["Sciences", "Informatique"]
+% chapter: "Suites Arithmétiques et Géométriques"
+% title: "Synthèse : une suite non arithmétique, puis une suite arithmétique"
+% difficulty: "Facile"
+% tags: ["suites", "suite-arithmetique", "montrer-non-arithmetique", "terme-general", "synthese"]
+% provenance: "own"
+% dressing: "contre-exemple, puis preuve pour tout n"
+% rung: 5
+% batch: "2027-01-01-suites-2sc-arithmetiques"
+%----------------------------------------------------------------------------------------
+\newcommand{\N}{\mathbb{N}}
+
+% ---STATEMENT---
+On considère la suite $(U_n)$ définie sur $\N$ par $U_n = n^2 + 2n$.
+\begin{enumerate}
+  \item Calculer $U_0$, $U_1$, $U_2$ et $U_3$.
+  \item Calculer $U_1 - U_0$ et $U_2 - U_1$. En déduire que la suite $(U_n)$ n'est pas arithmétique.
+  \item Pour tout $n \in \N$, on pose $V_n = U_{n+1} - U_n$.
+  \begin{enumerate}
+    \item Calculer $V_0$, $V_1$ et $V_2$.
+    \item Montrer que $V_n = 2n + 3$ pour tout $n \in \N$.
+    \item Montrer que la suite $(V_n)$ est arithmétique. Préciser sa raison et son premier terme.
+  \end{enumerate}
+  \item Calculer $V_{10}$, puis vérifier le résultat en calculant $U_{11} - U_{10}$.
+\end{enumerate}
+
+% ---SOLUTION---
+\begin{prop}[Montrer qu'une suite n'est pas arithmétique]
+Il suffit de trouver deux différences de termes consécutifs qui sont \textbf{différentes}, par exemple :
+
+\ib{$U_1 - U_0 \neq U_2 - U_1$}
+\end{prop}
+
+\begin{prop}[Montrer qu'une suite est arithmétique]
+Il faut montrer que $V_{n+1} - V_n$ est un nombre qui ne dépend pas de $n$, et cela \textbf{pour tout} $n \in \N$. Ce nombre est la raison.
+\end{prop}
+
+\begin{enumerate}
+  \item On remplace $n$ par $0$, $1$, $2$ et $3$ :
+
+  \[U_0 = 0^2 + 2 \times 0 = 0\]
+
+  \[U_1 = 1^2 + 2 \times 1 = 3\]
+
+  \[U_2 = 2^2 + 2 \times 2 = 8\]
+
+  \[U_3 = 3^2 + 2 \times 3 = 15\]
+
+  \item On calcule les deux différences :
+
+  \[U_1 - U_0 = 3 - 0 = 3\]
+
+  \[U_2 - U_1 = 8 - 3 = 5\]
+
+  Comme $3 \neq 5$, on n'ajoute pas toujours le même nombre.
+
+  Donc $(U_n)$ \textbf{n'est pas} arithmétique.
+
+  \item
+  \begin{enumerate}
+    \item On utilise les valeurs de la question 1 :
+
+    \[V_0 = U_1 - U_0 = 3 - 0 = 3\]
+
+    \[V_1 = U_2 - U_1 = 8 - 3 = 5\]
+
+    \[V_2 = U_3 - U_2 = 15 - 8 = 7\]
+
+    \item On remplace $n$ par $(n+1)$ dans $U_n = n^2 + 2n$ :
+
+    \[U_{n+1} = (n+1)^2 + 2(n+1)\]
+
+    \[U_{n+1} = n^2 + 2n + 1 + 2n + 2\]
+
+    \[U_{n+1} = n^2 + 4n + 3\]
+
+    On calcule la différence :
+
+    \[V_n = U_{n+1} - U_n = (n^2 + 4n + 3) - (n^2 + 2n)\]
+
+    \[V_n = n^2 + 4n + 3 - n^2 - 2n\]
+
+    \ib{$V_n = 2n + 3$}
+
+    Contrôle : pour $n = 0, 1, 2$, on retrouve $3$, $5$ et $7$.
+
+    \item On remplace $n$ par $(n+1)$ dans $V_n = 2n + 3$ :
+
+    \[V_{n+1} = 2(n+1) + 3 = 2n + 5\]
+
+    On calcule la différence :
+
+    \[V_{n+1} - V_n = (2n + 5) - (2n + 3) = 2\]
+
+    Le résultat ne dépend pas de $n$.
+
+    Donc $(V_n)$ est arithmétique de raison $r = 2$ et de premier terme $V_0 = 3$.
+  \end{enumerate}
+
+  \item Avec la formule $V_n = 2n + 3$ :
+
+  \[V_{10} = 2 \times 10 + 3 = 23\]
+
+  Avec la suite $(U_n)$ :
+
+  \[U_{10} = 10^2 + 2 \times 10 = 120\]
+
+  \[U_{11} = 11^2 + 2 \times 11 = 121 + 22 = 143\]
+
+  \[U_{11} - U_{10} = 143 - 120 = 23\]
+
+  On retrouve bien la même valeur.
+\end{enumerate}
+
+\textbf{Idée :} pour dire NON, un seul contre-exemple suffit ; pour dire OUI, il faut une preuve valable pour tout $n$.
+
+\textbf{Piège :} constater que $3$, $5$, $7$ augmentent de $2$ ne prouve pas que $(V_n)$ est arithmétique : trois termes ne suffisent pas, il faut calculer $V_{n+1} - V_n$.

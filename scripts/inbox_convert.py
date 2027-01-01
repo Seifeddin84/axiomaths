@@ -254,7 +254,7 @@ def protect_math(s: str, store: list) -> str:
     out, i, n = [], 0, len(s)
 
     def put(kind: str, content: str) -> str:
-        store.append((kind, clean_math(content) if kind == "display" else fix_ib_in_math(" ".join(content.split()))))
+        store.append((kind, clean_math(content if kind == "display" else " ".join(content.split()))))
         return f"{MATH_O}{len(store) - 1}{MATH_C}"
 
     while i < n:
@@ -524,9 +524,12 @@ class Renderer:
 
     def restore(self, s: str) -> str:
         def sub(m):
-            kind, content = self.math[int(m.group(1))]
-            return f"${content}$" if kind == "inline" else f"$${content}$$"
-        return re.sub(f"{MATH_O}(\\d+){MATH_C}", sub, s)
+            spans = [self.math[int(k)] for k in re.findall(r"\d+", m.group(0))]
+            # `$a=$\\ib{$b$}` gives two adjacent inline spans: written side by side, "$a=$$b$" is broken Markdown math
+            if len(spans) > 1 and all(kind == "inline" for kind, _c in spans):
+                return "$" + "".join(c for _k, c in spans) + "$"
+            return "".join(f"${c}$" if kind == "inline" else f"$${c}$$" for kind, c in spans)
+        return re.sub(f"(?:{MATH_O}\\d+{MATH_C})+", sub, s)
 
     # one text chunk -> list of (kind, text)
     def text_parts(self, s: str, in_item: bool) -> list:
@@ -568,6 +571,13 @@ class Renderer:
                     parts.append(("block", f":::intuition\n{cap(ip.group(1).strip())}\n:::"))
                 if ip.group(2):
                     parts.append(("block", f":::trap\n{cap(ip.group(2).strip())}\n:::"))
+                continue
+            # collège: the same two lines in Arabic, often in one paragraph
+            ar = re.fullmatch(r"(?:\*\*الفكرة\s*:\*\*\s*(.*?))?\s*(?:\*\*انتبه\s*:\*\*\s*(.*))?", para, re.S)
+            if ar and (ar.group(1) or ar.group(2)):
+                for kind, t in (("intuition", ar.group(1)), ("trap", ar.group(2))):
+                    if t:
+                        parts.append(("block", f":::{kind}\n{t.strip()}\n:::"))
                 continue
             parts.append(("text", para))
         return parts

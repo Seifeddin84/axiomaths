@@ -1,0 +1,7 @@
+class: "1ère"
+topic: "Devoirs"
+kind: "devoir"
+title: "Devoir de révision n°2 (lycée pilote)"
+description: "Angles, Thalès, trigonométrie ; activités numériques et algébriques. 2 h, sans calculatrice."
+files: ["devoir_1ere_revision_pilote_2.pdf"]
+corrige: "corrige_devoir_1ere_revision_pilote_2.pdf"

@@ -1,0 +1,118 @@
+% uid: ""
+% school: "lycee"
+% level: "1ere"
+% chapter: "Fonctions Linéaires et Affines"
+% title: "Synthèse : hausses et baisses qui se compensent"
+% difficulty: "Moyen"
+% tags: ["fonctions-lineaires", "pourcentages", "diviseurs", "facteurs-premiers", "pilote"]
+% provenance: "own"
+% dressing: "pourcentages successifs ramenés à un problème de diviseurs"
+% rung: 3
+% batch: "2026-12-28-fonctions-lineaires-1ere-pilote"
+% audience: "pilote"
+% Exercice d'une série 1ère lycée pilote (corrigé détaillé, thème régulier). XeLaTeX + axiomath.sty.
+\documentclass[12pt,a4paper]{article}
+\usepackage[level=1,color=2563EB]{axiomath}
+\axsetup{title={Fonctions linéaires}, corrige}
+
+\begin{document}
+
+\begin{corr}[title={Synthèse : hausses et baisses qui se compensent}, stars=3, source={Axiomaths}]
+Soit $t$ un réel tel que $0<t<100$. On note $h$ (respectivement $b$) la fonction linéaire qui, à un prix $x$ en dinars, associe le prix obtenu après une hausse (respectivement une baisse) de $t\,\%$.
+\begin{enumerate}
+  \item Déterminer, en fonction de $t$, les coefficients de $h$ et de $b$. Après une baisse de $25\,\%$, un article coûte $90$ dinars : calculer son prix initial.
+  \item
+  \begin{enumerate}
+    \item Démontrer que, pour tout $x$, $b(h(x))=h(b(x))=\Big(1-\dfrac{t^2}{10\,000}\Big)x$.
+    \item Une hausse de $t\,\%$ suivie d'une baisse de $t\,\%$ fait perdre $4\,\%$ du prix initial. Déterminer $t$.
+  \end{enumerate}
+  \item Une baisse de $t\,\%$ suivie d'une hausse de $s\,\%$ ramène un prix non nul à sa valeur initiale.
+  \begin{enumerate}
+    \item Démontrer que $(100-t)(100+s)=10\,000$.
+    \item Calculer $s$ lorsque $t=20$, puis lorsque $t=50$.
+  \end{enumerate}
+  \item On suppose de plus que $t$ et $s$ sont des entiers.
+  \begin{enumerate}
+    \item Décomposer $10\,000$ en produit de facteurs premiers et dresser la liste de ses diviseurs inférieurs à $100$.
+    \item Démontrer qu'il existe exactement douze couples $(t\,;s)$. Quelle est la plus petite baisse possible ?
+  \end{enumerate}
+\end{enumerate}
+\axsol
+\begin{prop}[Pourcentages et fonctions linéaires]
+Augmenter de $t\,\%$, c'est multiplier par \ib{$1+\dfrac{t}{100}$}. Diminuer de $t\,\%$, c'est multiplier par \ib{$1-\dfrac{t}{100}$}.
+\end{prop}
+\begin{enumerate}[itemsep=14pt]
+  \item Le coefficient de $h$ est \ib{$1+\dfrac{t}{100}$} et celui de $b$ est \ib{$1-\dfrac{t}{100}$}.
+
+  Pour $t=25$, le coefficient de $b$ est $1-0{,}25=0{,}75$. On cherche l'antécédent de $90$ :
+  \[0{,}75\,x=90\qquad\text{donc}\qquad x=\dfrac{90}{0{,}75}=\ib{$120$ dinars}\]
+
+  \item
+  \begin{enumerate}[itemsep=10pt]
+    \item Appliquer $h$ puis $b$, c'est multiplier par les deux coefficients :
+    \[b(h(x))=\Big(1-\dfrac{t}{100}\Big)\Big(1+\dfrac{t}{100}\Big)x\]
+    L'ordre des facteurs ne change pas un produit, donc $h(b(x))=b(h(x))$.
+
+    On reconnaît $(1-y)(1+y)=1-y^2$ avec $y=\dfrac{t}{100}$ :
+    \[b(h(x))=h(b(x))=\ib{$\Big(1-\dfrac{t^2}{10\,000}\Big)x$}\]
+
+    \item Perdre $4\,\%$, c'est multiplier par $1-\dfrac{4}{100}$. On compare les coefficients :
+    \[\dfrac{t^2}{10\,000}=\dfrac{4}{100}\qquad\text{donc}\qquad t^2=400\]
+    Comme $t>0$ : \ib{$t=20$}.
+  \end{enumerate}
+
+  \item
+  \begin{enumerate}[itemsep=10pt]
+    \item Le prix $x$ devient $\Big(1-\dfrac{t}{100}\Big)\Big(1+\dfrac{s}{100}\Big)x$, et ce prix est égal à $x$.
+
+    Comme $x\neq0$, on divise par $x$ :
+    \[\dfrac{100-t}{100}\times\dfrac{100+s}{100}=1\]
+    On multiplie par $100\times100$ :
+    \[\ib{$(100-t)(100+s)=10\,000$}\]
+
+    \item Pour $t=20$ :
+    \[100+s=\dfrac{10\,000}{80}=125\qquad\text{donc}\qquad\ib{$s=25$}\]
+    Pour $t=50$ :
+    \[100+s=\dfrac{10\,000}{50}=200\qquad\text{donc}\qquad\ib{$s=100$}\]
+  \end{enumerate}
+
+  \item
+  \begin{enumerate}[itemsep=10pt]
+    \item $10\,000=10^4$ et $10=2\times5$, donc \ib{$10\,000=2^4\times5^4$}.
+    \begin{prop}[Diviseurs]
+    Les diviseurs de $2^4\times5^4$ sont les nombres \ib{$2^i\times5^j$} avec $0\leq i\leq4$ et $0\leq j\leq4$.
+    \end{prop}
+    On garde ceux qui sont inférieurs à $100$ :
+
+    \quad pour $j=0$ : $1,\ 2,\ 4,\ 8,\ 16$ ;
+
+    \quad pour $j=1$ : $5,\ 10,\ 20,\ 40,\ 80$ ;
+
+    \quad pour $j=2$ : $25,\ 50$ \ (car $25\times4=100$) ;
+
+    \quad pour $j\geq3$ : aucun, car $5^3=125>100$.
+
+    Cela fait $5+5+2=$ \ib{$12$ diviseurs}.
+
+    \item $100-t$ et $100+s$ sont des entiers, et $0<100-t<100$. D'après 3) a), $100-t$ divise $10\,000$ : c'est l'un des douze diviseurs de la liste.
+
+    \textbf{Réciproquement}, soit $d$ l'un de ces douze diviseurs. On pose
+    \[t=100-d\qquad\text{et}\qquad s=\dfrac{10\,000}{d}-100\]
+    $t$ et $s$ sont des entiers, $0<t<100$, et $s>0$ car $d<100$. Chaque diviseur donne donc un couple :
+    \begin{center}\renewcommand{\arraystretch}{1.25}\small
+    \begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|c|c|}
+    \hline
+    $100-t$ & 1 & 2 & 4 & 5 & 8 & 10 & 16 & 20 & 25 & 40 & 50 & 80\\ \hline
+    $t$ & 99 & 98 & 96 & 95 & 92 & 90 & 84 & 80 & 75 & 60 & 50 & 20\\ \hline
+    $s$ & 9900 & 4900 & 2400 & 1900 & 1150 & 900 & 525 & 400 & 300 & 150 & 100 & 25\\ \hline
+    \end{tabular}
+    \end{center}
+    Il y a \ib{exactement douze couples}. La plus petite baisse possible est \ib{$20\,\%$}, compensée par une hausse de $25\,\%$.
+  \end{enumerate}
+\end{enumerate}
+\textbf{Idée :} enchaîner des pourcentages, c'est multiplier des coefficients. Le problème de prix devient $(100-t)(100+s)=10\,000$, donc un problème de diviseurs.
+
+\textbf{Piège :} croire que $-t\,\%$ puis $+t\,\%$ se compensent. La hausse s'applique à un prix déjà réduit : on perd toujours $\dfrac{t^2}{100}\,\%$.
+\end{corr}
+
+\end{document}

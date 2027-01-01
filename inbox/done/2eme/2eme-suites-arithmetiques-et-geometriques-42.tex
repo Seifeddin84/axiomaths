@@ -1,0 +1,91 @@
+%----------------------------------------------------------------------------------------
+% METADATA BLOCK (YAML)
+%----------------------------------------------------------------------------------------
+% uid: ""
+% school: "lycee"
+% level: "2eme"
+% section: ["Sciences", "Informatique"]
+% chapter: "Suites Arithmétiques et Géométriques"
+% title: "Récurrences géométriques déguisées"
+% difficulty: "Facile"
+% tags: ["suites", "suite-geometrique", "raison", "relation-de-recurrence", "terme-general"]
+% provenance: "own"
+% dressing: "isoler le terme suivant pour lire la raison"
+% rung: 2
+% batch: "2027-01-01-suites-2sc-applications-geometriques"
+%----------------------------------------------------------------------------------------
+\newcommand{\N}{\mathbb{N}}
+
+% ---STATEMENT---
+Les relations suivantes sont vraies pour tout $n \in \N$. Dans chaque cas, montrer que la suite est géométrique, préciser sa raison, exprimer son terme général, puis calculer le terme demandé.
+
+\begin{enumerate}
+  \item $U_0 = 25$ et $5U_{n+1} = 2U_n$ ; calculer $U_3$.
+
+  \item $V_0 = 9$ et $V_{n+1} - V_n = V_n$ ; calculer $V_5$.
+
+  \item $W_0 = 4$ et $W_{n+1} + W_n = 0$ ; calculer $W_{25}$.
+
+  \item $T_0 = 100$ et $T_{n+1} = T_n + 0{,}1\,T_n$ ; calculer $T_2$.
+
+\end{enumerate}
+
+% ---SOLUTION---
+\begin{prop}[Lire la raison]
+
+On transforme l'égalité pour écrire le terme suivant \textbf{seul} dans un membre :
+
+\ib{$U_{n+1} = q \times U_n$}
+
+La raison est le nombre qui multiplie $U_n$. Ensuite, $U_n = U_0 \times q^n$.
+
+\end{prop}
+
+\begin{enumerate}
+  \item On divise les deux membres par $5$ :
+
+\[U_{n+1} = \dfrac{2}{5}\,U_n\]
+
+La raison est $q = \dfrac{2}{5}$.
+
+\ib{$U_n = 25 \times \left(\dfrac{2}{5}\right)^n$}
+
+\[U_3 = 25 \times \dfrac{8}{125} = \dfrac{8}{5}\]
+
+  \item On ajoute $V_n$ aux deux membres :
+
+\[V_{n+1} = V_n + V_n = 2V_n\]
+
+La raison est $q = 2$.
+
+\ib{$V_n = 9 \times 2^n$}
+
+\[V_5 = 9 \times 32 = 288\]
+
+  \item On retire $W_n$ aux deux membres :
+
+\[W_{n+1} = -W_n = (-1) \times W_n\]
+
+La raison est $q = -1$.
+
+\ib{$W_n = 4 \times (-1)^n$}
+
+$25$ est impair, donc $(-1)^{25} = -1$ :
+
+\[W_{25} = -4\]
+
+  \item On met $T_n$ en facteur :
+
+\[T_{n+1} = (1 + 0{,}1)\,T_n = 1{,}1\,T_n\]
+
+La raison est $q = 1{,}1$.
+
+\ib{$T_n = 100 \times (1{,}1)^n$}
+
+\[T_2 = 100 \times 1{,}21 = 121\]
+
+\end{enumerate}
+
+\textbf{Idée :} une suite est géométrique dès que $U_{n+1}$ est un multiple fixe de $U_n$, même si l'égalité de départ contient une addition.
+
+\textbf{Piège :} dans $T_{n+1} = T_n + 0{,}1\,T_n$, on n'ajoute pas un nombre fixe : ce n'est pas une suite arithmétique, et la raison n'est pas $0{,}1$.

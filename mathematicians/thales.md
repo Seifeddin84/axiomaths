@@ -33,3 +33,11 @@ Tout le chapitre [Théorème de Thalès et sa réciproque](/lycee/1ere/toutes-se
 - [Exercice n°239 : Challenge : de Ménélaüs à Céva](/lycee/1ere/toutes-sections/theoreme-de-thales-et-sa-reciproque#ex-0000239)
 
 - [Exercice n°506 : دائرتان داخل دائرة ومجموع الشعاعين](/college/9eme/%D9%85%D8%A8%D8%B1%D9%87%D9%86%D8%A9-%D8%B7%D8%A7%D9%84%D8%B3-%D9%88%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%D8%A7%D8%AA%D9%87%D8%A7#ex-0000506)
+
+- [Exercice n°529 : Synthèse : une parallèle qui glisse et le cercle inscrit](/lycee/1ere/toutes-sections/fonctions-lineaires-et-affines#ex-0000529)
+
+- [Exercice n°532 : Synthèse : projections dans un triangle rectangle](/lycee/1ere/toutes-sections/rapports-trigonometriques-d-un-angle-aigu-et-relations-metriques-dans-un-triangle-rectangle#ex-0000532)
+
+- [Exercice n°534 : Synthèse : corde perpendiculaire à un diamètre](/lycee/1ere/toutes-sections/rapports-trigonometriques-d-un-angle-aigu-et-relations-metriques-dans-un-triangle-rectangle#ex-0000534)
+
+- [Exercice n°536 : Synthèse : la bissectrice de l'angle droit](/lycee/1ere/toutes-sections/theoreme-de-thales-et-sa-reciproque#ex-0000536)

@@ -1,0 +1,75 @@
+%----------------------------------------------------------------------------------------
+% METADATA BLOCK (YAML)
+%----------------------------------------------------------------------------------------
+% uid: ""
+% school: "lycee"
+% level: "2eme"
+% section: ["Sciences", "Informatique"]
+% chapter: "Suites Arithmétiques et Géométriques"
+% title: "Remonter au premier terme d'une suite géométrique"
+% difficulty: "Facile"
+% tags: ["suites", "suite-geometrique", "premier-terme", "terme-general", "puissances"]
+% provenance: "own"
+% dressing: "un terme et la raison donnés, puis dépasser un seuil"
+% rung: 2
+% batch: "2027-01-01-suites-2sc-applications-geometriques"
+%----------------------------------------------------------------------------------------
+\newcommand{\N}{\mathbb{N}}
+
+% ---STATEMENT---
+$(U_n)$ est la suite géométrique de raison $q = 2$ telle que $U_3 = 40$.
+
+\begin{enumerate}
+  \item Calculer $U_0$.
+
+  \item Exprimer $U_n$ en fonction de $n$.
+
+  \item Calculer $U_6$ et $U_{10}$.
+
+  \item Déterminer le plus petit entier $n$ tel que $U_n > 1000$.
+
+\end{enumerate}
+
+% ---SOLUTION---
+\begin{prop}[Passer d'un terme à un autre]
+Si $(U_n)$ est géométrique de raison $q$ non nulle, alors pour tous entiers naturels $n$ et $p$ :
+
+\ib{$U_n = U_p \times q^{\,n-p}$}
+\end{prop}
+
+\begin{enumerate}
+  \item On applique le rappel avec $n = 3$ et $p = 0$ :
+
+\[U_3 = U_0 \times 2^3\]
+
+\[40 = 8\,U_0\]
+
+\[U_0 = \dfrac{40}{8}\]
+
+\ib{$U_0 = 5$}
+
+  \item On connaît $U_0 = 5$ et $q = 2$ :
+
+\ib{$U_n = 5 \times 2^n$}
+
+  \item On remplace $n$ par $6$, puis par $10$ :
+
+\[U_6 = 5 \times 64 = 320\]
+
+\[U_{10} = 5 \times 1024 = 5120\]
+
+  \item On calcule les termes qui suivent $U_6 = 320$ :
+
+\[U_7 = 2 \times 320 = 640\]
+
+\[U_8 = 2 \times 640 = 1280\]
+
+Les termes augmentent, $U_7 < 1000$ et $U_8 > 1000$.
+
+\ib{$n = 8$}
+
+\end{enumerate}
+
+\textbf{Idée :} pour remonter de $3$ rangs, on divise par $q^3$.
+
+\textbf{Piège :} pour remonter de $3$ rangs, on ne divise pas par $3 \times 2 = 6$, mais par $2^3 = 8$.

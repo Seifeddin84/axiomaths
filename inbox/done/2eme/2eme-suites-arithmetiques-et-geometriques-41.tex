@@ -1,0 +1,73 @@
+%----------------------------------------------------------------------------------------
+% METADATA BLOCK (YAML)
+%----------------------------------------------------------------------------------------
+% uid: ""
+% school: "lycee"
+% level: "2eme"
+% section: ["Sciences", "Informatique"]
+% chapter: "Suites Arithmétiques et Géométriques"
+% title: "Une raison fractionnaire"
+% difficulty: "Facile"
+% tags: ["suites", "suite-geometrique", "raison", "terme-general", "fractions"]
+% provenance: "own"
+% dressing: "deux termes donnés, calcul fractionnaire"
+% rung: 2
+% batch: "2027-01-01-suites-2sc-applications-geometriques"
+%----------------------------------------------------------------------------------------
+\newcommand{\N}{\mathbb{N}}
+
+% ---STATEMENT---
+$(U_n)$ est une suite géométrique à termes strictement positifs telle que $U_1 = 6$ et $U_3 = \dfrac{8}{3}$.
+
+\begin{enumerate}
+  \item Montrer que $q^2 = \dfrac{4}{9}$, puis en déduire la raison $q$.
+
+  \item Calculer $U_0$ et $U_2$.
+
+  \item Exprimer $U_n$ en fonction de $n$, puis calculer $U_5$.
+
+\end{enumerate}
+
+% ---SOLUTION---
+\begin{prop}[Passer d'un terme à un autre]
+Si $(U_n)$ est géométrique de raison $q$ non nulle, alors pour tous entiers naturels $n$ et $p$ :
+
+\ib{$U_n = U_p \times q^{\,n-p}$}
+\end{prop}
+
+\begin{enumerate}
+  \item De $U_1$ à $U_3$, il y a $2$ pas :
+
+\[U_3 = U_1 \times q^2\]
+
+\[\dfrac{8}{3} = 6 \times q^2\]
+
+On divise par $6$ :
+
+\[q^2 = \dfrac{8}{3} \times \dfrac{1}{6} = \dfrac{8}{18} = \dfrac{4}{9}\]
+
+Donc $q = \dfrac{2}{3}$ ou $q = -\dfrac{2}{3}$.
+
+Les termes sont tous positifs, donc la raison est positive :
+
+\ib{$q = \dfrac{2}{3}$}
+
+  \item Pour reculer d'un rang, on divise par $\dfrac{2}{3}$, c'est-à-dire qu'on multiplie par $\dfrac{3}{2}$ :
+
+\[U_0 = 6 \times \dfrac{3}{2} = 9\]
+
+Pour avancer d'un rang, on multiplie par $\dfrac{2}{3}$ :
+
+\[U_2 = 6 \times \dfrac{2}{3} = 4\]
+
+  \item On connaît $U_0 = 9$ et $q = \dfrac{2}{3}$ :
+
+\ib{$U_n = 9 \times \left(\dfrac{2}{3}\right)^n$}
+
+\[U_5 = 9 \times \dfrac{2^5}{3^5} = 9 \times \dfrac{32}{243} = \dfrac{32}{27}\]
+
+\end{enumerate}
+
+\textbf{Idée :} $U_2 = 4$ est entre $U_1 = 6$ et $U_3 = \dfrac{8}{3}$, et $U_2^2 = 16 = U_1 \times U_3$ : c'est un bon contrôle.
+
+\textbf{Piège :} diviser par $\dfrac{2}{3}$ \textbf{augmente} le nombre : quand $0 < q < 1$, les termes précédents sont plus grands.

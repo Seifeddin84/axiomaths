@@ -1,0 +1,71 @@
+% uid: ""
+% school: "lycee"
+% level: "1ere"
+% chapter: "Rapports Trigonométriques d'un Angle Aigu et Relations Métriques dans un Triangle Rectangle"
+% title: "Synthèse : formules trigonométriques avec cos x = 5/13"
+% difficulty: "Moyen"
+% tags: ["trigonometrie", "formules", "angle-aigu", "pilote"]
+% provenance: "own"
+% batch: "2026-12-04-revision-1ere-pilote"
+% audience: "pilote"
+% Exercice d'un devoir de révision 1ère lycée pilote (corrigé détaillé, thème régulier). XeLaTeX + axiomath.sty.
+\documentclass[12pt,a4paper]{article}
+\usepackage[level=1,color=2563EB]{axiomath}
+\axsetup{title={Rapports trigonométriques d'un angle aigu et Relations métriques dans un triangle rectangle}, corrige}
+
+\begin{document}
+
+\begin{corr}[title={Synthèse : formules trigonométriques}, stars=3, pts=4.5, source={Axiomaths}]
+Soit $x$ un angle aigu.
+\begin{enumerate}
+  \item Démontrer que $\sin^3x+\cos^3x=(\sin x+\cos x)(1-\sin x\cos x)$.
+  \item Démontrer que $\dfrac{\sin x}{1-\cos x}-\dfrac{\sin x}{1+\cos x}=\dfrac{2}{\tan x}$.
+  \item Démontrer que $\Big(1+\dfrac{1}{\cos x}\Big)\Big(1-\dfrac{1}{\cos x}\Big)=-\tan^2x$.
+  \item On suppose que $\cos x=\dfrac{5}{13}$.
+  \begin{enumerate}
+    \item Calculer $\sin x$ et $\tan x$.
+    \item En déduire les valeurs exactes des trois expressions des questions 1), 2) et 3).
+  \end{enumerate}
+\end{enumerate}
+\axsol
+\begin{prop}[Relations fondamentales]
+Pour tout angle aigu $x$ : \ib{$\sin^2x+\cos^2x=1$} \quad et \quad \ib{$\tan x=\dfrac{\sin x}{\cos x}$}.
+\end{prop}
+\begin{enumerate}[itemsep=14pt]
+  \item\leavevmode
+  \begin{prop}[Somme de deux cubes]
+  \ib{$u^3+v^3=(u+v)(u^2-uv+v^2)$} pour tous réels $u$, $v$.
+  \end{prop}
+  Avec $u=\sin x$, $v=\cos x$, et $u^2+v^2=1$ :
+  \[\sin^3x+\cos^3x=(\sin x+\cos x)(\sin^2x+\cos^2x-\sin x\cos x)\]
+  \[=\ib{$(\sin x+\cos x)(1-\sin x\cos x)$}\]
+
+  \item Dénominateur commun $(1-\cos x)(1+\cos x)=1-\cos^2x=\sin^2x$ :
+  \[\dfrac{\sin x}{1-\cos x}-\dfrac{\sin x}{1+\cos x}=\dfrac{\sin x\,(1+\cos x)-\sin x\,(1-\cos x)}{\sin^2x}\]
+  \[=\dfrac{2\sin x\cos x}{\sin^2x}=\dfrac{2\cos x}{\sin x}=\ib{$\dfrac{2}{\tan x}$}\]
+
+  \item On reconnaît $(1+y)(1-y)=1-y^2$ avec $y=\dfrac1{\cos x}$ :
+  \[\Big(1+\dfrac{1}{\cos x}\Big)\Big(1-\dfrac{1}{\cos x}\Big)=1-\dfrac{1}{\cos^2x}=\dfrac{\cos^2x-1}{\cos^2x}\]
+  Or $\cos^2x-1=-\sin^2x$ :
+  \[\Big(1+\dfrac{1}{\cos x}\Big)\Big(1-\dfrac{1}{\cos x}\Big)=-\dfrac{\sin^2x}{\cos^2x}=\ib{$-\tan^2x$}\]
+
+  \item
+  \begin{enumerate}[itemsep=10pt]
+    \item
+    \[\sin^2x=1-\cos^2x=1-\dfrac{25}{169}=\dfrac{144}{169}\]
+    $x$ est aigu, donc $\sin x>0$ :
+    \[\sin x=\ib{$\dfrac{12}{13}$}\qquad\tan x=\dfrac{\sin x}{\cos x}=\dfrac{12}{13}\times\dfrac{13}{5}=\ib{$\dfrac{12}{5}$}\]
+
+    \item \textbf{Expression de 1)} : $\sin x+\cos x=\dfrac{17}{13}$ et $\sin x\cos x=\dfrac{60}{169}$.
+    \[\sin^3x+\cos^3x=\dfrac{17}{13}\times\Big(1-\dfrac{60}{169}\Big)=\dfrac{17}{13}\times\dfrac{109}{169}=\ib{$\dfrac{1853}{2197}$}\]
+    \textbf{Expression de 2)} :
+    \[\dfrac{2}{\tan x}=2\times\dfrac{5}{12}=\ib{$\dfrac56$}\]
+    \textbf{Expression de 3)} :
+    \[-\tan^2x=\ib{$-\dfrac{144}{25}$}\]
+  \end{enumerate}
+\end{enumerate}
+\textbf{Idée :} chaque expression compliquée se ramène, grâce à $\sin^2x+\cos^2x=1$, à une expression simple en $\tan x$ ou en $\sin x\cos x$.
+\quad \textbf{Piège :} à la question 2), chercher le dénominateur commun sans reconnaître $1-\cos^2x=\sin^2x$ : le calcul ne se simplifie plus.
+\end{corr}
+
+\end{document}

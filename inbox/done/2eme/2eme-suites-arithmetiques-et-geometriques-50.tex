@@ -1,0 +1,101 @@
+%----------------------------------------------------------------------------------------
+% METADATA BLOCK (YAML)
+%----------------------------------------------------------------------------------------
+% uid: ""
+% school: "lycee"
+% level: "2eme"
+% section: ["Sciences", "Informatique"]
+% chapter: "Suites Arithmétiques et Géométriques"
+% title: "Produits symétriques dans une suite géométrique"
+% difficulty: "Difficile"
+% tags: ["suites", "suite-geometrique", "terme-general", "raison", "symetrie", "puissances"]
+% provenance: "own"
+% dressing: "produit de termes équidistants"
+% rung: 4
+% batch: "2027-01-01-suites-2sc-variantes-difficiles"
+%----------------------------------------------------------------------------------------
+\newcommand{\N}{\mathbb{N}}
+
+% ---STATEMENT---
+$(U_n)$ est une suite géométrique à termes strictement positifs, de raison $q$.
+
+\begin{enumerate}
+  \item Soit $p$, $s$, $k$ et $m$ quatre entiers naturels tels que $p + s = k + m$. Montrer que $U_p \times U_s = U_k \times U_m$.
+
+  \item On suppose désormais que $U_3 \times U_7 = 144$ et $U_2 \times U_{10} = 576$.
+
+  \begin{enumerate}
+    \item Calculer $U_5$ et $U_6$.
+
+    \item En déduire la raison $q$, puis $U_0$.
+
+  \end{enumerate}
+
+  \item On pose $P = U_0 \times U_1 \times U_2 \times \dots \times U_{10}$. Montrer que $P = 12^{11}$.
+
+\end{enumerate}
+
+% ---SOLUTION---
+\begin{prop}[Terme général d'une suite géométrique]
+Si $(U_n)$ est géométrique de raison $q$ non nulle, alors pour tout $n \in \N$ :
+
+\ib{$U_n = U_0 \times q^n$}
+\end{prop}
+
+\begin{enumerate}
+  \item On exprime chaque produit avec $U_0$ et $q$ :
+
+\[U_p \times U_s = U_0\,q^p \times U_0\,q^s = U_0^2 \times q^{p+s}\]
+
+\[U_k \times U_m = U_0\,q^k \times U_0\,q^m = U_0^2 \times q^{k+m}\]
+
+Or $p + s = k + m$. Donc :
+
+\ib{$U_p \times U_s = U_k \times U_m$}
+
+  \item 
+
+  \begin{enumerate}
+    \item On a $3 + 7 = 5 + 5$. D'après la question 1 :
+
+\[U_5^2 = U_3 \times U_7 = 144\]
+
+Les termes sont positifs :
+
+\ib{$U_5 = 12$}
+
+De même, $2 + 10 = 6 + 6$ :
+
+\[U_6^2 = U_2 \times U_{10} = 576\]
+
+\ib{$U_6 = 24$}
+
+    \item $U_5$ et $U_6$ sont consécutifs :
+
+\[q = \dfrac{U_6}{U_5} = \dfrac{24}{12}\]
+
+\ib{$q = 2$}
+
+\[U_0 = \dfrac{U_5}{q^5} = \dfrac{12}{32}\]
+
+\ib{$U_0 = \dfrac{3}{8}$}
+
+  \end{enumerate}
+
+  \item Le produit contient $11$ facteurs, de $U_0$ à $U_{10}$.
+
+On les groupe par deux, en prenant des rangs dont la somme vaut $10$ :
+
+\[U_0 \times U_{10} = U_1 \times U_9 = U_2 \times U_8 = U_3 \times U_7 = U_4 \times U_6 = U_5^2\]
+
+Il y a $5$ groupes, et le terme du milieu $U_5$ reste seul :
+
+\[P = (U_5^2)^5 \times U_5 = U_5^{10} \times U_5 = U_5^{11}\]
+
+\ib{$P = 12^{11}$}
+
+\end{enumerate}
+
+\textbf{Idée :} c'est l'astuce de Gauss, avec des produits à la place des sommes : on associe le premier et le dernier.
+
+\textbf{Piège :} de $0$ à $10$, il y a $11$ rangs : le terme du milieu n'a pas de partenaire.

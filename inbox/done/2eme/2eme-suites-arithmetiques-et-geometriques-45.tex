@@ -1,0 +1,105 @@
+%----------------------------------------------------------------------------------------
+% METADATA BLOCK (YAML)
+%----------------------------------------------------------------------------------------
+% uid: ""
+% school: "lycee"
+% level: "2eme"
+% section: ["Sciences", "Informatique"]
+% chapter: "Suites Arithmétiques et Géométriques"
+% title: "Une relation entre les termes d'une suite géométrique"
+% difficulty: "Moyen"
+% tags: ["suites", "suite-geometrique", "raison", "premier-terme", "equation", "second-degre"]
+% provenance: "own"
+% dressing: "équation sur la raison, parfois du second degré"
+% rung: 3
+% batch: "2027-01-01-suites-2sc-applications-geometriques"
+%----------------------------------------------------------------------------------------
+\newcommand{\N}{\mathbb{N}}
+
+% ---STATEMENT---
+Dans cet exercice, toutes les suites sont géométriques et leurs termes ne sont pas nuls.
+
+\begin{enumerate}
+  \item $(U_n)$ a pour raison $3$ et vérifie $U_0 + U_1 = 24$. Calculer $U_0$, puis $U_3$.
+
+  \item $(V_n)$ vérifie $V_0 = 3$ et $V_5 = 8V_2$. Calculer sa raison, puis $V_5$.
+
+  \item $(W_n)$ a pour premier terme $W_0 = 4$ et vérifie $W_1 + W_2 = 24$.
+
+  \begin{enumerate}
+    \item Montrer que la raison $q$ vérifie $q^2 + q - 6 = 0$.
+
+    \item Résoudre cette équation, puis écrire les trois premiers termes dans chaque cas.
+
+  \end{enumerate}
+
+\end{enumerate}
+
+% ---SOLUTION---
+\begin{prop}[Passer d'un terme à un autre]
+Si $(U_n)$ est géométrique de raison $q$ non nulle, alors pour tous entiers naturels $n$ et $p$ :
+
+\ib{$U_n = U_p \times q^{\,n-p}$}
+\end{prop}
+
+\begin{enumerate}
+  \item On écrit $U_1 = 3U_0$ :
+
+\[U_0 + 3U_0 = 24\]
+
+\[4U_0 = 24\]
+
+\ib{$U_0 = 6$}
+
+\[U_3 = 6 \times 3^3 = 6 \times 27 = 162\]
+
+  \item De $V_2$ à $V_5$, il y a $3$ pas :
+
+\[V_5 = V_2 \times q^3\]
+
+On remplace $V_5$ par $8V_2$ :
+
+\[8V_2 = V_2 \times q^3\]
+
+$V_2$ n'est pas nul, on peut diviser par $V_2$ :
+
+\[q^3 = 8 = 2^3\]
+
+\ib{$q = 2$}
+
+\[V_5 = 3 \times 2^5 = 3 \times 32 = 96\]
+
+  \item 
+
+  \begin{enumerate}
+    \item On écrit $W_1 = 4q$ et $W_2 = 4q^2$ :
+
+\[4q + 4q^2 = 24\]
+
+On divise par $4$ :
+
+\[q + q^2 = 6\]
+
+\ib{$q^2 + q - 6 = 0$}
+
+    \item On calcule le discriminant :
+
+\[\Delta = 1^2 - 4 \times 1 \times (-6) = 1 + 24 = 25 = 5^2\]
+
+Les deux solutions sont :
+
+\[q_1 = \dfrac{-1 - 5}{2} = -3\]
+
+\[q_2 = \dfrac{-1 + 5}{2} = 2\]
+
+Si $q = 2$, les premiers termes sont $4 \;;\; 8 \;;\; 16$, et $8 + 16 = 24$.
+
+Si $q = -3$, les premiers termes sont $4 \;;\; -12 \;;\; 36$, et $-12 + 36 = 24$.
+
+  \end{enumerate}
+
+\end{enumerate}
+
+\textbf{Idée :} on exprime tous les termes avec $U_0$ et $q$ : la relation devient une équation.
+
+\textbf{Piège :} une équation du second degré peut donner \textbf{deux} suites différentes : il faut garder les deux, sauf si l'énoncé impose un signe.

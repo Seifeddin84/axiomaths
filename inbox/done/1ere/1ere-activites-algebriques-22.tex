@@ -1,0 +1,72 @@
+% uid: ""
+% school: "lycee"
+% level: "1ere"
+% chapter: "Activités Algébriques"
+% title: "Synthèse : l'identité a³+b³+c³−3abc"
+% difficulty: "Difficile"
+% points: 5
+% tags: ["identites-remarquables", "factorisation", "inegalites", "radicaux", "pilote"]
+% provenance: "own"
+% batch: "2026-12-04-revision-1ere-pilote"
+% audience: "pilote"
+% Exercice d'un devoir de révision 1ère lycée pilote (corrigé détaillé, thème régulier). XeLaTeX + axiomath.sty.
+\documentclass[12pt,a4paper]{article}
+\usepackage[level=1,color=2563EB]{axiomath}
+\axsetup{title={Activités algébriques}, corrige}
+
+\begin{document}
+
+\begin{corr}[title={Synthèse : l'identité a³+b³+c³−3abc}, stars=4, pts=5, source={Axiomaths}]
+\begin{enumerate}
+  \item Démontrer que, pour tous réels $a$, $b$, $c$, $a^3+b^3+c^3-3abc=(a+b+c)(a^2+b^2+c^2-ab-bc-ca)$.
+  \item En déduire que si $a+b+c=0$, alors $a^3+b^3+c^3=3abc$.
+  \item Calculer sans calculatrice $\dfrac{2026^3-2025^3-1}{2025\cdot2026}$.
+  \item Écrire sous la forme $p+q\sqrt2+r\sqrt3$, avec $p$, $q$, $r$ entiers, le nombre $(\sqrt3-\sqrt2)^3+(\sqrt2-1)^3+(1-\sqrt3)^3$.
+  \item Démontrer que $a^2+b^2+c^2-ab-bc-ca=\dfrac12\left[(a-b)^2+(b-c)^2+(c-a)^2\right]$. En déduire que, si $a$, $b$, $c$ sont positifs, alors $a^3+b^3+c^3\geq3abc$.
+  \item En déduire que, pour tout réel $x>0$, $x^3+\dfrac{1}{x^3}\geq2$.
+\end{enumerate}
+\axsol
+\begin{enumerate}[itemsep=14pt]
+  \item On développe le second membre en multipliant chaque terme de $a+b+c$ par la parenthèse :
+  \[a(a^2+b^2+c^2-ab-bc-ca)=a^3+ab^2+ac^2-a^2b-abc-a^2c\]
+  \[b(a^2+b^2+c^2-ab-bc-ca)=a^2b+b^3+bc^2-ab^2-b^2c-abc\]
+  \[c(a^2+b^2+c^2-ab-bc-ca)=a^2c+b^2c+c^3-abc-bc^2-ac^2\]
+  En additionnant, les termes $ab^2$, $ac^2$, $a^2b$, $a^2c$, $b^2c$, $bc^2$ s'éliminent deux à deux. Il reste :
+  \[\ib{$(a+b+c)(a^2+b^2+c^2-ab-bc-ca)=a^3+b^3+c^3-3abc$}\]
+
+  \item Si $a+b+c=0$, le second membre est nul :
+  \[a^3+b^3+c^3-3abc=0\qquad\text{donc}\qquad\ib{$a^3+b^3+c^3=3abc$}\]
+
+  \item On choisit $a=2026$, $b=-2025$, $c=-1$ : $a+b+c=2026-2025-1=0$. Avec 2) :
+  \[2026^3+(-2025)^3+(-1)^3=3\times2026\times(-2025)\times(-1)\]
+  \[2026^3-2025^3-1=3\times2025\times2026\]
+  \[\dfrac{2026^3-2025^3-1}{2025\cdot2026}=\ib{$3$}\]
+
+  \item On pose $a=\sqrt3-\sqrt2$, $b=\sqrt2-1$, $c=1-\sqrt3$. Alors $a+b+c=0$ et, avec 2), le nombre vaut $3abc$.
+  \[(\sqrt3-\sqrt2)(\sqrt2-1)=\sqrt6-\sqrt3-2+\sqrt2\]
+  \[(\sqrt6-\sqrt3-2+\sqrt2)(1-\sqrt3)=\sqrt6-\sqrt3-2+\sqrt2-\sqrt{18}+3+2\sqrt3-\sqrt6\]
+  Avec $\sqrt{18}=3\sqrt2$ : $abc=1-2\sqrt2+\sqrt3$. Donc :
+  \[(\sqrt3-\sqrt2)^3+(\sqrt2-1)^3+(1-\sqrt3)^3=3abc=\ib{$3-6\sqrt2+3\sqrt3$}\]
+  ($p=3$, $q=-6$, $r=3$.)
+
+  \item\leavevmode
+  \begin{prop}[Carré d'une différence]
+  \ib{$(u-v)^2=u^2-2uv+v^2\geq0$} pour tous réels $u$, $v$.
+  \end{prop}
+  On développe le crochet :
+  \[(a-b)^2+(b-c)^2+(c-a)^2=2a^2+2b^2+2c^2-2ab-2bc-2ca\]
+  On divise par $2$ :
+  \[\ib{$\dfrac12\left[(a-b)^2+(b-c)^2+(c-a)^2\right]=a^2+b^2+c^2-ab-bc-ca$}\]
+  Une somme de carrés est positive, donc $a^2+b^2+c^2-ab-bc-ca\geq0$. Si $a$, $b$, $c$ sont positifs, $a+b+c\geq0$. Avec 1), le produit de deux nombres positifs est positif :
+  \[a^3+b^3+c^3-3abc\geq0\qquad\text{donc}\qquad\ib{$a^3+b^3+c^3\geq3abc$}\]
+
+  \item Pour $x>0$, on prend $a=x$, $b=\dfrac1x$, $c=1$, tous positifs :
+  \[x^3+\dfrac{1}{x^3}+1\geq3\times x\times\dfrac1x\times1=3\]
+  \[\ib{$x^3+\dfrac{1}{x^3}\geq2$}\]
+  L'égalité a lieu pour $x=1$.
+\end{enumerate}
+\textbf{Idée :} une seule factorisation sert deux fois : avec $a+b+c=0$ pour calculer, avec une somme de carrés pour comparer.
+\quad \textbf{Piège :} choisir $c=+1$ à la question 3 : la somme $2026-2025+1$ n'est pas nulle ; il faut $b=-2025$ et $c=-1$.
+\end{corr}
+
+\end{document}

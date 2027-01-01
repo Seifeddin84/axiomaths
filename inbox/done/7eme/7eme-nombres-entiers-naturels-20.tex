@@ -1,0 +1,79 @@
+% uid: ""
+% school: "college"
+% level: "7eme"
+% chapter: "الأعداد الصحيحة الطبيعية"
+% chapter_slug: "nombres-entiers-naturels"
+% title: "مربع عدد ومكعبه : التفكيك والقواسم"
+% difficulty: "Facile"
+% points: 6
+% tags: ["decomposition", "puissances", "diviseurs", "pgcd", "probleme"]
+% provenance: "own"
+% batch: "2026-12-04-revision-7eme"
+% Exercice d'un devoir de révision 7ème (statement + \axsol + solution). XeLaTeX + axiomath.sty.
+\documentclass[12pt,a4paper]{article}
+\usepackage[level=7b,color=0F766E]{axiomath}
+\newcommand{\cm}{\,\mathrm{cm}}
+\newcommand{\pgcd}{ق.م.أ}
+\newcommand{\ppcm}{م.م.أ}
+\axsetup{title={الأعداد الصحيحة الطبيعية}, corrige}
+
+\begin{document}
+
+\begin{corr}[title={مربع عدد ومكعبه}, stars=2, pts=6, source={Axiomaths}]
+نعتبر العدد $a=2^2\times3$ والعدد $b=2^3\times3\times5$.
+\begin{enumerate}
+  \item اكتب $a^2$ و $a^3$ على شكل جذاء عوامل أولية، ثم احسب $a$ و $a^2$ و $a^3$.
+  \item أنجز جدول فيثاغور لقواسم $a^2$ ، ثم اكتب قائمتها وعددها.
+  \item أوجد \pgcd\,$(a^2\,;b)$ و \ppcm\,$(a^2\,;b)$ على شكل جذاء عوامل أولية ثم احسبهما.
+  \item دون حساب، بين أن $a^3$ يقبل القسمة على $8$ وعلى $27$ ، ثم أنه يقبل القسمة على $216$. احسب خارج القسمة.
+  \item نريد تبليط أرضية مستطيلة بُعداها $144\cm$ و $120\cm$ بمربعات متماثلة، دون قصّ، وأكبر ما يمكن. ما هو طول ضلع المربع ؟ كم مربعا نحتاج ؟
+\end{enumerate}
+\axsol
+\begin{enumerate}[itemsep=14pt]
+  \item\leavevmode
+  \begin{prop}[قواعد القوى]
+  \ib{$(a\times b)^n=a^n\times b^n$} \quad و \quad \ib{$(a^m)^n=a^{m\times n}$}.
+  \end{prop}
+  \[a^2=(2^2)^2\times3^2=\ib{$2^4\times3^2$}\qquad\qquad a^3=(2^2)^3\times3^3=\ib{$2^6\times3^3$}\]
+  \[a=4\times3=12\qquad a^2=16\times9=144\qquad a^3=64\times27=1728\]
+
+  \item\leavevmode
+  \begin{prop}[جدول فيثاغور للقواسم]
+  $a^2=2^4\times3^2$ : كل قاسم هو جذاء \ib{قاسم من $1,2,4,8,16$} في \ib{قاسم من $1,3,9$}.
+  \end{prop}
+  \begin{center}
+  \begin{tabular}{|c|c|c|c|}
+  \hline
+  $\times$ & $\mathbf{1}$ & $\mathbf{3}$ & $\mathbf{9}$ \\ \hline
+  $\mathbf{1}$ & $1$ & $3$ & $9$ \\ \hline
+  $\mathbf{2}$ & $2$ & $6$ & $18$ \\ \hline
+  $\mathbf{4}$ & $4$ & $12$ & $36$ \\ \hline
+  $\mathbf{8}$ & $8$ & $24$ & $72$ \\ \hline
+  $\mathbf{16}$ & $16$ & $48$ & $144$ \\ \hline
+  \end{tabular}
+  \end{center}
+  قواسم $144$ :
+  \[1,\ 2,\ 3,\ 4,\ 6,\ 8,\ 9,\ 12,\ 16,\ 18,\ 24,\ 36,\ 48,\ 72,\ 144\]
+  عددها $5\times3=$\ib{$15$}.
+
+  \item\leavevmode
+  \begin{prop}[ق.م.أ و م.م.أ بالتفكيك]
+  \pgcd\ : العوامل \ib{المشتركة} بأصغر أس. \qquad \ppcm\ : \ib{كل العوامل} بأكبر أس.
+  \end{prop}
+  $a^2=2^4\times3^2$ و $b=2^3\times3\times5$ :
+  \[\text{\pgcd}\,(a^2\,;b)=2^3\times3=\ib{$24$}\qquad\qquad\text{\ppcm}\,(a^2\,;b)=2^4\times3^2\times5=\ib{$720$}\]
+
+  \item $a^3=2^6\times3^3$ و $8=2^3$ و $27=3^3$ :
+  \[a^3=2^3\times(2^3\times3^3)\qquad\qquad a^3=3^3\times2^6\]
+  إذن $a^3$ \ib{يقبل القسمة على $8$ وعلى $27$}. و $216=8\times27=2^3\times3^3$ :
+  \[a^3=2^3\times3^3\times2^3=216\times8\]
+  إذن \ib{$a^3$ يقبل القسمة على $216$} وخارج القسمة \ib{$8$}. (تحقق : $216\times8=1728$.)
+
+  \item ضلع المربع يقسم $144$ ويقسم $120$ (دون قصّ)، وهو أكبر ما يمكن : هو \pgcd\,$(144\,;120)$. ولاحظ أن $144=a^2$ و $120=b$ ، فحسب السؤال 3 :
+  \[\text{\pgcd}\,(144\,;120)=24\]
+  ضلع المربع \ib{$24\cm$}. على الطول : $144\div24=6$ مربعات، وعلى العرض : $120\div24=5$ مربعات.
+  \[6\times5=\ib{$30$ مربعا}\]
+\end{enumerate}
+\end{corr}
+
+\end{document}

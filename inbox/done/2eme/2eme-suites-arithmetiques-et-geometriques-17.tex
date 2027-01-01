@@ -1,0 +1,103 @@
+%----------------------------------------------------------------------------------------
+% METADATA BLOCK (YAML)
+%----------------------------------------------------------------------------------------
+% uid: ""
+% school: "lycee"
+% level: "2eme"
+% section: ["Sciences", "Informatique"]
+% chapter: "Suites Arithmétiques et Géométriques"
+% title: "Trouver la raison d'une suite géométrique avec deux termes"
+% difficulty: "Facile"
+% tags: ["suites", "suite-geometrique", "raison", "terme-general"]
+% provenance: "own"
+% dressing: "deux termes donnés, une ou deux raisons possibles"
+% rung: 2
+% batch: "2027-01-01-suites-2sc-geometriques"
+%----------------------------------------------------------------------------------------
+\newcommand{\N}{\mathbb{N}}
+
+% ---STATEMENT---
+\begin{enumerate}
+  \item $(U_n)$ est une suite géométrique définie sur $\N$ telle que $U_0 = 4$ et $U_3 = 108$.
+  \begin{enumerate}
+    \item Montrer que $q^3 = 27$, où $q$ est la raison de la suite.
+    \item En déduire $q$, puis exprimer $U_n$ en fonction de $n$.
+  \end{enumerate}
+  \item $(V_n)$ est une suite géométrique définie sur $\N$ telle que $V_2 = 20$ et $V_4 = 5$.
+  \begin{enumerate}
+    \item Montrer que $q'^2 = \dfrac{1}{4}$, où $q'$ est la raison de la suite.
+    \item Quelles sont les deux valeurs possibles de $q'$ ?
+    \item On suppose que tous les termes de la suite sont positifs. Calculer $V_3$ et $V_0$, puis exprimer $V_n$ en fonction de $n$.
+  \end{enumerate}
+\end{enumerate}
+
+% ---SOLUTION---
+\begin{prop}[Passer d'un terme à un autre]
+Si $(U_n)$ est géométrique de raison $q$ non nulle, alors pour tous entiers naturels $n$ et $p$ :
+
+\ib{$U_n = U_p \times q^{\,n - p}$}
+\end{prop}
+
+\begin{enumerate}
+  \item
+  \begin{enumerate}
+    \item De $U_0$ à $U_3$, on multiplie $3$ fois par $q$ :
+
+    \[U_3 = U_0 \times q^3\]
+
+    On remplace $U_3$ par $108$ et $U_0$ par $4$ :
+
+    \[108 = 4 \times q^3\]
+
+    \[q^3 = \dfrac{108}{4} = 27\]
+
+    \item On sait que $27 = 3 \times 3 \times 3 = 3^3$.
+
+    Donc $q = 3$, car $3$ est le seul réel dont le cube est $27$.
+
+    Avec $U_0 = 4$ et $q = 3$ :
+
+    \ib{$U_n = 4 \times 3^n$}
+
+    Contrôle : $U_3 = 4 \times 27 = 108$.
+  \end{enumerate}
+
+  \item
+  \begin{enumerate}
+    \item De $V_2$ à $V_4$, il y a $4 - 2 = 2$ pas :
+
+    \[V_4 = V_2 \times q'^2\]
+
+    On remplace $V_4$ par $5$ et $V_2$ par $20$ :
+
+    \[5 = 20 \times q'^2\]
+
+    \[q'^2 = \dfrac{5}{20} = \dfrac{1}{4}\]
+
+    \item Deux nombres ont pour carré $\dfrac{1}{4}$ :
+
+    \ib{$q' = \dfrac{1}{2} \quad \text{ou} \quad q' = -\dfrac{1}{2}$}
+
+    \item Si $q'$ était égal à $-\dfrac{1}{2}$, on aurait $V_3 = 20 \times \left(-\dfrac{1}{2}\right) = -10$, un terme négatif.
+
+    Comme tous les termes sont positifs, $q' = \dfrac{1}{2}$.
+
+    \[V_3 = V_2 \times \dfrac{1}{2} = 20 \times \dfrac{1}{2} = 10\]
+
+    Pour reculer, on divise par $\dfrac{1}{2}$, c'est-à-dire qu'on multiplie par $2$ :
+
+    \[V_1 = 2 \times 20 = 40\]
+
+    \[V_0 = 2 \times 40 = 80\]
+
+    Avec $V_0 = 80$ et $q' = \dfrac{1}{2}$ :
+
+    \ib{$V_n = 80 \times \left(\dfrac{1}{2}\right)^n$}
+
+    Contrôle : $V_4 = \dfrac{80}{16} = 5$.
+  \end{enumerate}
+\end{enumerate}
+
+\textbf{Idée :} on divise les deux termes connus : on obtient une puissance de la raison, dont l'exposant est la différence des rangs.
+
+\textbf{Piège :} $q^2 = \dfrac{1}{4}$ a \textbf{deux} solutions opposées, alors que $q^3 = 27$ n'en a qu'une.

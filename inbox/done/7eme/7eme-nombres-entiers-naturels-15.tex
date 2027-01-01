@@ -1,0 +1,48 @@
+% uid: ""
+% school: "college"
+% level: "7eme"
+% chapter: "الأعداد الصحيحة الطبيعية"
+% chapter_slug: "nombres-entiers-naturels"
+% title: "أسئلة متعددة الخيارات : القسمة والزوايا والتناظر (2)"
+% difficulty: "Facile"
+% points: 4
+% tags: ["qcm", "decomposition", "puissances", "angles", "symetrie-axiale"]
+% provenance: "own"
+% batch: "2026-12-04-revision-7eme"
+% Exercice d'un devoir de révision 7ème (statement + \axsol + solution). XeLaTeX + axiomath.sty.
+\documentclass[12pt,a4paper]{article}
+\usepackage[level=7b,color=0F766E]{axiomath}
+\newcommand{\cm}{\,\mathrm{cm}}
+\newcommand{\pgcd}{ق.م.أ}
+\newcommand{\ppcm}{م.م.أ}
+\axsetup{title={الأعداد الصحيحة الطبيعية}, corrige}
+
+\begin{document}
+
+\begin{corr}[title={أسئلة متعددة الخيارات}, stars=1, pts=4, source={Axiomaths}]
+لكل سؤال إجابة صحيحة واحدة أو أكثر. يُمنح نصف نقطة لكل سؤال عند اختيار جميع الإجابات الصحيحة دون غيرها. لا يُطلب أي تعليل.
+\begin{qcm}
+\qitem[AD]{العدد $2^3\times3^2$ يساوي :}{$72$}{$36$}{$30$}{$2^3\times9$}
+\qitem[AC]{إذا كان $n=2^2\times5$ فإن $n^2$ يساوي :}{$2^4\times5^2$}{$2^4\times5$}{$400$}{$2^4\times10$}
+\qitem[B]{العدد الأولي من بين الأعداد التالية هو :}{$91$}{$97$}{$51$}{$1$}
+\qitem[BCD]{العدد $2\times3^3$ يقبل القسمة على :}{$4$}{$9$}{$27$}{$6$}
+\qitem[AC]{\pgcd\,$(2^3\times3\,;\,2\times3^2)$ يساوي :}{$2\times3$}{$2^3\times3^2$}{$6$}{$12$}
+\qitem[B]{$\widehat{xOy}$ زاوية قائمة و $[Oz)$ منصفها. قيس $\widehat{yOz}$ هو :}{$90^\circ$}{$45^\circ$}{$30^\circ$}{$180^\circ$}
+\qitem[AD]{$(D_1)\parallel(D_2)$ و $(\Delta)\perp(D_1)$. إذن :}{$(\Delta)\perp(D_2)$}{$(\Delta)\parallel(D_2)$}{$(D_1)\perp(D_2)$}{$(\Delta)$ يقطع $(D_2)$}
+\qitem[C]{عدد محاور تناظر مثلث متقايس الأضلاع هو :}{$1$}{$2$}{$3$}{$0$}
+\end{qcm}
+\axsol
+\axanswerkey{1/AD, 2/AC, 3/B, 4/BCD, 5/AC, 6/B, 7/AD, 8/C}
+\begin{itemize}[itemsep=10pt]
+  \item س1 : $2^3\times3^2=8\times9=72$ ، و $3^2=9$.
+  \item س2 : \ib{$(a\times b)^2=a^2\times b^2$} و \ib{$(a^m)^n=a^{m\times n}$} : $n^2=(2^2)^2\times5^2=2^4\times5^2=16\times25=400$.
+  \item س3 : $91=7\times13$ و $51=3\times17$ ليسا أوليين، و $1$ ليس أوليا. $97$ لا يقبل القسمة على $2$ ولا $3$ ولا $5$ ولا $7$ : هو أولي.
+  \item س4 : $2\times3^3=54=9\times6=27\times2=6\times9$ ؛ ولا يقبل القسمة على $4$ لأن العامل $2$ لا يظهر فيه إلا مرة واحدة.
+  \item س5 : نأخذ العوامل المشتركة بأصغر أس : $2^1\times3^1=6$.
+  \item س6 : $90^\circ\div2=45^\circ$.
+  \item س7 : \ib{إذا كان مستقيمان متوازيين فكل مستقيم عمودي على أحدهما عمودي على الآخر} ، فهو يقطعه.
+  \item س8 : محاور تناظر المثلث المتقايس الأضلاع هي محاور أضلاعه الثلاثة.
+\end{itemize}
+\end{corr}
+
+\end{document}
