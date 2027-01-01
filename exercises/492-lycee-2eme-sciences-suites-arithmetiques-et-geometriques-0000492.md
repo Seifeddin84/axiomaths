@@ -73,3 +73,5 @@ Une différence de deux carrés consécutifs de la suite qui vaut $n^3$ : en add
 :::remark[Pour aller plus loin]
 Les mêmes nombres, au collège : [exercice n°491](/college/9eme/%D8%A7%D9%84%D8%AC%D8%B0%D8%A7%D8%A1%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%B9%D8%AA%D8%A8%D8%B1%D8%A9-%D9%88%D8%A7%D9%84%D8%B9%D8%A8%D8%A7%D8%B1%D8%A7%D8%AA-%D8%A7%D9%84%D8%AC%D8%A8%D8%B1%D9%8A%D8%A9#ex-0000491) ; une suite d'égalités surprenante : [exercice n°494](/lycee/3eme/mathematiques/suites-reelles#ex-0000494).
 :::
+
+Une preuve par une figure : [exercice n°589](/lycee/2eme/sciences/suites-arithmetiques-et-geometriques#ex-0000589).

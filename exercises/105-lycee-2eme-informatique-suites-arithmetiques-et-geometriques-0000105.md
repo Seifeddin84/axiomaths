@@ -37,3 +37,5 @@ Soit la suite définie sur $\mathbb{N}$ par $u_0 = 1$ et $u_{n+1} = \frac{u_n}{2
 ## Solution
 
 Pas de solution encore.
+
+Une autre suite étudiée par l'inverse, plus guidée : [exercice n°560](/lycee/2eme/sciences/suites-arithmetiques-et-geometriques#ex-0000560).

@@ -6,6 +6,7 @@ Run:  python validate_exercises.py ./exercises
       python validate_exercises.py ./exercises --strict
 """
 
+import datetime
 import os
 import sys
 import re
@@ -427,8 +428,8 @@ def validate_file(filepath, seen_uids, no_solution_ok=False):
     if year is not None:
         try:
             y = int(year)
-            if not (1900 <= y <= 2026):
-                errors.append(f"year '{year}' must be between 1960 and 2026")
+            if not (1900 <= y <= datetime.date.today().year):
+                errors.append(f"year '{year}' must be between 1900 and {datetime.date.today().year}")
         except (ValueError, TypeError):
             errors.append(f"year '{year}' must be a 4-digit integer")
 

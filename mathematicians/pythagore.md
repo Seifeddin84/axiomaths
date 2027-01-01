@@ -43,3 +43,13 @@ Pythagore, né à Samos, s'installe à Crotone, dans le sud de l'Italie, où il 
 - [Exercice n°501 : Carré et angle de 45° : la réciproque](/lycee/4eme/mathematiques/deplacements-antideplacements#ex-0000501)
 
 - [Exercice n°502 : ثلاثة مربّعات ومجموع ثلاث زوايا](/college/9eme/%D8%A7%D9%84%D8%B9%D9%84%D8%A7%D9%82%D8%A7%D8%AA-%D8%A7%D9%84%D9%82%D9%8A%D8%A7%D8%B3%D9%8A%D8%A9-%D9%81%D9%8A-%D8%A7%D9%84%D9%85%D8%AB%D9%84%D8%AB-%D8%A7%D9%84%D9%82%D8%A7%D8%A6%D9%85#ex-0000502)
+
+- [Exercice n°528 : Synthèse : droites perpendiculaires et carré](/lycee/1ere/toutes-sections/fonctions-lineaires-et-affines#ex-0000528)
+
+- [Exercice n°529 : Synthèse : une parallèle qui glisse et le cercle inscrit](/lycee/1ere/toutes-sections/fonctions-lineaires-et-affines#ex-0000529)
+
+- [Exercice n°532 : Synthèse : projections dans un triangle rectangle](/lycee/1ere/toutes-sections/rapports-trigonometriques-d-un-angle-aigu-et-relations-metriques-dans-un-triangle-rectangle#ex-0000532)
+
+- [Exercice n°534 : Synthèse : corde perpendiculaire à un diamètre](/lycee/1ere/toutes-sections/rapports-trigonometriques-d-un-angle-aigu-et-relations-metriques-dans-un-triangle-rectangle#ex-0000534)
+
+- [Exercice n°536 : Synthèse : la bissectrice de l'angle droit](/lycee/1ere/toutes-sections/theoreme-de-thales-et-sa-reciproque#ex-0000536)
