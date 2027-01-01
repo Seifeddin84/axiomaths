@@ -1,0 +1,82 @@
+% uid: ""
+% school: "lycee"
+% level: "1ere"
+% chapter: "Activités Algébriques"
+% title: "Synthèse : quatre entiers consécutifs et un carré"
+% difficulty: "Moyen"
+% points: 5
+% tags: ["identites-remarquables", "changement-de-variable", "carre-parfait", "encadrement", "pilote"]
+% provenance: "own"
+% batch: "2026-12-04-revision-1ere-pilote"
+% audience: "pilote"
+% Exercice d'un devoir de révision 1ère lycée pilote (corrigé détaillé, thème régulier). XeLaTeX + axiomath.sty.
+\documentclass[12pt,a4paper]{article}
+\usepackage[level=1,color=2563EB]{axiomath}
+\axsetup{title={Activités algébriques}, corrige}
+
+\begin{document}
+
+\begin{corr}[title={Synthèse : quatre entiers consécutifs}, stars=3, pts=5, source={Axiomaths}]
+Pour tout réel $x$, on pose $P=x(x+1)(x+2)(x+3)+1$.
+\begin{enumerate}
+  \item Démontrer que $x(x+1)(x+2)(x+3)=(x^2+3x)(x^2+3x+2)$.
+  \item En déduire que $P=(x^2+3x+1)^2$.
+  \item Démontrer que le produit de quatre entiers consécutifs augmenté de $1$ est le carré d'un entier. Calculer sans calculatrice $\sqrt{2023\times2024\times2025\times2026+1}$.
+  \item Démontrer que, pour tout réel $x$, $x(x+1)(x+2)(x+3)\geq-1$.
+  \item On pose $r=\dfrac{\sqrt5-3}{2}$.
+  \begin{enumerate}
+    \item Démontrer que $r^2+3r+1=0$. En déduire $r(r+1)(r+2)(r+3)$.
+    \item Sachant que $2{,}236<\sqrt5<2{,}237$, donner un encadrement de $r$ d'amplitude $5\times10^{-4}$.
+  \end{enumerate}
+\end{enumerate}
+\axsol
+\begin{enumerate}[itemsep=14pt]
+  \item On regroupe les facteurs « extrêmes » et les facteurs « du milieu » :
+  \[x(x+3)=x^2+3x\qquad(x+1)(x+2)=x^2+2x+x+2=x^2+3x+2\]
+  Donc :
+  \[x(x+1)(x+2)(x+3)=\ib{$(x^2+3x)(x^2+3x+2)$}\]
+
+  \item\leavevmode
+  \begin{prop}[Identité remarquable]
+  \ib{$t^2+2t+1=(t+1)^2$} pour tout réel $t$.
+  \end{prop}
+  On pose $t=x^2+3x$. D'après 1) :
+  \[P=t(t+2)+1=t^2+2t+1=(t+1)^2\]
+  On remplace $t$ :
+  \[P=\ib{$(x^2+3x+1)^2$}\]
+
+  \item Quatre entiers consécutifs s'écrivent $n$, $n+1$, $n+2$, $n+3$. D'après 2) avec $x=n$ :
+  \[n(n+1)(n+2)(n+3)+1=(n^2+3n+1)^2\]
+  $n^2+3n+1$ est un entier : c'est bien le carré d'un entier.
+
+  Pour $n=2023$, comme $n^2+3n+1>0$ :
+  \[\sqrt{2023\times2024\times2025\times2026+1}=2023^2+3\times2023+1\]
+  \[2023^2=(2000+23)^2=4\,000\,000+92\,000+529=4\,092\,529\]
+  \[\sqrt{2023\times2024\times2025\times2026+1}=4\,092\,529+6069+1=\ib{$4\,098\,599$}\]
+
+  \item D'après 2) :
+  \[x(x+1)(x+2)(x+3)=P-1=(x^2+3x+1)^2-1\]
+  Un carré est positif : $(x^2+3x+1)^2\geq0$. Donc :
+  \[\ib{$x(x+1)(x+2)(x+3)\geq-1$}\]
+
+  \item
+  \begin{enumerate}[itemsep=10pt]
+    \item On calcule $r^2$ et $3r$ :
+    \[r^2=\dfrac{(\sqrt5-3)^2}{4}=\dfrac{5-6\sqrt5+9}{4}=\dfrac{14-6\sqrt5}{4}=\dfrac{7-3\sqrt5}{2}\]
+    \[3r=\dfrac{3\sqrt5-9}{2}\]
+    \[r^2+3r=\dfrac{7-3\sqrt5+3\sqrt5-9}{2}=\dfrac{-2}{2}=-1\qquad\text{donc}\qquad\ib{$r^2+3r+1=0$}\]
+    Avec 2), $P(r)=(r^2+3r+1)^2=0$, donc :
+    \[r(r+1)(r+2)(r+3)=P(r)-1=\ib{$-1$}\]
+    La minoration de 4) est donc la meilleure possible : la valeur $-1$ est atteinte.
+
+    \item On part de l'encadrement de $\sqrt5$, on retranche $3$, puis on divise par $2>0$ (le sens ne change pas) :
+    \[2{,}236-3<\sqrt5-3<2{,}237-3\qquad\text{soit}\qquad-0{,}764<\sqrt5-3<-0{,}763\]
+    \[\ib{$-0{,}382<r<-0{,}3815$}\]
+    Amplitude : $0{,}382-0{,}3815=0{,}0005=5\times10^{-4}$.
+  \end{enumerate}
+\end{enumerate}
+\textbf{Idée :} regrouper $x(x+3)$ et $(x+1)(x+2)$ fait apparaître la même expression $x^2+3x$ : un changement de variable transforme un produit de quatre facteurs en un carré.
+\quad \textbf{Piège :} développer directement le produit de degré $4$ : c'est long, et on ne voit plus le carré.
+\end{corr}
+
+\end{document}

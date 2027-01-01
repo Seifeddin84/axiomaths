@@ -1,0 +1,48 @@
+% uid: ""
+% school: "college"
+% level: "7eme"
+% chapter: "الأعداد الصحيحة الطبيعية"
+% chapter_slug: "nombres-entiers-naturels"
+% title: "أسئلة متعددة الخيارات : القسمة والزوايا والتناظر (3)"
+% difficulty: "Facile"
+% points: 4
+% tags: ["qcm", "decomposition", "pgcd-ppcm", "angles", "symetrie-axiale"]
+% provenance: "own"
+% batch: "2026-12-04-revision-7eme"
+% Exercice d'un devoir de révision 7ème (statement + \axsol + solution). XeLaTeX + axiomath.sty.
+\documentclass[12pt,a4paper]{article}
+\usepackage[level=7b,color=0F766E]{axiomath}
+\newcommand{\cm}{\,\mathrm{cm}}
+\newcommand{\pgcd}{ق.م.أ}
+\newcommand{\ppcm}{م.م.أ}
+\axsetup{title={الأعداد الصحيحة الطبيعية}, corrige}
+
+\begin{document}
+
+\begin{corr}[title={أسئلة متعددة الخيارات}, stars=1, pts=4, source={Axiomaths}]
+لكل سؤال إجابة صحيحة واحدة أو أكثر. يُمنح نصف نقطة لكل سؤال عند اختيار جميع الإجابات الصحيحة دون غيرها. لا يُطلب أي تعليل.
+\begin{qcm}
+\qitem[A]{تفكيك العدد $360$ إلى جذاء عوامل أولية هو :}{$2^3\times3^2\times5$}{$6^2\times10$}{$2^3\times45$}{$2^2\times3^2\times10$}
+\qitem[AD]{إذا كان $n=2\times3^2$ فإن $n^3$ يساوي :}{$2^3\times3^6$}{$2^3\times3^5$}{$6^6$}{$5832$}
+\qitem[C]{عدد قواسم العدد $2^3\times5$ هو :}{$4$}{$6$}{$8$}{$40$}
+\qitem[AC]{\ppcm\,$(2^2\times3\,;\,2\times3^2)$ يساوي :}{$2^2\times3^2$}{$2\times3$}{$36$}{$108$}
+\qitem[AC]{العدد $2^4\times3$ يقبل القسمة على :}{$8$}{$9$}{$12$}{$32$}
+\qitem[A]{$(xx')$ و $(yy')$ يتقاطعان في $O$ و $\widehat{xOy}=35^\circ$. قيس $\widehat{x'Oy'}$ هو :}{$35^\circ$}{$145^\circ$}{$55^\circ$}{$70^\circ$}
+\qitem[A]{$(D_1)\parallel(D_2)$ و $(D_2)\parallel(D_3)$. إذن :}{$(D_1)\parallel(D_3)$}{$(D_1)\perp(D_3)$}{$(D_1)$ و $(D_3)$ يتقاطعان في نقطة واحدة}{$(D_2)\perp(D_3)$}
+\qitem[A]{مناظرة دائرة شعاعها $3\cm$ بالنسبة إلى مستقيم هي :}{دائرة شعاعها $3\cm$}{دائرة شعاعها $6\cm$}{دائرة شعاعها $1{,}5\cm$}{قطعة مستقيم}
+\end{qcm}
+\axsol
+\axanswerkey{1/A, 2/AD, 3/C, 4/AC, 5/AC, 6/A, 7/A, 8/A}
+\begin{itemize}[itemsep=10pt]
+  \item س1 : $360=2\times2\times2\times3\times3\times5=2^3\times3^2\times5$. الجذاءات الأخرى تساوي $360$ لكن $6$ و $10$ و $45$ ليست أعدادا أولية.
+  \item س2 : \ib{$(a\times b)^3=a^3\times b^3$} : $n^3=2^3\times(3^2)^3=2^3\times3^6$ ، و $n=18$ فـ $n^3=5832$. أمّا $6^6=2^6\times3^6$.
+  \item س3 : جدول فيثاغور فيه $4$ أسطر ($1,2,4,8$) وعمودان ($1,5$) : $4\times2=8$ قواسم.
+  \item س4 : كل العوامل بأكبر أس : $2^2\times3^2=36$.
+  \item س5 : $2^4\times3=48$ ؛ $8=2^3$ و $12=2^2\times3$ يظهران في التفكيك، أمّا $9=3^2$ و $32=2^5$ فلا.
+  \item س6 : زاويتان متقابلتان بالرأس متقايستان.
+  \item س7 : \ib{مستقيمان موازيان لمستقيم ثالث متوازيان}.
+  \item س8 : التناظر يحفظ الأطوال : مناظرة الدائرة دائرة لها نفس الشعاع.
+\end{itemize}
+\end{corr}
+
+\end{document}

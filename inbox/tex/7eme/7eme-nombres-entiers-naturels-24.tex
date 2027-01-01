@@ -1,0 +1,77 @@
+% uid: ""
+% school: "college"
+% level: "7eme"
+% chapter: "الأعداد الصحيحة الطبيعية"
+% chapter_slug: "nombres-entiers-naturels"
+% title: "قواسم 36 و 48 : جدول فيثاغور وق.م.أ"
+% difficulty: "Facile"
+% points: 5
+% tags: ["decomposition", "diviseurs", "table-de-pythagore", "pgcd", "ppcm"]
+% provenance: "own"
+% batch: "2026-12-04-revision-7eme-facile-1"
+% Exercice d'un devoir de révision 7ème (statement + \axsol + solution). XeLaTeX + axiomath.sty. Devoir facile (élèves faibles).
+\documentclass[12pt,a4paper]{article}
+\usepackage[level=7b,color=0F766E]{axiomath}
+\newcommand{\cm}{\,\mathrm{cm}}
+\newcommand{\pgcd}{ق.م.أ}
+\newcommand{\ppcm}{م.م.أ}
+\axsetup{title={الأعداد الصحيحة الطبيعية}, corrige}
+
+\begin{document}
+
+\begin{corr}[title={قواسم 36 و 48}, stars=1, pts=5, source={Axiomaths}]
+\begin{enumerate}
+  \item فكّك العددين $36$ و $48$ إلى جذاء عوامل أولية.
+  \item أتمم جدول فيثاغور لقواسم $36$ ، ثم اكتب قائمة قواسم $36$ وعددها.
+  \begin{center}
+  \begin{tabular}{|c|c|c|c|}
+  \hline
+  $\times$ & $\mathbf{1}$ & $\mathbf{3}$ & $\mathbf{9}$ \\ \hline
+  $\mathbf{1}$ & $1$ &  & $9$ \\ \hline
+  $\mathbf{2}$ &  & $6$ &  \\ \hline
+  $\mathbf{4}$ & $4$ &  &  \\ \hline
+  \end{tabular}
+  \end{center}
+  \item من بين قواسم $36$ ، ما هي التي تقسم $48$ ؟ استنتج \pgcd\,$(36\,;48)$.
+  \item أوجد \ppcm\,$(36\,;48)$.
+  \item لدى خبّاز $36$ قطعة «كرواسون» و $48$ قطعة حلوى. يريد وضعها كلها في أكبر عدد ممكن من العلب المتماثلة. كم علبة يستعمل ؟ وماذا تحتوي كل علبة ؟
+\end{enumerate}
+\axsol
+\begin{enumerate}[itemsep=14pt]
+  \item\leavevmode
+  \begin{prop}[التفكيك]
+  نقسم على $2$ ما أمكن، ثم على $3$ ، ثم على $5$ ... حتى نصل إلى $1$.
+  \end{prop}
+  \[36=2\times18=2\times2\times9=2\times2\times3\times3=\ib{$2^2\times3^2$}\]
+  \[48=2\times24=2\times2\times12=2\times2\times2\times6=2\times2\times2\times2\times3=\ib{$2^4\times3$}\]
+
+  \item الجدول المتمَّم :
+  \begin{center}
+  \begin{tabular}{|c|c|c|c|}
+  \hline
+  $\times$ & $\mathbf{1}$ & $\mathbf{3}$ & $\mathbf{9}$ \\ \hline
+  $\mathbf{1}$ & $1$ & $3$ & $9$ \\ \hline
+  $\mathbf{2}$ & $2$ & $6$ & $18$ \\ \hline
+  $\mathbf{4}$ & $4$ & $12$ & $36$ \\ \hline
+  \end{tabular}
+  \end{center}
+  قواسم $36$ هي أعداد الجدول :
+  \[1,\ 2,\ 3,\ 4,\ 6,\ 9,\ 12,\ 18,\ 36\]
+  عددها $3\times3=$\ib{$9$}.
+
+  \item نختبر كل قاسم : $48$ يقبل القسمة على $1,\ 2,\ 3,\ 4,\ 6,\ 12$ ، ولا يقبل القسمة على $9,\ 18,\ 36$ (مجموع أرقام $48$ هو $12$ ، لا يقبل القسمة على $9$).
+
+  أكبر قاسم مشترك هو $12$ :
+  \[\text{\pgcd}\,(36\,;48)=\ib{$12$}\]
+
+  \item مضاعفات $48$ : $48,\ 96,\ 144,\dots$ ؛ نبحث عن أوّلها يقبل القسمة على $36$ :
+  \[48=36\times1+12\qquad96=36\times2+24\qquad144=36\times4\]
+  \[\text{\ppcm}\,(36\,;48)=\ib{$144$}\]
+
+  \item كل العلب متماثلة وتُستعمل كل القطع : عدد العلب يقسم $36$ ويقسم $48$ ، وهو أكبر ما يمكن، فهو \pgcd\,$(36\,;48)=12$.
+  \[36\div12=3\qquad\qquad48\div12=4\]
+  يستعمل \ib{$12$ علبة} ، في كل علبة \ib{$3$ قطع كرواسون و $4$ قطع حلوى}.
+\end{enumerate}
+\end{corr}
+
+\end{document}

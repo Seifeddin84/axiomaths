@@ -1,0 +1,73 @@
+% uid: ""
+% school: "college"
+% level: "7eme"
+% chapter: "التناظر المحوري"
+% chapter_slug: "symetrie-axiale"
+% title: "محور تناظر مثلث متقايس الضلعين"
+% difficulty: "Difficile"
+% points: 4
+% tags: ["symetrie-axiale", "triangle-isocele", "bissectrice", "parallelisme"]
+% provenance: "own"
+% batch: "2026-12-04-revision-7eme"
+% Exercice d'un devoir de révision 7ème (statement + \axsol + solution). XeLaTeX + axiomath.sty.
+\documentclass[12pt,a4paper]{article}
+\usepackage[level=7b,color=0F766E]{axiomath}
+\newcommand{\cm}{\,\mathrm{cm}}
+\newcommand{\pgcd}{ق.م.أ}
+\newcommand{\ppcm}{م.م.أ}
+\axsetup{title={التناظر المحوري}, corrige}
+
+\begin{document}
+
+\begin{corr}[title={محور تناظر مثلث متقايس الضلعين}, stars=4, pts=4, source={Axiomaths}]
+$ABC$ مثلث متقايس الضلعين رأسه $A$ حيث $AB=AC=6\cm$ و $\widehat{BAC}=40^\circ$ ، و $(\Delta)$ منصف الزاوية $\widehat{BAC}$. نقبل أن \textbf{منصف زاوية هو محور تناظر لها}. $M$ نقطة من $[AB]$ حيث $AM=2\cm$ ، و $N$ مناظرتها بالنسبة إلى $(\Delta)$.
+\begin{center}
+\begin{tikzpicture}[scale=0.5]
+  \draw[thick] (0,5.638)--(-2.052,0)--(2.052,0)--cycle;
+  \draw (0,6.6) node[above] {$\Delta$}--(0,-0.9);
+  \draw[dashed] (-0.684,3.759)--(0.684,3.759);
+  \draw[dashed] (-0.684,3.759)--(2.052,0); \draw[dashed] (0.684,3.759)--(-2.052,0);
+  \fill (0,5.638) circle (2pt) node[above right] {$A$};
+  \fill (-2.052,0) circle (2pt) node[below left] {$B$};
+  \fill (2.052,0) circle (2pt) node[below right] {$C$};
+  \fill (-0.684,3.759) circle (2pt) node[left] {$M$};
+  \fill (0.684,3.759) circle (2pt) node[right] {$N$};
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}
+  \item بين أن $C$ مناظرة $B$ بالنسبة إلى $(\Delta)$. [ما هو مناظر نصف المستقيم $[AB)$ ؟]
+  \item بين أن $N$ تنتمي إلى $[AC]$ وأن $AN=2\cm$.
+  \item بين أن $(MN)\parallel(BC)$.
+  \item بين أن $MC=NB$ وأن $\widehat{BMC}=\widehat{CNB}$.
+\end{enumerate}
+\axsol
+\begin{prop}[ماذا يحفظ التناظر المحوري ؟]
+\ib{الأطوال} و \ib{قيس الزوايا} و \ib{الاستقامة} ؛ كل نقطة من المحور \ib{مناظرة نفسها} ؛ و $N$ مناظرة $M$ معناه \ib{$(\Delta)$ محور $[MN]$}.
+\end{prop}
+\begin{enumerate}[itemsep=14pt]
+  \item $A\in(\Delta)$ فمناظرتها $A$. منصف الزاوية $\widehat{BAC}$ محور تناظر لها، فمناظر نصف المستقيم $[AB)$ هو $[AC)$.
+
+  إذن مناظرة $B$ هي نقطة $B'$ من $[AC)$ حيث $AB'=AB=6\cm$ (حفظ الأطوال). والنقطة الوحيدة من $[AC)$ التي تبعد $6\cm$ عن $A$ هي $C$ ، إذن \ib{$B'=C$}.
+
+  \item $M\in[AB]$ ، ومناظر $[AB]$ هو $[AC]$ (السؤال 1)، إذن \ib{$N\in[AC]$}. و $[AN]$ مناظرة $[AM]$ :
+  \[AN=AM=\ib{$2\cm$}\]
+
+  \item $N$ مناظرة $M$ ، إذن $(\Delta)$ محور $[MN]$ ، ومنه $(MN)\perp(\Delta)$.
+
+  $C$ مناظرة $B$ (السؤال 1)، إذن $(\Delta)$ محور $[BC]$ ، ومنه $(BC)\perp(\Delta)$.
+  \begin{prop}[التعامد والتوازي]
+  \ib{مستقيمان عموديان على نفس المستقيم متوازيان}.
+  \end{prop}
+  إذن \ib{$(MN)\parallel(BC)$}.
+
+  \item التناظر يحوّل $M$ إلى $N$ و $C$ إلى $B$ و $B$ إلى $C$ :
+  \begin{itemize}
+    \item القطعة $[MC]$ مناظرتها $[NB]$ ، إذن \ib{$MC=NB$} ؛
+    \item الزاوية $\widehat{BMC}$ مناظرتها $\widehat{CNB}$ ، إذن \ib{$\widehat{BMC}=\widehat{CNB}$}.
+  \end{itemize}
+\end{enumerate}
+\textbf{الفكرة :} منصف زاوية الرأس هو محور تناظر المثلث المتقايس الضلعين : يكفي أن نعرف صورة كل نقطة لنحصل على كل المساواة.
+\quad \textbf{انتبه :} صورة $B$ ليست «$C$ من الرسم» : نبرر بنصف المستقيم $[AC)$ وبحفظ الطول $AB=AC$.
+\end{corr}
+
+\end{document}

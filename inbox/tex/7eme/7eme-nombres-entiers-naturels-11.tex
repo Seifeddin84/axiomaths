@@ -1,0 +1,48 @@
+% uid: ""
+% school: "college"
+% level: "7eme"
+% chapter: "الأعداد الصحيحة الطبيعية"
+% chapter_slug: "nombres-entiers-naturels"
+% title: "أسئلة متعددة الخيارات : القسمة والزوايا والتناظر (1)"
+% difficulty: "Facile"
+% points: 4
+% tags: ["qcm", "divisibilite", "pgcd-ppcm", "bissectrice", "symetrie-axiale"]
+% provenance: "own"
+% batch: "2026-12-04-revision-7eme"
+% Exercice d'un devoir de révision 7ème (statement + \axsol + solution). XeLaTeX + axiomath.sty.
+\documentclass[12pt,a4paper]{article}
+\usepackage[level=7b,color=0F766E]{axiomath}
+\newcommand{\cm}{\,\mathrm{cm}}
+\newcommand{\pgcd}{ق.م.أ}
+\newcommand{\ppcm}{م.م.أ}
+\axsetup{title={الأعداد الصحيحة الطبيعية}, corrige}
+
+\begin{document}
+
+\begin{corr}[title={أسئلة متعددة الخيارات}, stars=1, pts=4, source={Axiomaths}]
+لكل سؤال إجابة صحيحة واحدة أو أكثر. يُمنح نصف نقطة لكل سؤال عند اختيار جميع الإجابات الصحيحة دون غيرها. لا يُطلب أي تعليل.
+\begin{qcm}
+\qitem[BCD]{العدد $90$ يقبل القسمة على :}{$4$}{$6$}{$9$}{$15$}
+\qitem[A]{تفكيك العدد $84$ إلى جذاء عوامل أولية هو :}{$2^2\times3\times7$}{$4\times21$}{$2\times42$}{$2^2\times21$}
+\qitem[C]{عدد قواسم العدد $18$ هو :}{$3$}{$4$}{$6$}{$18$}
+\qitem[B]{\pgcd\,$(28\,;42)$ يساوي :}{$7$}{$14$}{$2$}{$84$}
+\qitem[A]{\ppcm\,$(8\,;12)$ يساوي :}{$24$}{$48$}{$96$}{$4$}
+\qitem[A]{$[Oz)$ منصف الزاوية $\widehat{xOy}$ حيث $\widehat{xOy}=130^\circ$. إذن $\widehat{xOz}$ يساوي :}{$65^\circ$}{$130^\circ$}{$50^\circ$}{$25^\circ$}
+\qitem[A]{$(D_1)$ و $(D_2)$ مستقيمان عموديان على نفس المستقيم $(\Delta)$. إذن :}{$(D_1)\parallel(D_2)$}{$(D_1)\perp(D_2)$}{$(D_1)$ و $(D_2)$ يتقاطعان في نقطة واحدة}{$(\Delta)\parallel(D_1)$}
+\qitem[B]{$(d)$ مستقيم يوازي المستقيم $\Delta$ ويختلف عنه. مناظر $(d)$ بالنسبة إلى $\Delta$ هو :}{$(d)$ نفسه}{مستقيم يوازي $\Delta$}{مستقيم عمودي على $\Delta$}{$\Delta$ نفسه}
+\end{qcm}
+\axsol
+\axanswerkey{1/BCD, 2/A, 3/C, 4/B, 5/A, 6/A, 7/A, 8/B}
+\begin{itemize}[itemsep=10pt]
+  \item س1 : $90$ رقم آحاده $0$ ومجموع أرقامه $9$ : يقبل القسمة على $2$ و $3$ و $5$ و $9$ ، فيقبل القسمة على $6=2\times3$ و $15=3\times5$. أمّا $90=4\times22+2$ فلا يقبل القسمة على $4$.
+  \item س2 : $84=2\times2\times3\times7=2^2\times3\times7$. الجذاءات الأخرى صحيحة لكن $4$ و $21$ و $42$ ليست أعدادا أولية.
+  \item س3 : قواسم $18$ هي $1,\ 2,\ 3,\ 6,\ 9,\ 18$ : عددها $6$.
+  \item س4 : قواسم $28$ : $1,2,4,7,14,28$ ؛ أكبرها يقسم $42$ هو $14$.
+  \item س5 : مضاعفات $12$ : $12,\ 24,\dots$ ؛ أصغرها يقبل القسمة على $8$ هو $24$.
+  \item س6 : المنصف يقسم الزاوية إلى زاويتين متقايستين : $130^\circ\div2=65^\circ$.
+  \item س7 : \ib{مستقيمان عموديان على نفس المستقيم متوازيان}.
+  \item س8 : التناظر المحوري يحافظ على البعد عن المحور : مناظر $(d)$ يوازي $\Delta$ على نفس البعد، من الجهة الأخرى.
+\end{itemize}
+\end{corr}
+
+\end{document}

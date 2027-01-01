@@ -1,0 +1,89 @@
+% uid: ""
+% school: "college"
+% level: "7eme"
+% chapter: "الزوايا"
+% chapter_slug: "angles"
+% title: "منصفا زاويتين متجاورتين متكاملتين"
+% difficulty: "Moyen"
+% points: 6
+% tags: ["angles-supplementaires", "bissectrice", "perpendicularite", "parallelisme"]
+% provenance: "own"
+% batch: "2026-12-04-revision-7eme"
+% Exercice d'un devoir de révision 7ème (statement + \axsol + solution). XeLaTeX + axiomath.sty.
+\documentclass[12pt,a4paper]{article}
+\usepackage[level=7b,color=0F766E]{axiomath}
+\newcommand{\cm}{\,\mathrm{cm}}
+\newcommand{\pgcd}{ق.م.أ}
+\newcommand{\ppcm}{م.م.أ}
+\axsetup{title={الزوايا}, corrige}
+
+\begin{document}
+
+\begin{corr}[title={منصفا زاويتين متجاورتين متكاملتين}, stars=3, pts=6, source={Axiomaths}]
+$\widehat{xOy}$ زاوية قيسها $70^\circ$ و $[Ox')$ نصف المستقيم المقابل لـ $[Ox)$. $[Oz)$ منصف الزاوية $\widehat{xOy}$ و $[Ow)$ منصف الزاوية $\widehat{yOx'}$.
+\begin{enumerate}
+  \item ارسم الشكل.
+  \item احسب $\widehat{xOz}$ و $\widehat{yOx'}$ و $\widehat{yOw}$ ، ثم بين أن $(Oz)\perp(Ow)$.
+  \item $A$ نقطة من $[Oz)$ حيث $OA=4\cm$ ، و $\Delta$ المستقيم المارّ من $A$ والعمودي على $(Oz)$. بين أن $\Delta\parallel(Ow)$.
+  \item $H$ و $K$ المسقطان العموديان للنقطة $A$ على $(Ox)$ وعلى $(Oy)$. بين أن $AH=AK$ دون قيس.
+  \item $(L)$ المستقيم العمودي على $(Ox)$ في النقطة $O$. بين أن $(L)\parallel(AH)$.
+\end{enumerate}
+\axsol
+\begin{enumerate}[itemsep=14pt]
+  \item نرسم $[Ox)$ و $[Ox')$ على نفس المستقيم، ثم $[Oy)$ بالمنقلة ($70^\circ$)، ثم المنصفين ($35^\circ$ و $55^\circ$ كما في السؤال 2) :
+  \begin{center}
+  \begin{tikzpicture}[scale=0.8]
+    \draw[thick] (-5,0) node[left] {$x'$}--(6,0) node[right] {$x$};
+    \draw[thick] (0,0)--(1.881,5.168) node[above] {$y$};
+    \draw[thick] (0,0)--(4.915,3.441) node[right] {$z$};
+    \draw[thick] (0,0)--(-3.441,4.915) node[above left] {$w$};
+    \draw[dashed] (0,-0.8)--(0,5.4) node[above] {$(L)$};
+    \draw[thick] (3.277,2.294)--(0.9,5.69) node[left] {$\Delta$};
+    \draw[thick] (3.277,2.294)--(5.1,-0.31);
+    \draw[dashed] (3.277,2.294)--(3.277,0);
+    \draw[dashed] (3.277,2.294)--(1.121,3.079);
+    \draw (3.027,0)--(3.027,0.25)--(3.277,0.25);
+    \draw (0.25,0)--(0.25,0.25)--(0,0.25);
+    \draw (3.072,2.151)--(3.215,1.946)--(3.420,2.090);
+    \draw (0.6,0) arc (0:35:0.6); \draw (0.75,0) arc (0:35:0.75);
+    \draw (35:0.6) arc (35:70:0.6); \draw (35:0.75) arc (35:70:0.75);
+    \fill (0,0) circle (2pt) node[below] {$O$};
+    \fill (3.277,2.294) circle (2pt) node[right=2pt] {$A$};
+    \fill (3.277,0) circle (2pt) node[below] {$H$};
+    \fill (1.121,3.079) circle (2pt) node[left] {$K$};
+  \end{tikzpicture}
+  \end{center}
+  ($(L)$ هو المستقيم المنقّط العمودي على $(Ox)$ في $O$.)
+
+  \item\leavevmode
+  \begin{prop}[تعريف منصف زاوية]
+  منصف زاوية يقسمها إلى \ib{زاويتين متقايستين} : قيس كل منهما نصف قيس الزاوية.
+  \end{prop}
+  \[\widehat{xOz}=\dfrac{70^\circ}{2}=\ib{$35^\circ$}\]
+  \begin{prop}[زاويتان متجاورتان متكاملتان]
+  $x$ و $O$ و $x'$ على استقامة واحدة ($O$ بين $x$ و $x'$) ، إذن \ib{$\widehat{xOy}+\widehat{yOx'}=180^\circ$}.
+  \end{prop}
+  \[\widehat{yOx'}=180^\circ-70^\circ=\ib{$110^\circ$}\qquad\qquad\widehat{yOw}=\dfrac{110^\circ}{2}=\ib{$55^\circ$}\]
+  $[Oy)$ يقع بين $[Oz)$ و $[Ow)$ ، فالزاويتان $\widehat{zOy}$ و $\widehat{yOw}$ متجاورتان :
+  \[\widehat{zOw}=\widehat{zOy}+\widehat{yOw}=35^\circ+55^\circ=90^\circ\]
+  الزاوية $\widehat{zOw}$ قائمة، إذن \ib{$(Oz)\perp(Ow)$}.
+
+  \item\leavevmode
+  \begin{prop}[التعامد والتوازي]
+  \ib{مستقيمان عموديان على نفس المستقيم متوازيان}.
+  \end{prop}
+  $\Delta\perp(Oz)$ (معطى) و $(Ow)\perp(Oz)$ (السؤال 2) ، إذن \ib{$\Delta\parallel(Ow)$}.
+
+  \item\leavevmode
+  \begin{prop}[منصف زاوية : خاصية]
+  كل نقطة من منصف زاوية \ib{متساوية البعد عن ضلعي الزاوية}.
+  \end{prop}
+  $A\in[Oz)$ و $[Oz)$ منصف $\widehat{xOy}$. بعد $A$ عن $(Ox)$ هو $AH$ وبعدها عن $(Oy)$ هو $AK$ ، إذن \ib{$AH=AK$}.
+
+  \item $(AH)\perp(Ox)$ لأن $H$ المسقط العمودي لـ $A$ على $(Ox)$ ، و $(L)\perp(Ox)$ (معطى). مستقيمان عموديان على نفس المستقيم $(Ox)$ ، إذن (نفس الخاصية) \ib{$(L)\parallel(AH)$}.
+\end{enumerate}
+\textbf{الفكرة :} منصفا زاويتين متجاورتين متكاملتين متعامدان دائما : $\dfrac{a}{2}+\dfrac{180^\circ-a}{2}=90^\circ$ ، ومنه تأتي كل التوازيات.
+\quad \textbf{انتبه :} لا نستنتج التعامد بالقيس على الرسم : نحسب $\widehat{zOw}$.
+\end{corr}
+
+\end{document}

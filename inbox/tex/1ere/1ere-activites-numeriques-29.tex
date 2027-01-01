@@ -1,0 +1,81 @@
+% uid: ""
+% school: "lycee"
+% level: "1ere"
+% chapter: "Activités Numériques"
+% title: "Synthèse : PGCD de 2n+3 et n+7"
+% difficulty: "Moyen"
+% points: 5
+% tags: ["pgcd", "ppcm", "divisibilite", "premiers-entre-eux", "pilote"]
+% provenance: "own"
+% batch: "2026-12-04-revision-1ere-pilote"
+% audience: "pilote"
+% Exercice d'un devoir de révision 1ère lycée pilote (corrigé détaillé, thème régulier). XeLaTeX + axiomath.sty.
+\documentclass[12pt,a4paper]{article}
+\usepackage[level=1,color=2563EB]{axiomath}
+\axsetup{title={Activités numériques}, corrige}
+
+\begin{document}
+
+\begin{corr}[title={Synthèse : PGCD de 2n+3 et n+7}, stars=3, pts=5, source={Axiomaths}]
+Soit $n$ un entier naturel. On pose $a=2n+3$ et $b=n+7$, et l'on note $d=\mathrm{PGCD}(a,b)$.
+\begin{enumerate}
+  \item Calculer $2b-a$. En déduire que $d=1$ ou $d=11$.
+  \item Démontrer que $d=11$ si et seulement si $n$ s'écrit $n=11k+4$, avec $k$ entier naturel.
+  \item Calculer $d$ et $\mathrm{PPCM}(a,b)$ pour $n=15$.
+  \item Déterminer les entiers $n<50$ pour lesquels $d=11$.
+  \item Dans cette question, $n=11k+4$.
+  \begin{enumerate}
+    \item Démontrer que $a=11(2k+1)$ et $b=11(k+1)$.
+    \item Démontrer que $2k+1$ et $k+1$ sont premiers entre eux.
+    \item En déduire que $\mathrm{PPCM}(a,b)=11(2k+1)(k+1)$, et retrouver le résultat de 3).
+  \end{enumerate}
+\end{enumerate}
+\axsol
+\begin{enumerate}[itemsep=14pt]
+  \item
+  \[2b-a=2(n+7)-(2n+3)=2n+14-2n-3=\ib{$11$}\]
+  \begin{prop}[Diviseur commun]
+  Si $d$ divise $a$ et $b$, alors \ib{$d$ divise $\alpha a+\beta b$} pour tous entiers relatifs $\alpha$, $\beta$.
+  \end{prop}
+  $d$ divise $a$ et $b$, donc $d$ divise $2b-a=11$.
+
+  $11$ est premier : ses seuls diviseurs sont $1$ et $11$. Donc \ib{$d=1$ ou $d=11$}.
+
+  \item \textbf{Sens direct.} Si $d=11$, alors $11$ divise $b=n+7$. Il existe donc un entier $q$ tel que $n+7=11q$, avec $q\geq1$ (car $n+7\geq7$). Alors :
+  \[n=11q-7=11(q-1)+4\]
+  On pose $k=q-1\geq0$ : $n=11k+4$.
+
+  \textbf{Réciproque.} Si $n=11k+4$ :
+  \[b=11k+4+7=11(k+1)\qquad a=2(11k+4)+3=22k+11=11(2k+1)\]
+  $11$ divise $a$ et $b$, donc $d\geq11$. Avec 1), $d=11$.
+
+  Conclusion : \ib{$d=11\iff n=11k+4$, $k\in\N$}.
+
+  \item\leavevmode
+  \begin{prop}[PGCD et PPCM]
+  Pour deux entiers naturels non nuls $a$ et $b$ : \ib{$\mathrm{PGCD}(a,b)\times\mathrm{PPCM}(a,b)=a\times b$}.
+  \end{prop}
+  Pour $n=15$ : $a=33$, $b=22$. Or $15=11\times1+4$, donc $d=$\ib{$11$} (contrôle : $33=3\times11$, $22=2\times11$).
+  \[\mathrm{PPCM}(a,b)=\dfrac{33\times22}{11}=\ib{$66$}\]
+
+  \item On cherche $n=11k+4<50$, soit $11k<46$, donc $k\in\{0,1,2,3,4\}$ :
+  \[\ib{$n\in\{4\,;\,15\,;\,26\,;\,37\,;\,48\}$}\]
+
+  \item
+  \begin{enumerate}[itemsep=10pt]
+    \item Calcul fait dans la réciproque de 2) : \ib{$a=11(2k+1)$} et \ib{$b=11(k+1)$}.
+
+    \item Soit $\delta$ un diviseur commun de $2k+1$ et $k+1$. Il divise :
+    \[2(k+1)-(2k+1)=1\]
+    Donc $\delta=1$ : \ib{$2k+1$ et $k+1$ sont premiers entre eux}.
+
+    \item Avec $d=11$ et la propriété du 3) :
+    \[\mathrm{PPCM}(a,b)=\dfrac{a\times b}{11}=\dfrac{11(2k+1)\times11(k+1)}{11}=\ib{$11(2k+1)(k+1)$}\]
+    Pour $n=15$, $k=1$ : $11\times3\times2=66$, c'est le résultat de 3).
+  \end{enumerate}
+\end{enumerate}
+\textbf{Idée :} une combinaison bien choisie, $2b-a$, élimine $n$ et laisse une constante : le PGCD ne peut diviser que $11$.
+\quad \textbf{Piège :} conclure $d=11$ dès que $11$ divise $a$ : il faut que $11$ divise $a$ \emph{et} $b$ ; la condition sur $b$ suffit, car alors $a=2b-11$.
+\end{corr}
+
+\end{document}

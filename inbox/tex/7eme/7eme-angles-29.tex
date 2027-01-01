@@ -1,0 +1,73 @@
+% uid: ""
+% school: "college"
+% level: "7eme"
+% chapter: "الزوايا"
+% chapter_slug: "angles"
+% title: "زوايا متقابلة بالرأس ومنصفان"
+% difficulty: "Facile"
+% points: 6
+% tags: ["angles-opposes-par-le-sommet", "bissectrice", "perpendicularite"]
+% provenance: "own"
+% batch: "2026-12-04-revision-7eme-facile-2"
+% Exercice d'un devoir de révision 7ème (statement + \axsol + solution). XeLaTeX + axiomath.sty. Devoir facile (élèves faibles).
+\documentclass[12pt,a4paper]{article}
+\usepackage[level=7b,color=0F766E]{axiomath}
+\newcommand{\cm}{\,\mathrm{cm}}
+\newcommand{\pgcd}{ق.م.أ}
+\newcommand{\ppcm}{م.م.أ}
+\axsetup{title={الزوايا}, corrige}
+
+\begin{document}
+
+\begin{corr}[title={زوايا متقابلة بالرأس ومنصفان}, stars=2, pts=6, source={Axiomaths}]
+المستقيمان $(xx')$ و $(yy')$ يتقاطعان في $O$ و $\widehat{xOy}=60^\circ$. $[Oz)$ نصف مستقيم بين $[Ox)$ و $[Oy)$ حيث $\widehat{xOz}=30^\circ$ ، و $[Ot)$ نصف مستقيم بين $[Oy)$ و $[Ox')$ حيث $\widehat{yOt}=60^\circ$.
+\begin{center}
+\begin{tikzpicture}[scale=0.7]
+  \draw[thick] (-5,0) node[left] {$x'$}--(5,0) node[right] {$x$};
+  \draw[thick] (-2.5,-4.33) node[below left] {$y'$}--(2.5,4.33) node[above right] {$y$};
+  \draw (0,0)--(4.33,2.5) node[right] {$z$};
+  \draw (0,0)--(-2.5,4.33) node[above left] {$t$};
+  \draw (1,0) arc (0:30:1); \node at (15:1.5) {\small $30^\circ$};
+  \fill (0,0) circle (2pt) node[below right] {$O$};
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}
+  \item احسب $\widehat{x'Oy'}$.
+  \item احسب $\widehat{yOx'}$.
+  \item احسب $\widehat{zOy}$ ، ثم بين أن $[Oz)$ منصف الزاوية $\widehat{xOy}$.
+  \item احسب $\widehat{tOx'}$ ، ثم بين أن $[Ot)$ منصف الزاوية $\widehat{yOx'}$.
+  \item احسب $\widehat{zOt}$ ، ثم استنتج أن $(Oz)\perp(Ot)$.
+\end{enumerate}
+\axsol
+\begin{enumerate}[itemsep=14pt]
+  \item\leavevmode
+  \begin{prop}[زاويتان متقابلتان بالرأس]
+  زاويتان متقابلتان بالرأس \ib{متقايستان}.
+  \end{prop}
+  $\widehat{x'Oy'}$ و $\widehat{xOy}$ متقابلتان بالرأس : $\widehat{x'Oy'}=$\ib{$60^\circ$}.
+
+  \item\leavevmode
+  \begin{prop}[زاويتان متكاملتان]
+  $x$ و $O$ و $x'$ على استقامة واحدة : \ib{$\widehat{xOy}+\widehat{yOx'}=180^\circ$}.
+  \end{prop}
+  \[\widehat{yOx'}=180^\circ-60^\circ=\ib{$120^\circ$}\]
+
+  \item $[Oz)$ بين $[Ox)$ و $[Oy)$ :
+  \[\widehat{zOy}=\widehat{xOy}-\widehat{xOz}=60^\circ-30^\circ=\ib{$30^\circ$}\]
+  \begin{prop}[منصف زاوية]
+  نصف المستقيم الذي يقسم الزاوية إلى \ib{زاويتين متقايستين} هو منصفها.
+  \end{prop}
+  $\widehat{xOz}=\widehat{zOy}=30^\circ$ ، إذن \ib{$[Oz)$ منصف $\widehat{xOy}$}.
+
+  \item
+  \[\widehat{tOx'}=\widehat{yOx'}-\widehat{yOt}=120^\circ-60^\circ=\ib{$60^\circ$}\]
+  $\widehat{yOt}=\widehat{tOx'}=60^\circ$ ، إذن \ib{$[Ot)$ منصف $\widehat{yOx'}$}.
+
+  \item $[Oy)$ بين $[Oz)$ و $[Ot)$ :
+  \[\widehat{zOt}=\widehat{zOy}+\widehat{yOt}=30^\circ+60^\circ=\ib{$90^\circ$}\]
+  الزاوية قائمة، إذن \ib{$(Oz)\perp(Ot)$}.
+\end{enumerate}
+\textbf{الفكرة :} نحسب كل زاوية بالجمع أو بالطرح، ثم نقارن : زاويتان متساويتان ← منصف ؛ $90^\circ$ ← تعامد. \quad \textbf{انتبه :} لا نقيس على الرسم، نحسب.
+\end{corr}
+
+\end{document}

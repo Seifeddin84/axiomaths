@@ -1,0 +1,81 @@
+% uid: ""
+% school: "college"
+% level: "7eme"
+% chapter: "التناظر المحوري"
+% chapter_slug: "symetrie-axiale"
+% title: "التناظر بالنسبة إلى منصف زاوية"
+% difficulty: "Difficile"
+% points: 4
+% tags: ["symetrie-axiale", "bissectrice", "parallelisme", "alignement"]
+% provenance: "own"
+% batch: "2026-12-04-revision-7eme"
+% Exercice d'un devoir de révision 7ème (statement + \axsol + solution). XeLaTeX + axiomath.sty.
+\documentclass[12pt,a4paper]{article}
+\usepackage[level=7b,color=0F766E]{axiomath}
+\newcommand{\cm}{\,\mathrm{cm}}
+\newcommand{\pgcd}{ق.م.أ}
+\newcommand{\ppcm}{م.م.أ}
+\axsetup{title={التناظر المحوري}, corrige}
+
+\begin{document}
+
+\begin{corr}[title={التناظر بالنسبة إلى منصف زاوية}, stars=4, pts=4, source={Axiomaths}]
+$\widehat{xOy}$ زاوية قيسها $50^\circ$ و $[Oz)$ منصفها. نقبل أن \textbf{منصف زاوية هو محور تناظر لها}. $A$ و $B$ نقطتان من $[Ox)$ حيث $OA=3\cm$ و $OB=7\cm$ ، و $A'$ و $B'$ مناظرتاهما بالنسبة إلى $(Oz)$. المستقيمان $(AB')$ و $(A'B)$ يتقاطعان في $P$.
+\begin{center}
+\begin{tikzpicture}[scale=0.6]
+  \draw[thick] (0,0)--(8.3,0) node[right] {$x$};
+  \draw[thick] (0,0)--(5.335,6.358) node[above] {$y$};
+  \draw[thick] (0,0)--(8.6,4.01) node[right] {$z$};
+  \draw (3,0)--(4.4995,5.3623);
+  \draw (1.9284,2.2981)--(7,0);
+  \draw[dashed] (3,0)--(1.9284,2.2981);
+  \draw[dashed] (7,0)--(4.4995,5.3623);
+  \fill (0,0) circle (2pt) node[below left] {$O$};
+  \fill (3,0) circle (2pt) node[below] {$A$};
+  \fill (7,0) circle (2pt) node[below] {$B$};
+  \fill (1.9284,2.2981) circle (2pt) node[above left] {$A'$};
+  \fill (4.4995,5.3623) circle (2pt) node[above left] {$B'$};
+  \fill (3.4499,1.6087) circle (2pt) node[above=2pt] {$P$};
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}
+  \item بين أن $A'$ و $B'$ تنتميان إلى $[Oy)$ ، ثم احسب $OA'$ و $OB'$ و $A'B'$.
+  \item بين أن $(AA')\parallel(BB')$.
+  \item بين أن $P$ تنتمي إلى $(Oz)$. [ما هي مناظرة المستقيم $(AB')$ بالنسبة إلى $(Oz)$ ؟]
+  \item بين أن $PA=PA'$ و $PB=PB'$ ، ثم أن $AB'=A'B$.
+\end{enumerate}
+\axsol
+\begin{prop}[ماذا يحفظ التناظر المحوري ؟]
+\ib{الأطوال} ، \ib{قيس الزوايا} ، \ib{الاستقامة} ؛ وكل نقطة من المحور \ib{مناظرة نفسها}. و $A'$ مناظرة $A$ معناه : \ib{المحور هو محور القطعة $[AA']$}.
+\end{prop}
+\begin{enumerate}[itemsep=14pt]
+  \item $O\in(Oz)$ فمناظرتها $O$. منصف الزاوية محور تناظر لها، فمناظر نصف المستقيم $[Ox)$ بالنسبة إلى $(Oz)$ هو \ib{$[Oy)$}. و $A\in[Ox)$ و $B\in[Ox)$ ، إذن \ib{$A'\in[Oy)$ و $B'\in[Oy)$}.
+
+  التناظر يحافظ على الأطوال : $[OA']$ مناظرة $[OA]$ و $[OB']$ مناظرة $[OB]$ و $[A'B']$ مناظرة $[AB]$.
+  \[OA'=OA=\ib{$3\cm$}\qquad OB'=OB=\ib{$7\cm$}\qquad A'B'=AB=7-3=\ib{$4\cm$}\]
+
+  \item $A'$ مناظرة $A$ بالنسبة إلى $(Oz)$ ، إذن $(Oz)$ هو محور $[AA']$ ، ومنه $(AA')\perp(Oz)$. وبنفس الطريقة $(BB')\perp(Oz)$.
+  \begin{prop}[التعامد والتوازي]
+  \ib{مستقيمان عموديان على نفس المستقيم متوازيان}.
+  \end{prop}
+  إذن \ib{$(AA')\parallel(BB')$}.
+
+  \item التناظر يحوّل $A$ إلى $A'$ و $B'$ إلى $B$ (لأن $B$ مناظرة $B'$) ، ويحافظ على الاستقامة :
+  \begin{itemize}
+    \item مناظر المستقيم $(AB')$ هو \ib{المستقيم $(A'B)$} ؛
+    \item ومناظر المستقيم $(A'B)$ هو المستقيم $(AB')$.
+  \end{itemize}
+  لتكن $P'$ مناظرة $P$. بما أن $P\in(AB')$ فإن $P'\in(A'B)$ ، وبما أن $P\in(A'B)$ فإن $P'\in(AB')$.
+
+  إذن $P'$ هي أيضا نقطة تقاطع $(AB')$ و $(A'B)$ ، أي $P'=P$. النقطة $P$ مناظرة نفسها، والنقاط الوحيدة التي هي مناظرة نفسها هي نقاط المحور :
+  \[\ib{$P\in(Oz)$}\]
+
+  \item $P$ على المحور فمناظرتها $P$ ، و $A'$ مناظرة $A$ : القطعة $[PA']$ مناظرة $[PA]$ ، إذن \ib{$PA=PA'$}. وبنفس الطريقة $[PB']$ مناظرة $[PB]$ ، إذن \ib{$PB=PB'$}.
+
+  وأخيرا $[A'B]$ مناظرة $[AB']$ (لأن $A\mapsto A'$ و $B'\mapsto B$) ، إذن \ib{$AB'=A'B$}.
+\end{enumerate}
+\textbf{الفكرة :} الشكل كله متناظر بالنسبة إلى $(Oz)$ : المستقيمان $(AB')$ و $(A'B)$ متناظران، فنقطة تقاطعهما «لا تتحرك» بالتناظر، فهي على المحور.
+\quad \textbf{انتبه :} لا نكتفي بالرسم لإثبات أن $P$ على المنصف : القيس يعطي تقريبا فقط.
+\end{corr}
+
+\end{document}

@@ -1,0 +1,68 @@
+% uid: ""
+% school: "college"
+% level: "7eme"
+% chapter: "التناظر المحوري"
+% chapter_slug: "symetrie-axiale"
+% title: "مستقيمان عموديان على المحور"
+% difficulty: "Facile"
+% points: 5
+% tags: ["symetrie-axiale", "perpendicularite", "parallelisme", "longueurs"]
+% provenance: "own"
+% batch: "2026-12-04-revision-7eme-facile-2"
+% Exercice d'un devoir de révision 7ème (statement + \axsol + solution). XeLaTeX + axiomath.sty. Devoir facile (élèves faibles).
+\documentclass[12pt,a4paper]{article}
+\usepackage[level=7b,color=0F766E]{axiomath}
+\newcommand{\cm}{\,\mathrm{cm}}
+\newcommand{\pgcd}{ق.م.أ}
+\newcommand{\ppcm}{م.م.أ}
+\axsetup{title={التناظر المحوري}, corrige}
+
+\begin{document}
+
+\begin{corr}[title={مستقيمان عموديان على المحور}, stars=2, pts=5, source={Axiomaths}]
+$\Delta$ مستقيم، و $A$ و $B$ نقطتان لا تنتميان إليه. $(d)$ المستقيم المارّ من $A$ والعمودي على $\Delta$ في $H$ ، و $(d')$ المستقيم المارّ من $B$ والعمودي على $\Delta$. $AH=2\cm$ و $A'$ مناظرة $A$ بالنسبة إلى $\Delta$. $C$ نقطة من $\Delta$ حيث $CA=3\cm$.
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+  \draw[thick] (-1,0)--(8,0) node[right] {$\Delta$};
+  \draw (2,-2.8)--(2,3) node[above] {$(d)$};
+  \draw (6,-1)--(6,3) node[above] {$(d')$};
+  \draw (2,0.25)--(2.25,0.25)--(2.25,0);
+  \draw[densely dashed] (4.236,0)--(2,2); \draw[densely dashed] (4.236,0)--(2,-2);
+  \fill (2,2) circle (2pt) node[left] {$A$};
+  \fill (2,0) circle (2pt) node[below left] {$H$};
+  \fill (2,-2) circle (2pt) node[left] {$A'$};
+  \fill (6,1.5) circle (2pt) node[right] {$B$};
+  \fill (4.236,0) circle (2pt) node[below] {$C$};
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}
+  \item بين أن $(d)\parallel(d')$.
+  \item بين أن $A'$ تنتمي إلى $(d)$ ، ثم احسب $HA'$ و $AA'$.
+  \item احسب $CA'$.
+  \item ما هو مناظر المستقيم $(d)$ بالنسبة إلى $\Delta$ ؟ علّل.
+\end{enumerate}
+\axsol
+\begin{enumerate}[itemsep=14pt]
+  \item\leavevmode
+  \begin{prop}[التعامد والتوازي]
+  \ib{مستقيمان عموديان على نفس المستقيم متوازيان}.
+  \end{prop}
+  $(d)\perp\Delta$ و $(d')\perp\Delta$ ، إذن \ib{$(d)\parallel(d')$}.
+
+  \item\leavevmode
+  \begin{prop}[مناظرة نقطة]
+  $A'$ مناظرة $A$ بالنسبة إلى $\Delta$ معناه : \ib{$\Delta$ عمودي على $[AA']$ في منتصفها}.
+  \end{prop}
+  $(AA')\perp\Delta$ ، ومن $A$ يمرّ مستقيم واحد عمودي على $\Delta$ هو $(d)$ ، إذن \ib{$A'\in(d)$} ، و $H$ منتصف $[AA']$ :
+  \[HA'=HA=\ib{$2\cm$}\qquad\qquad AA'=2+2=\ib{$4\cm$}\]
+
+  \item $C\in\Delta$ فمناظرتها $C$ نفسها، و $A'$ مناظرة $A$ : القطعة $[CA']$ مناظرة $[CA]$. التناظر يحفظ الأطوال :
+  \[CA'=CA=\ib{$3\cm$}\]
+
+  \item $H\in\Delta$ فمناظرتها $H$ ، و $A$ مناظرتها $A'$. مناظر المستقيم $(AH)$ هو المستقيم $(A'H)$. لكن $A'$ و $H$ تنتميان إلى $(d)$ ، إذن $(A'H)=(d)$ :
+  \[\ib{مناظر $(d)$ هو $(d)$ نفسه}\]
+\end{enumerate}
+\textbf{الفكرة :} مستقيم عمودي على المحور هو مناظر نفسه. \quad \textbf{انتبه :} $A'$ تبعد عن $\Delta$ بقدر $A$ ($2\cm$)، و $AA'$ هو ضعف هذا البعد.
+\end{corr}
+
+\end{document}

@@ -1,0 +1,73 @@
+% uid: ""
+% school: "college"
+% level: "7eme"
+% chapter: "التناظر المحوري"
+% chapter_slug: "symetrie-axiale"
+% title: "مناظرة قطعة موازية للمحور"
+% difficulty: "Facile"
+% points: 5
+% tags: ["symetrie-axiale", "quadrillage", "parallelisme", "perpendicularite"]
+% provenance: "own"
+% batch: "2026-12-04-revision-7eme-facile-3"
+% Exercice d'un devoir de révision 7ème (statement + \axsol + solution). XeLaTeX + axiomath.sty. Devoir facile (élèves faibles).
+\documentclass[12pt,a4paper]{article}
+\usepackage[level=7b,color=0F766E]{axiomath}
+\newcommand{\cm}{\,\mathrm{cm}}
+\newcommand{\pgcd}{ق.م.أ}
+\newcommand{\ppcm}{م.م.أ}
+\axsetup{title={التناظر المحوري}, corrige}
+
+\begin{document}
+
+\begin{corr}[title={مناظرة قطعة موازية للمحور}, stars=2, pts=5, source={Axiomaths}]
+في الشبكة، ضلع المربع الصغير $1\cm$. $\Delta$ مستقيم و $[AB]$ قطعة.
+\begin{center}
+\begin{tikzpicture}[scale=0.55]
+  \draw[gray!45,very thin] (0,0) grid (9,6);
+  \draw[very thick] (-0.4,3)--(9.4,3) node[right] {$\Delta$};
+  \draw[thick] (2,5)--(7,5);
+  \fill (2,5) circle (2.5pt) node[above] {$A$};
+  \fill (7,5) circle (2.5pt) node[above] {$B$};
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}
+  \item ابنِ $A'$ و $B'$ مناظرتي $A$ و $B$ بالنسبة إلى $\Delta$.
+  \item احسب $AB$ ثم استنتج $A'B'$.
+  \item بين أن $(AB)\parallel(A'B')$.
+  \item بين أن $(AA')\perp(AB)$.
+\end{enumerate}
+\axsol
+\begin{enumerate}[itemsep=14pt]
+  \item $A$ و $B$ تبعدان مربعين عن $\Delta$ ، فنعدّ مربعين من الجهة الأخرى على نفس العمود :
+  \begin{center}
+  \begin{tikzpicture}[scale=0.55]
+    \draw[gray!45,very thin] (0,0) grid (9,6);
+    \draw[very thick] (-0.4,3)--(9.4,3) node[right] {$\Delta$};
+    \draw[thick] (2,5)--(7,5); \draw[thick,densely dashed] (2,1)--(7,1);
+    \draw[thin] (2,5)--(2,1); \draw[thin] (7,5)--(7,1);
+    \fill (2,5) circle (2.5pt) node[above] {$A$};
+    \fill (7,5) circle (2.5pt) node[above] {$B$};
+    \fill (2,1) circle (2.5pt) node[below] {$A'$};
+    \fill (7,1) circle (2.5pt) node[below] {$B'$};
+  \end{tikzpicture}
+  \end{center}
+
+  \item $AB=5\cm$ (عدد المربعات). التناظر المحوري يحفظ الأطوال :
+  \[A'B'=AB=\ib{$5\cm$}\]
+
+  \item\leavevmode
+  \begin{prop}[التوازي]
+  \ib{مستقيمان موازيان لنفس المستقيم متوازيان}.
+  \end{prop}
+  على الشبكة $(AB)$ أفقي فهو يوازي $\Delta$ ، و $(A'B')$ أفقي فهو يوازي $\Delta$. إذن \ib{$(AB)\parallel(A'B')$}.
+
+  \item $A'$ مناظرة $A$ ، إذن $(AA')\perp\Delta$.
+  \begin{prop}[التوازي والتعامد]
+  إذا كان مستقيمان متوازيين فإن \ib{كل مستقيم عمودي على أحدهما عمودي على الآخر}.
+  \end{prop}
+  $(AB)\parallel\Delta$ و $(AA')\perp\Delta$ ، إذن \ib{$(AA')\perp(AB)$}.
+\end{enumerate}
+\textbf{الفكرة :} مناظرة قطعة موازية للمحور هي قطعة موازية للمحور ولها نفس الطول. \quad \textbf{انتبه :} المسافة إلى المحور تُعدّ عموديا على المحور (على نفس العمود هنا).
+\end{corr}
+
+\end{document}

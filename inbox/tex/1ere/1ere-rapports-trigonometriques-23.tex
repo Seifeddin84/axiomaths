@@ -1,0 +1,67 @@
+% uid: ""
+% school: "lycee"
+% level: "1ere"
+% chapter: "Rapports Trigonométriques d'un Angle Aigu et Relations Métriques dans un Triangle Rectangle"
+% title: "Synthèse : sin⁴x+cos⁴x, sin⁶x+cos⁶x et sin x+cos x = 7/5"
+% difficulty: "Moyen"
+% tags: ["trigonometrie", "formules", "angle-aigu", "pilote"]
+% provenance: "own"
+% batch: "2026-12-04-revision-1ere-pilote"
+% audience: "pilote"
+% Exercice d'un devoir de révision 1ère lycée pilote (corrigé détaillé, thème régulier). XeLaTeX + axiomath.sty.
+\documentclass[12pt,a4paper]{article}
+\usepackage[level=1,color=2563EB]{axiomath}
+\axsetup{title={Rapports trigonométriques d'un angle aigu et Relations métriques dans un triangle rectangle}, corrige}
+
+\begin{document}
+
+\begin{corr}[title={Synthèse : formules trigonométriques}, stars=3, pts=4.5, source={Axiomaths}]
+Dans ce problème, $x$ désigne un angle aigu.
+\begin{enumerate}
+  \item Démontrer que $\sin^4x+\cos^4x=1-2\sin^2x\cos^2x$ et $\sin^6x+\cos^6x=1-3\sin^2x\cos^2x$. (On pourra utiliser $u^3+v^3=(u+v)^3-3uv(u+v)$.)
+  \item En déduire que le nombre $2(\sin^6x+\cos^6x)-3(\sin^4x+\cos^4x)$ ne dépend pas de $x$.
+  \item Démontrer que $1+\tan^2x=\dfrac{1}{\cos^2x}$ et que $\tan x+\dfrac{1}{\tan x}=\dfrac{1}{\sin x\cos x}$.
+  \item On sait que $\sin x+\cos x=\dfrac75$ et que $x<45^\circ$. Calculer $\sin x\cos x$, $\tan x+\dfrac{1}{\tan x}$ et $\sin^4x+\cos^4x$, puis $\sin x$, $\cos x$ et $\tan x$.
+\end{enumerate}
+\axsol
+\begin{prop}[Relations fondamentales]
+Pour tout angle aigu $x$ : \ib{$\sin^2x+\cos^2x=1$} \quad et \quad \ib{$\tan x=\dfrac{\sin x}{\cos x}$}.
+\end{prop}
+\begin{enumerate}[itemsep=14pt]
+  \item On pose $u=\sin^2x$, $v=\cos^2x$ et $p=uv=\sin^2x\cos^2x$. On a $u+v=1$.
+
+  \textbf{Puissance 4.} $u^2+v^2=(u+v)^2-2uv$ :
+  \[\sin^4x+\cos^4x=1^2-2p=\ib{$1-2\sin^2x\cos^2x$}\]
+  \textbf{Puissance 6.} Avec la formule donnée :
+  \[\sin^6x+\cos^6x=u^3+v^3=(u+v)^3-3uv(u+v)=1-3p=\ib{$1-3\sin^2x\cos^2x$}\]
+
+  \item On remplace :
+  \[2(\sin^6x+\cos^6x)-3(\sin^4x+\cos^4x)=2(1-3p)-3(1-2p)=2-6p-3+6p=\ib{$-1$}\]
+  Le nombre vaut toujours $-1$ : il ne dépend pas de $x$.
+
+  \item
+  \[1+\tan^2x=1+\dfrac{\sin^2x}{\cos^2x}=\dfrac{\cos^2x+\sin^2x}{\cos^2x}=\ib{$\dfrac{1}{\cos^2x}$}\]
+  \[\tan x+\dfrac{1}{\tan x}=\dfrac{\sin x}{\cos x}+\dfrac{\cos x}{\sin x}=\dfrac{\sin^2x+\cos^2x}{\sin x\cos x}=\ib{$\dfrac{1}{\sin x\cos x}$}\]
+
+  \item\leavevmode
+  \begin{prop}[Carré d'une somme]
+  $(\sin x+\cos x)^2=\sin^2x+\cos^2x+2\sin x\cos x$, donc \ib{$(\sin x+\cos x)^2=1+2\sin x\cos x$}.
+  \end{prop}
+  \[\dfrac{49}{25}=1+2\sin x\cos x\qquad\text{donc}\qquad\sin x\cos x=\dfrac12\times\dfrac{24}{25}=\ib{$\dfrac{12}{25}$}\]
+  Avec 3) :
+  \[\tan x+\dfrac{1}{\tan x}=\dfrac{1}{\sin x\cos x}=\ib{$\dfrac{25}{12}$}\]
+  Avec 1) :
+  \[\sin^4x+\cos^4x=1-2\Big(\dfrac{12}{25}\Big)^2=1-\dfrac{288}{625}=\ib{$\dfrac{337}{625}$}\]
+  \textbf{Différence.} $(\sin x-\cos x)^2=1-2\sin x\cos x=1-\dfrac{24}{25}=\dfrac{1}{25}$.
+
+  Pour $x<45^\circ$ : $\sin x<\sin45^\circ=\dfrac{\sqrt2}2=\cos45^\circ<\cos x$ (le sinus croît, le cosinus décroît). Donc $\sin x-\cos x<0$ :
+  \[\sin x-\cos x=-\dfrac15\]
+  On résout le système :
+  \[\left\{\begin{aligned}\sin x+\cos x&=\dfrac75\\ \sin x-\cos x&=-\dfrac15\end{aligned}\right.\qquad\text{donc}\qquad\ib{$\sin x=\dfrac35$}\qquad\ib{$\cos x=\dfrac45$}\qquad\ib{$\tan x=\dfrac34$}\]
+  Contrôle : $\dfrac34+\dfrac43=\dfrac{25}{12}$.
+\end{enumerate}
+\textbf{Idée :} la somme et la différence de $\sin x$ et $\cos x$ se calculent par leurs carrés, qui ne dépendent que du produit $\sin x\cos x$.
+\quad \textbf{Piège :} prendre $\sin x-\cos x=+\dfrac15$ sans réfléchir : on trouverait $\sin x=\dfrac45$, ce qui correspond à $x>45^\circ$.
+\end{corr}
+
+\end{document}

@@ -1,0 +1,92 @@
+% uid: ""
+% school: "lycee"
+% level: "1ere"
+% chapter: "Rapports Trigonométriques d'un Angle Aigu et Relations Métriques dans un Triangle Rectangle"
+% title: "Synthèse : projections dans un triangle rectangle"
+% difficulty: "Difficile"
+% tags: ["relations-metriques", "thales", "angles-inscrits", "cercle", "pilote"]
+% provenance: "own"
+% batch: "2026-12-04-revision-1ere-pilote"
+% audience: "pilote"
+% Exercice d'un devoir de révision 1ère lycée pilote (corrigé détaillé, thème régulier). XeLaTeX + axiomath.sty.
+\documentclass[12pt,a4paper]{article}
+\usepackage[level=1,color=2563EB]{axiomath}
+\axsetup{title={Rapports trigonométriques d'un angle aigu et Relations métriques dans un triangle rectangle}, corrige}
+
+\begin{document}
+
+\begin{corr}[title={Synthèse : projections dans un triangle rectangle}, stars=4, pts=5.5, source={Axiomaths}]
+Soit $ABC$ un triangle rectangle en $A$ tel que $AB=15$ et $AC=20$, $\Gamma$ son cercle circonscrit, de centre $O$, et $H$ le pied de la hauteur issue de $A$. On note $P$ et $Q$ les projetés orthogonaux de $H$ sur $(AB)$ et $(AC)$, et $K$ le point d'intersection des droites $(PQ)$ et $(AO)$.
+\begin{center}
+\begin{tikzpicture}[scale=0.21, font=\small, line width=0.5pt]
+  \coordinate (A) at (0,0); \coordinate (B) at (15,0); \coordinate (C) at (0,20);
+  \coordinate (O) at (7.5,10); \coordinate (H) at (9.6,7.2);
+  \coordinate (P) at (9.6,0); \coordinate (Q) at (0,7.2); \coordinate (K) at (3.456,4.608);
+  \draw (O) circle (12.5);
+  \draw (A)--(B)--(C)--cycle;
+  \draw (A)--(H); \draw (P)--(H)--(Q); \draw (P)--(Q); \draw (A)--(O);
+  \draw (0.9,0)--(0.9,0.9)--(0,0.9);
+  \foreach \p/\pos in {A/below left,B/below right,C/above left,H/above right,P/below,Q/left,O/right,K/above left}
+    \fill (\p) circle (7pt) node[\pos]{$\p$};
+  \node at (-8,16) {$\Gamma$};
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}
+  \item Justifier que $[BC]$ est un diamètre de $\Gamma$. Calculer $BC$, $AH$ et $BH$.
+  \item Calculer $BP$ et $CQ$.
+  \item Démontrer que les points $A$, $P$, $H$, $Q$ appartiennent à un même cercle $\Gamma'$ dont on précisera le centre et le rayon.
+  \item Démontrer que $\widehat{APQ}=\widehat{ACB}$, puis que les droites $(PQ)$ et $(AO)$ sont perpendiculaires.
+  \item Calculer $AK$.
+\end{enumerate}
+\axsol
+\begin{enumerate}[itemsep=14pt]
+  \item\leavevmode
+  \begin{prop}[Cercle circonscrit à un triangle rectangle]
+  Le cercle circonscrit à un triangle rectangle a pour \ib{diamètre l'hypoténuse} : son centre est le milieu de l'hypoténuse.
+  \end{prop}
+  $ABC$ est rectangle en $A$ : $[BC]$ est un diamètre de $\Gamma$ et $O$ est le milieu de $[BC]$. Pythagore :
+  \[BC^2=15^2+20^2=225+400=625\qquad\text{donc}\qquad\ib{$BC=25$}\]
+  \begin{prop}[Relations métriques]
+  Dans $ABC$ rectangle en $A$, de hauteur $[AH]$ : \ib{$AH\times BC=AB\times AC$}, \ \ib{$AB^2=BH\times BC$}, \ \ib{$AC^2=CH\times CB$}.
+  \end{prop}
+  \[AH=\dfrac{15\times20}{25}=\ib{$12$}\qquad BH=\dfrac{15^2}{25}=\ib{$9$}\qquad CH=\dfrac{20^2}{25}=16\]
+
+  \item\leavevmode
+  \begin{prop}[Thalès]
+  Dans le triangle $BAC$, si $P\in[BA]$, $H\in[BC]$ et $(PH)\parallel(AC)$, alors \ib{$\dfrac{BP}{BA}=\dfrac{BH}{BC}=\dfrac{PH}{AC}$}.
+  \end{prop}
+  $(PH)\perp(AB)$ et $(AC)\perp(AB)$, donc $(PH)\parallel(AC)$. Thalès de sommet $B$ :
+  \[\dfrac{BP}{BA}=\dfrac{BH}{BC}\qquad\text{donc}\qquad BP=15\times\dfrac{9}{25}=\ib{$5{,}4$}\]
+  De même $(QH)\parallel(AB)$. Thalès de sommet $C$ ($Q\in[CA]$, $H\in[CB]$) :
+  \[\dfrac{CQ}{CA}=\dfrac{CH}{CB}\qquad\text{donc}\qquad CQ=20\times\dfrac{16}{25}=\ib{$12{,}8$}\]
+
+  \item\leavevmode
+  \begin{prop}[Angle droit et cercle]
+  Si \ib{$\widehat{AMH}=90^\circ$}, alors $M$ appartient au \ib{cercle de diamètre $[AH]$}.
+  \end{prop}
+  $\widehat{APH}=90^\circ$ et $\widehat{AQH}=90^\circ$ : $P$ et $Q$ sont sur le cercle de diamètre $[AH]$, qui passe aussi par $A$ et $H$.
+
+  \ib{$\Gamma'$ a pour centre $I$, milieu de $[AH]$, et pour rayon $\dfrac{AH}{2}=6$}.
+
+  \item\leavevmode
+  \begin{prop}[Angles inscrits]
+  Deux angles inscrits qui interceptent le même arc sont \ib{égaux}.
+  \end{prop}
+  Dans $\Gamma'$, $\widehat{APQ}$ et $\widehat{AHQ}$ interceptent le même arc $\overset{\frown}{AQ}$ : $\widehat{APQ}=\widehat{AHQ}$.
+
+  Dans $AHQ$ rectangle en $Q$ : $\widehat{AHQ}=90^\circ-\widehat{HAC}$. Dans $AHC$ rectangle en $H$ : $\widehat{ACB}=90^\circ-\widehat{HAC}$. Donc :
+  \[\ib{$\widehat{APQ}=\widehat{ACB}$}\]
+  $OA=OB$ (rayons de $\Gamma$) : $OAB$ est isocèle en $O$, donc $\widehat{OAB}=\widehat{OBA}=\widehat{ABC}$.
+
+  Dans le triangle $APK$ :
+  \[\widehat{APK}+\widehat{PAK}=\widehat{ACB}+\widehat{ABC}=90^\circ\]
+  (dans $ABC$ rectangle en $A$). Donc $\widehat{AKP}=180^\circ-90^\circ=90^\circ$ : \ib{$(PQ)\perp(AO)$}.
+
+  \item $AP=AB-BP=15-5{,}4=9{,}6$. Dans $APK$ rectangle en $K$ :
+  \[\sin\widehat{APK}=\dfrac{AK}{AP}=\sin\widehat{ACB}=\dfrac{AB}{BC}=\dfrac35\qquad\text{donc}\qquad AK=9{,}6\times\dfrac35=\ib{$5{,}76$}\]
+\end{enumerate}
+\textbf{Idée :} le cercle $\Gamma'$ de diamètre $[AH]$ transforme une égalité d'angles inscrits en un angle droit entre $(PQ)$ et le rayon $(AO)$.
+\quad \textbf{Piège :} écrire $\dfrac{BP}{PA}=\dfrac{BH}{HC}$ (rapports « partie sur partie ») : on part du sommet $B$, avec les côtés entiers $BA$ et $BC$.
+\end{corr}
+
+\end{document}

@@ -1,0 +1,47 @@
+% uid: ""
+% school: "college"
+% level: "7eme"
+% chapter: "الأعداد الصحيحة الطبيعية"
+% chapter_slug: "nombres-entiers-naturels"
+% title: "أسئلة متعددة الخيارات : مراجعة مبسّطة (1)"
+% difficulty: "Facile"
+% points: 4
+% tags: ["qcm", "divisibilite", "pgcd-ppcm", "angles-complementaires", "symetrie-axiale"]
+% provenance: "own"
+% batch: "2026-12-04-revision-7eme-facile-1"
+% Exercice d'un devoir de révision 7ème (statement + \axsol + solution). XeLaTeX + axiomath.sty. Devoir facile (élèves faibles).
+\documentclass[12pt,a4paper]{article}
+\usepackage[level=7b,color=0F766E]{axiomath}
+\newcommand{\cm}{\,\mathrm{cm}}
+\newcommand{\pgcd}{ق.م.أ}
+\newcommand{\ppcm}{م.م.أ}
+\axsetup{title={الأعداد الصحيحة الطبيعية}, corrige}
+
+\begin{document}
+
+\begin{corr}[title={أسئلة متعددة الخيارات}, stars=1, pts=4, source={Axiomaths}]
+لكل سؤال إجابة صحيحة واحدة أو أكثر. نصف نقطة لكل سؤال. لا يُطلب أي تعليل.
+\begin{qcm}
+\qitem[BCD]{العدد $45$ يقبل القسمة على :}{$2$}{$3$}{$5$}{$9$}
+\qitem[A]{تفكيك العدد $60$ إلى جذاء عوامل أولية هو :}{$2^2\times3\times5$}{$4\times15$}{$2\times30$}{$6\times10$}
+\qitem[B]{عدد قواسم العدد $15$ هو :}{$2$}{$4$}{$3$}{$15$}
+\qitem[A]{\pgcd\,$(12\,;18)$ يساوي :}{$6$}{$3$}{$36$}{$2$}
+\qitem[B]{\ppcm\,$(4\,;6)$ يساوي :}{$24$}{$12$}{$2$}{$10$}
+\qitem[A]{الزاوية المتممة لزاوية قيسها $35^\circ$ قيسها :}{$55^\circ$}{$145^\circ$}{$35^\circ$}{$65^\circ$}
+\qitem[A]{الزاوية المكمّلة لزاوية قيسها $120^\circ$ قيسها :}{$60^\circ$}{$240^\circ$}{$30^\circ$}{$120^\circ$}
+\qitem[A]{مناظرة قطعة طولها $5\cm$ بالنسبة إلى مستقيم هي قطعة طولها :}{$5\cm$}{$10\cm$}{$2{,}5\cm$}{$0\cm$}
+\end{qcm}
+\axsol
+\axanswerkey{1/BCD, 2/A, 3/B, 4/A, 5/B, 6/A, 7/A, 8/A}
+\begin{itemize}[itemsep=8pt]
+  \item س1 : رقم آحاد $45$ هو $5$ ومجموع أرقامه $9$ : يقبل القسمة على $3$ و $5$ و $9$ ، ولا يقبل القسمة على $2$.
+  \item س2 : $60=2\times2\times3\times5=2^2\times3\times5$ ؛ الجذاءات الأخرى فيها أعداد غير أولية.
+  \item س3 : قواسم $15$ : $1,\ 3,\ 5,\ 15$ ، عددها $4$.
+  \item س4 : قواسم $12$ : $1,2,3,4,6,12$ ؛ أكبرها يقسم $18$ هو $6$.
+  \item س5 : مضاعفات $6$ : $6,\ 12,\dots$ ؛ أوّلها يقبل القسمة على $4$ هو $12$.
+  \item س6 : $90^\circ-35^\circ=55^\circ$. \quad س7 : $180^\circ-120^\circ=60^\circ$.
+  \item س8 : التناظر المحوري يحفظ الأطوال.
+\end{itemize}
+\end{corr}
+
+\end{document}

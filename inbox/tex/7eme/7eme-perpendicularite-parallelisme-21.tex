@@ -1,0 +1,83 @@
+% uid: ""
+% school: "college"
+% level: "7eme"
+% chapter: "التعامد والتوازي"
+% chapter_slug: "perpendicularite-parallelisme"
+% title: "منصف زاوية قائمة : مربع ومحور قطعة"
+% difficulty: "Moyen"
+% points: 6
+% tags: ["bissectrice", "perpendicularite", "parallelisme", "carre", "mediatrice"]
+% provenance: "own"
+% batch: "2026-12-04-revision-7eme"
+% Exercice d'un devoir de révision 7ème (statement + \axsol + solution). XeLaTeX + axiomath.sty.
+\documentclass[12pt,a4paper]{article}
+\usepackage[level=7b,color=0F766E]{axiomath}
+\newcommand{\cm}{\,\mathrm{cm}}
+\newcommand{\pgcd}{ق.م.أ}
+\newcommand{\ppcm}{م.م.أ}
+\axsetup{title={التعامد والتوازي}, corrige}
+
+\begin{document}
+
+\begin{corr}[title={منصف زاوية قائمة}, stars=3, pts=6, source={Axiomaths}]
+$\widehat{xOy}$ زاوية قائمة و $[Oz)$ منصفها. $A$ نقطة من $[Oz)$ حيث $OA=4\cm$ ، و $H$ و $K$ المسقطان العموديان للنقطة $A$ على $(Ox)$ وعلى $(Oy)$.
+\begin{enumerate}
+  \item ارسم الشكل واحسب $\widehat{xOz}$.
+  \item بين أن $(AH)\parallel(Oy)$ وأن $(AK)\parallel(Ox)$.
+  \item بين أن $AH=AK$.
+  \item بين أن الرباعي $OHAK$ مستطيل، ثم أنه مربع.
+  \item بين أن $OH=OK$ ، ثم أن $(Oz)$ هو محور القطعة $[HK]$.
+  \item $(\Delta)$ المستقيم المارّ من $O$ والعمودي على $(Oz)$. بين أن $(\Delta)\parallel(HK)$.
+\end{enumerate}
+\axsol
+\begin{enumerate}[itemsep=14pt]
+  \item $\widehat{xOz}=\dfrac{90^\circ}{2}=$\ib{$45^\circ$}.
+  \begin{center}
+  \begin{tikzpicture}[scale=0.9]
+    \draw[thick] (0,0)--(5,0) node[right] {$x$};
+    \draw[thick] (0,0)--(0,4.6) node[above] {$y$};
+    \draw (0,0)--(4.2,4.2) node[above right] {$z$};
+    \draw (2.828,2.828)--(2.828,0); \draw (2.828,2.828)--(0,2.828);
+    \draw[dashed] (2.828,0)--(0,2.828);
+    \draw[dashed] (-2.2,2.2) node[above] {$\Delta$}--(1.6,-1.6);
+    \draw (0.25,0)--(0.25,0.25)--(0,0.25);
+    \draw (2.578,0)--(2.578,0.25)--(2.828,0.25);
+    \draw (0.25,2.828)--(0.25,2.578)--(0,2.578);
+    \draw (0.6,0) arc (0:45:0.6); \draw (45:0.6) arc (45:90:0.6);
+    \fill (0,0) circle (2pt) node[below left] {$O$};
+    \fill (2.828,2.828) circle (2pt) node[above left] {$A$};
+    \fill (2.828,0) circle (2pt) node[below] {$H$};
+    \fill (0,2.828) circle (2pt) node[left] {$K$};
+  \end{tikzpicture}
+  \end{center}
+
+  \item\leavevmode
+  \begin{prop}[التعامد والتوازي]
+  \ib{مستقيمان عموديان على نفس المستقيم متوازيان}.
+  \end{prop}
+  $(AH)\perp(Ox)$ ($H$ المسقط العمودي) و $(Oy)\perp(Ox)$ (الزاوية قائمة)، إذن \ib{$(AH)\parallel(Oy)$}.
+
+  $(AK)\perp(Oy)$ و $(Ox)\perp(Oy)$ ، إذن \ib{$(AK)\parallel(Ox)$}.
+
+  \item\leavevmode
+  \begin{prop}[منصف زاوية : خاصية]
+  كل نقطة من منصف زاوية \ib{متساوية البعد عن ضلعيها}.
+  \end{prop}
+  $A\in[Oz)$ ، بعدها عن $(Ox)$ هو $AH$ وبعدها عن $(Oy)$ هو $AK$ : \ib{$AH=AK$}.
+
+  \item للرباعي $OHAK$ ثلاث زوايا قائمة : في $O$ (الزاوية $\widehat{xOy}$) وفي $H$ وفي $K$ (مسقطان عموديان). \ib{رباعي له ثلاث زوايا قائمة مستطيل}.
+
+  وله ضلعان متتاليان متقايسان $AH=AK$ (السؤال 3)، و\ib{المستطيل الذي له ضلعان متتاليان متقايسان مربع}.
+
+  \item في المستطيل كل ضلعين متقابلين متقايسان : $OH=KA$ و $OK=HA$. ومع $AH=AK$ نحصل على \ib{$OH=OK$}.
+  \begin{prop}[محور قطعة : عكس الخاصية]
+  كل نقطة \ib{متساوية البعد عن طرفي قطعة} تنتمي إلى محورها.
+  \end{prop}
+  $OH=OK$ : $O$ على محور $[HK]$. $AH=AK$ : $A$ على محور $[HK]$. $O$ و $A$ نقطتان مختلفتان، إذن محور $[HK]$ هو \ib{المستقيم $(OA)=(Oz)$}.
+
+  \item محور قطعة عمودي عليها : $(HK)\perp(Oz)$. و $(\Delta)\perp(Oz)$ (معطى). مستقيمان عموديان على نفس المستقيم، إذن \ib{$(\Delta)\parallel(HK)$}.
+\end{enumerate}
+\textbf{الفكرة :} النقطة $A$ من المنصف متساوية البعد عن الضلعين، فالرباعي $OHAK$ مربع، وقطره $(OA)$ هو محور القطر الآخر. \quad \textbf{انتبه :} لا نقول «مربع» من الرسم : نبرهن أولا أنه مستطيل ثم أن له ضلعين متتاليين متقايسين.
+\end{corr}
+
+\end{document}
