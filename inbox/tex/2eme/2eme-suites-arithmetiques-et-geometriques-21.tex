@@ -1,0 +1,114 @@
+%----------------------------------------------------------------------------------------
+% METADATA BLOCK (YAML)
+%----------------------------------------------------------------------------------------
+% uid: ""
+% school: "lycee"
+% level: "2eme"
+% section: ["Sciences", "Informatique"]
+% chapter: "Suites Arithmétiques et Géométriques"
+% title: "Trois termes consécutifs : le test A + C = 2B"
+% difficulty: "Facile"
+% tags: ["suites", "suite-arithmetique", "trois-termes-consecutifs", "raison"]
+% provenance: "own"
+% dressing: "appliquer le test, puis trouver un terme inconnu"
+% rung: 1
+% batch: "2027-01-01-suites-2sc-trois-termes"
+%----------------------------------------------------------------------------------------
+\newcommand{\N}{\mathbb{N}}
+
+% ---STATEMENT---
+\begin{enumerate}
+  \item Dans chaque cas, dire si les trois nombres, pris dans cet ordre, sont des termes consécutifs d'une suite arithmétique. Si oui, préciser la raison.
+  \begin{enumerate}
+    \item $4 \;;\; 9 \;;\; 14$
+    \item $-3 \;;\; 1 \;;\; 6$
+    \item $\dfrac{1}{2} \;;\; \dfrac{5}{4} \;;\; 2$
+    \item $\sqrt{2} - 1 \;;\; \sqrt{2} \;;\; \sqrt{2} + 1$
+  \end{enumerate}
+  \item Dans chaque cas, déterminer le réel $x$ pour que les trois nombres, pris dans cet ordre, soient des termes consécutifs d'une suite arithmétique.
+  \begin{enumerate}
+    \item $5 \;;\; x \;;\; 17$
+    \item $x - 2 \;;\; x + 1 \;;\; 10$
+  \end{enumerate}
+\end{enumerate}
+
+% ---SOLUTION---
+\begin{prop}[Trois termes consécutifs d'une suite arithmétique]
+Trois réels $A$, $B$, $C$, pris dans cet ordre, sont des termes consécutifs d'une suite arithmétique si et seulement si :
+
+\ib{$A + C = 2B$}
+
+En effet, cette égalité revient à dire que $B - A = C - B$ : on ajoute le même nombre à chaque pas.
+\end{prop}
+
+\begin{enumerate}
+  \item On compare $A + C$ et $2B$.
+  \begin{enumerate}
+    \item Ici $A = 4$, $B = 9$ et $C = 14$.
+
+    \[A + C = 4 + 14 = 18\]
+
+    \[2B = 2 \times 9 = 18\]
+
+    Les deux résultats sont égaux : \textbf{oui}.
+
+    La raison est $r = B - A = 9 - 4 = 5$.
+
+    \item Ici $A = -3$, $B = 1$ et $C = 6$.
+
+    \[A + C = -3 + 6 = 3\]
+
+    \[2B = 2 \times 1 = 2\]
+
+    Comme $3 \neq 2$ : \textbf{non}.
+
+    \item Ici $A = \dfrac{1}{2}$, $B = \dfrac{5}{4}$ et $C = 2$.
+
+    \[A + C = \dfrac{1}{2} + 2 = \dfrac{5}{2}\]
+
+    \[2B = 2 \times \dfrac{5}{4} = \dfrac{5}{2}\]
+
+    Les deux résultats sont égaux : \textbf{oui}.
+
+    La raison est $r = \dfrac{5}{4} - \dfrac{1}{2} = \dfrac{5}{4} - \dfrac{2}{4} = \dfrac{3}{4}$.
+
+    \item Ici $A = \sqrt{2} - 1$, $B = \sqrt{2}$ et $C = \sqrt{2} + 1$.
+
+    \[A + C = \sqrt{2} - 1 + \sqrt{2} + 1 = 2\sqrt{2}\]
+
+    \[2B = 2\sqrt{2}\]
+
+    Les deux résultats sont égaux : \textbf{oui}.
+
+    La raison est $r = \sqrt{2} - (\sqrt{2} - 1) = 1$.
+  \end{enumerate}
+
+  \item On écrit l'égalité $A + C = 2B$, puis on résout l'équation.
+  \begin{enumerate}
+    \item Ici $A = 5$, $B = x$ et $C = 17$.
+
+    \[5 + 17 = 2x\]
+
+    \[2x = 22\]
+
+    \ib{$x = 11$}
+
+    Contrôle : $5 \;;\; 11 \;;\; 17$ est bien une suite de raison $6$.
+
+    \item Ici $A = x - 2$, $B = x + 1$ et $C = 10$.
+
+    \[(x - 2) + 10 = 2(x + 1)\]
+
+    \[x + 8 = 2x + 2\]
+
+    \[8 - 2 = 2x - x\]
+
+    \ib{$x = 6$}
+
+    Contrôle : on obtient $4 \;;\; 7 \;;\; 10$, de raison $3$.
+  \end{enumerate}
+\end{enumerate}
+
+\textbf{Idée :} $A + C = 2B$ signifie que le terme du milieu est la moyenne des deux autres : $B = \dfrac{A + C}{2}$.
+
+\textbf{Piège :} c'est le terme du \textbf{milieu} que l'on multiplie par $2$. L'ordre des trois nombres compte.

@@ -1,0 +1,107 @@
+%----------------------------------------------------------------------------------------
+% METADATA BLOCK (YAML)
+%----------------------------------------------------------------------------------------
+% uid: ""
+% school: "lycee"
+% level: "2eme"
+% section: ["Sciences", "Informatique"]
+% chapter: "Suites Arithmétiques et Géométriques"
+% title: "De dix en dix"
+% difficulty: "Facile"
+% tags: ["suites", "suite-arithmetique", "terme-general", "calcul-de-termes"]
+% provenance: "own"
+% dressing: "calculer U10, U20, U30 et observer le saut"
+% rung: 1
+% batch: "2027-01-01-suites-2sc-applications-arithmetiques"
+%----------------------------------------------------------------------------------------
+\newcommand{\N}{\mathbb{N}}
+
+% ---STATEMENT---
+\begin{enumerate}
+  \item $(U_n)$ est la suite arithmétique de premier terme $U_0 = 7$ et de raison $r = 6$.
+
+  \begin{enumerate}
+    \item Exprimer $U_n$ en fonction de $n$.
+
+    \item Calculer $U_{10}$, $U_{20}$ et $U_{100}$.
+
+    \item Calculer $U_{20} - U_{10}$. Quel est le lien avec la raison ? En déduire $U_{30}$ à partir de $U_{20}$.
+
+  \end{enumerate}
+
+  \item $(V_n)$ est la suite arithmétique de premier terme $V_0 = \dfrac{3}{2}$ et de raison $r' = -\dfrac{1}{4}$.
+
+  \begin{enumerate}
+    \item Exprimer $V_n$ en fonction de $n$.
+
+    \item Calculer $V_{10}$ et $V_{20}$, puis vérifier que $V_{20} - V_{10} = 10r'$.
+
+  \end{enumerate}
+
+\end{enumerate}
+
+% ---SOLUTION---
+\begin{prop}[Terme général d'une suite arithmétique]
+Si $(U_n)$ est arithmétique de raison $r$, alors pour tout $n \in \N$ :
+
+\ib{$U_n = U_0 + n\,r$}
+\end{prop}
+
+\begin{enumerate}
+  \item 
+
+  \begin{enumerate}
+    \item On remplace $U_0$ par $7$ et $r$ par $6$ :
+
+\ib{$U_n = 7 + 6n$}
+
+    \item On remplace $n$ par $10$, par $20$, puis par $100$ :
+
+\[U_{10} = 7 + 6 \times 10 = 67\]
+
+\[U_{20} = 7 + 6 \times 20 = 127\]
+
+\[U_{100} = 7 + 6 \times 100 = 607\]
+
+    \item On calcule :
+
+\[U_{20} - U_{10} = 127 - 67 = 60 = 10 \times 6\]
+
+De $U_{10}$ à $U_{20}$, on ajoute $10$ fois la raison.
+
+De $U_{20}$ à $U_{30}$, on ajoute encore $10$ fois la raison, donc $60$ :
+
+\ib{$U_{30} = 127 + 60 = 187$}
+
+  \end{enumerate}
+
+  \item 
+
+  \begin{enumerate}
+    \item On remplace $V_0$ par $\dfrac{3}{2}$ et $r'$ par $-\dfrac{1}{4}$ :
+
+\ib{$V_n = \dfrac{3}{2} - \dfrac{n}{4}$}
+
+    \item On remplace $n$ par $10$, puis par $20$ :
+
+\[V_{10} = \dfrac{3}{2} - \dfrac{10}{4} = \dfrac{6}{4} - \dfrac{10}{4} = \dfrac{-4}{4} = -1\]
+
+\[V_{20} = \dfrac{3}{2} - \dfrac{20}{4} = \dfrac{3}{2} - 5 = -\dfrac{7}{2}\]
+
+On calcule la différence :
+
+\[V_{20} - V_{10} = -\dfrac{7}{2} + 1 = -\dfrac{5}{2}\]
+
+D'autre part :
+
+\[10r' = -\dfrac{10}{4} = -\dfrac{5}{2}\]
+
+Les deux résultats sont égaux.
+
+  \end{enumerate}
+
+\end{enumerate}
+
+\textbf{Idée :} dix pas de longueur $r$ font un grand pas de longueur $10r$ : en avançant de dix en dix, on obtient encore une suite arithmétique.
+
+\textbf{Piège :} $U_{20}$ n'est pas le double de $U_{10}$ : ici $2 \times 67 = 134$, alors que $U_{20} = 127$.

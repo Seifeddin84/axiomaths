@@ -1,0 +1,105 @@
+%----------------------------------------------------------------------------------------
+% METADATA BLOCK (YAML)
+%----------------------------------------------------------------------------------------
+% uid: ""
+% school: "lycee"
+% level: "2eme"
+% section: ["Sciences", "Informatique"]
+% chapter: "Suites Arithmétiques et Géométriques"
+% title: "Termes de rangs symétriques"
+% difficulty: "Moyen"
+% tags: ["suites", "suite-arithmetique", "terme-general", "raison", "symetrie"]
+% provenance: "own"
+% dressing: "somme de termes équidistants"
+% rung: 3
+% batch: "2027-01-01-suites-2sc-variantes-difficiles"
+%----------------------------------------------------------------------------------------
+\newcommand{\N}{\mathbb{N}}
+
+% ---STATEMENT---
+$(U_n)$ est une suite arithmétique de raison $r$.
+
+\begin{enumerate}
+  \item Soit $p$, $q$, $k$ et $m$ quatre entiers naturels tels que $p + q = k + m$. Montrer que $U_p + U_q = U_k + U_m$.
+
+  \item On suppose désormais que $U_3 + U_7 = 34$ et $U_2 + U_{10} = 38$.
+
+  \begin{enumerate}
+    \item Montrer que $U_5 = 17$ et $U_6 = 19$.
+
+    \item En déduire la raison $r$, puis $U_0$.
+
+  \end{enumerate}
+
+  \item Calculer $U_1 + U_4 + U_{16} + U_{19}$ en n'utilisant qu'un seul terme de la suite.
+
+\end{enumerate}
+
+% ---SOLUTION---
+\begin{prop}[Terme général d'une suite arithmétique]
+Si $(U_n)$ est arithmétique de raison $r$, alors pour tout $n \in \N$ :
+
+\ib{$U_n = U_0 + n\,r$}
+\end{prop}
+
+\begin{enumerate}
+  \item On exprime chaque somme avec $U_0$ et $r$ :
+
+\[U_p + U_q = (U_0 + pr) + (U_0 + qr) = 2U_0 + (p + q)r\]
+
+\[U_k + U_m = (U_0 + kr) + (U_0 + mr) = 2U_0 + (k + m)r\]
+
+Or $p + q = k + m$. Donc les deux sommes sont égales :
+
+\ib{$U_p + U_q = U_k + U_m$}
+
+  \item 
+
+  \begin{enumerate}
+    \item On a $3 + 7 = 10 = 5 + 5$. D'après la question 1 :
+
+\[U_3 + U_7 = U_5 + U_5 = 2U_5\]
+
+\[2U_5 = 34\]
+
+\ib{$U_5 = 17$}
+
+De même, $2 + 10 = 12 = 6 + 6$ :
+
+\[2U_6 = U_2 + U_{10} = 38\]
+
+\ib{$U_6 = 19$}
+
+    \item $U_5$ et $U_6$ sont consécutifs :
+
+\[r = U_6 - U_5 = 19 - 17\]
+
+\ib{$r = 2$}
+
+\[U_0 = U_5 - 5r = 17 - 10\]
+
+\ib{$U_0 = 7$}
+
+Contrôle : $U_3 + U_7 = 13 + 21 = 34$.
+
+  \end{enumerate}
+
+  \item On a $1 + 19 = 20$ et $4 + 16 = 20$. Or $20 = 10 + 10$. Donc :
+
+\[U_1 + U_{19} = 2U_{10}\]
+
+\[U_4 + U_{16} = 2U_{10}\]
+
+On additionne :
+
+\[U_1 + U_4 + U_{16} + U_{19} = 4U_{10}\]
+
+\[U_{10} = 7 + 10 \times 2 = 27\]
+
+\ib{$U_1 + U_4 + U_{16} + U_{19} = 4 \times 27 = 108$}
+
+\end{enumerate}
+
+\textbf{Idée :} deux termes placés symétriquement autour d'un troisième ont pour moyenne ce troisième terme.
+
+\textbf{Piège :} on ajoute les \textbf{rangs} pour comparer, jamais pour calculer : $U_3 + U_7$ n'est pas $U_{10}$.

@@ -1,0 +1,129 @@
+%----------------------------------------------------------------------------------------
+% METADATA BLOCK (YAML)
+%----------------------------------------------------------------------------------------
+% uid: ""
+% school: "lycee"
+% level: "2eme"
+% section: ["Sciences", "Informatique"]
+% chapter: "Suites Arithmétiques et Géométriques"
+% title: "Synthèse : trois termes connus pour retrouver toute la suite"
+% difficulty: "Moyen"
+% tags: ["suites", "suite-geometrique", "suite-auxiliaire", "systeme", "terme-general", "synthese"]
+% provenance: "own"
+% dressing: "récurrence à déterminer à partir de trois termes"
+% rung: 3
+% batch: "2027-01-01-suites-2sc-trois-termes"
+%----------------------------------------------------------------------------------------
+\newcommand{\N}{\mathbb{N}}
+
+% ---STATEMENT---
+On considère une suite $(U_n)$ dont on connaît trois termes : $U_0 = 10$, $U_1 = 8$ et $U_2 = 7$. On sait aussi qu'il existe deux réels $a$ et $b$ tels que $U_{n+1} = a\,U_n + b$ pour tout $n \in \N$.
+\begin{enumerate}
+  \item Montrer que la suite $(U_n)$ n'est ni arithmétique ni géométrique.
+  \item Écrire deux équations vérifiées par $a$ et $b$, puis montrer que $a = \dfrac{1}{2}$ et $b = 3$.
+  \item Pour tout $n \in \N$, on pose $V_n = U_n - 6$.
+  \begin{enumerate}
+    \item Montrer que $(V_n)$ est une suite géométrique de raison $\dfrac{1}{2}$. Préciser $V_0$.
+    \item Exprimer $V_n$ en fonction de $n$.
+  \end{enumerate}
+  \item En déduire $U_n$ en fonction de $n$, puis vérifier la formule pour $n = 2$.
+  \item Calculer $U_5$.
+\end{enumerate}
+
+% ---SOLUTION---
+\begin{prop}[Ni arithmétique, ni géométrique]
+Soit $A$, $B$, $C$ trois termes consécutifs d'une suite.
+
+Si $A + C \neq 2B$, la suite n'est pas arithmétique.
+
+Si $A \times C \neq B^2$, la suite n'est pas géométrique.
+\end{prop}
+
+\begin{prop}[Suite géométrique]
+Si $V_{n+1} = q \times V_n$ pour tout $n \in \N$, avec $q$ constant et non nul, alors $(V_n)$ est géométrique de raison $q$ et :
+
+\ib{$V_n = V_0 \times q^n$}
+\end{prop}
+
+\begin{enumerate}
+  \item On prend $A = 10$, $B = 8$ et $C = 7$.
+
+  \[U_0 + U_2 = 10 + 7 = 17\]
+
+  \[2U_1 = 2 \times 8 = 16\]
+
+  Comme $17 \neq 16$, la suite $(U_n)$ \textbf{n'est pas} arithmétique.
+
+  \[U_0 \times U_2 = 10 \times 7 = 70\]
+
+  \[U_1^2 = 8^2 = 64\]
+
+  Comme $70 \neq 64$, la suite $(U_n)$ \textbf{n'est pas} géométrique.
+
+  \item On écrit $U_{n+1} = a\,U_n + b$ pour $n = 0$, puis pour $n = 1$ :
+
+  \[U_1 = a\,U_0 + b \quad \text{et} \quad U_2 = a\,U_1 + b\]
+
+  On remplace par les valeurs connues :
+
+  \[\begin{cases} 10a + b = 8 \\ 8a + b = 7 \end{cases}\]
+
+  On soustrait la deuxième équation de la première : $b$ disparaît.
+
+  \[10a - 8a = 8 - 7\]
+
+  \[2a = 1\]
+
+  \ib{$a = \dfrac{1}{2}$}
+
+  On remplace $a$ dans la première équation :
+
+  \[10 \times \dfrac{1}{2} + b = 8\]
+
+  \[5 + b = 8\]
+
+  \ib{$b = 3$}
+
+  Donc $U_{n+1} = \dfrac{1}{2}\,U_n + 3$ pour tout $n \in \N$.
+
+  \item
+  \begin{enumerate}
+    \item On part de la définition de $V_n$, au rang $n+1$ :
+
+    \[V_{n+1} = U_{n+1} - 6\]
+
+    On remplace $U_{n+1}$ par $\dfrac{1}{2}\,U_n + 3$ :
+
+    \[V_{n+1} = \dfrac{1}{2}\,U_n + 3 - 6 = \dfrac{1}{2}\,U_n - 3\]
+
+    On met $\dfrac{1}{2}$ en facteur, sachant que $3 = \dfrac{1}{2} \times 6$ :
+
+    \[V_{n+1} = \dfrac{1}{2}\,(U_n - 6)\]
+
+    Or $U_n - 6 = V_n$. Donc :
+
+    \ib{$V_{n+1} = \dfrac{1}{2}\,V_n$}
+
+    $(V_n)$ est géométrique de raison $q = \dfrac{1}{2}$.
+
+    \[V_0 = U_0 - 6 = 10 - 6 = 4\]
+
+    \item On utilise $V_n = V_0 \times q^n$ :
+
+    \ib{$V_n = 4 \times \left(\dfrac{1}{2}\right)^n$}
+  \end{enumerate}
+
+  \item De $V_n = U_n - 6$, on tire $U_n = V_n + 6$. Donc :
+
+  \ib{$U_n = 6 + 4 \times \left(\dfrac{1}{2}\right)^n$}
+
+  Vérification pour $n = 2$ : $6 + 4 \times \dfrac{1}{4} = 6 + 1 = 7$. C'est bien $U_2$.
+
+  \item Pour $n = 5$, on a $\left(\dfrac{1}{2}\right)^5 = \dfrac{1}{32}$ :
+
+  \[U_5 = 6 + 4 \times \dfrac{1}{32} = 6 + \dfrac{1}{8} = \dfrac{49}{8}\]
+\end{enumerate}
+
+\textbf{Idée :} les trois termes servent deux fois : pour éliminer les deux natures simples, puis pour trouver la règle qui fabrique la suite.
+
+\textbf{Piège :} $V_{n+1} = \dfrac{1}{2}\,U_n - 3$ n'est pas encore la conclusion : il faut factoriser pour faire apparaître $V_n$.

@@ -1,0 +1,79 @@
+%----------------------------------------------------------------------------------------
+% METADATA BLOCK (YAML)
+%----------------------------------------------------------------------------------------
+% uid: ""
+% school: "lycee"
+% level: "2eme"
+% section: ["Sciences", "Informatique"]
+% chapter: "Suites Arithmétiques et Géométriques"
+% title: "Deux termes et une raison négative"
+% difficulty: "Facile"
+% tags: ["suites", "suite-geometrique", "raison", "terme-general", "signe"]
+% provenance: "own"
+% dressing: "deux termes de signes contraires"
+% rung: 2
+% batch: "2027-01-01-suites-2sc-applications-geometriques"
+%----------------------------------------------------------------------------------------
+\newcommand{\N}{\mathbb{N}}
+
+% ---STATEMENT---
+$(U_n)$ est une suite géométrique telle que $U_2 = 18$ et $U_5 = -486$.
+
+\begin{enumerate}
+  \item Montrer que $q^3 = -27$, puis en déduire la raison $q$.
+
+  \item Calculer $U_0$, puis exprimer $U_n$ en fonction de $n$.
+
+  \item Calculer $U_3$ et $U_4$. Retrouver ainsi $U_5$.
+
+  \item Sans calculer sa valeur, donner le signe de $U_{20}$, puis celui de $U_{21}$.
+
+\end{enumerate}
+
+% ---SOLUTION---
+\begin{prop}[Passer d'un terme à un autre]
+Si $(U_n)$ est géométrique de raison $q$ non nulle, alors pour tous entiers naturels $n$ et $p$ :
+
+\ib{$U_n = U_p \times q^{\,n-p}$}
+\end{prop}
+
+\begin{enumerate}
+  \item De $U_2$ à $U_5$, il y a $3$ pas :
+
+\[U_5 = U_2 \times q^3\]
+
+\[-486 = 18 \times q^3\]
+
+\[q^3 = \dfrac{-486}{18} = -27\]
+
+Or $(-3)^3 = -27$, et $-3$ est le seul réel dont le cube est $-27$.
+
+\ib{$q = -3$}
+
+  \item De $U_0$ à $U_2$, il y a $2$ pas :
+
+\[U_2 = U_0 \times (-3)^2 = 9\,U_0\]
+
+\[U_0 = \dfrac{18}{9} = 2\]
+
+\ib{$U_n = 2 \times (-3)^n$}
+
+  \item On multiplie par $-3$ à chaque pas :
+
+\[U_3 = 18 \times (-3) = -54\]
+
+\[U_4 = -54 \times (-3) = 162\]
+
+\[U_5 = 162 \times (-3) = -486\]
+
+On retrouve bien la valeur donnée.
+
+  \item $20$ est pair, donc $(-3)^{20}$ est positif : $U_{20} > 0$.
+
+$21$ est impair, donc $(-3)^{21}$ est négatif : $U_{21} < 0$.
+
+\end{enumerate}
+
+\textbf{Idée :} un exposant impair garde le signe de la raison ; un exposant pair l'efface.
+
+\textbf{Piège :} $(-3)^2 = 9$, alors que $-3^2 = -9$ : les parenthèses changent tout.

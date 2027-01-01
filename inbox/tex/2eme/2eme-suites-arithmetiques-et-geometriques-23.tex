@@ -1,0 +1,117 @@
+%----------------------------------------------------------------------------------------
+% METADATA BLOCK (YAML)
+%----------------------------------------------------------------------------------------
+% uid: ""
+% school: "lycee"
+% level: "2eme"
+% section: ["Sciences", "Informatique"]
+% chapter: "Suites Arithmétiques et Géométriques"
+% title: "Synthèse : retirer n² pour trouver une suite arithmétique"
+% difficulty: "Moyen"
+% tags: ["suites", "suite-arithmetique", "suite-auxiliaire", "terme-general", "synthese"]
+% provenance: "own"
+% dressing: "suite auxiliaire arithmétique obtenue par soustraction"
+% rung: 3
+% batch: "2027-01-01-suites-2sc-trois-termes"
+%----------------------------------------------------------------------------------------
+\newcommand{\N}{\mathbb{N}}
+
+% ---STATEMENT---
+On considère la suite $(U_n)$ définie par $U_0 = 1$ et $U_{n+1} = U_n + 2n + 4$ pour tout $n \in \N$.
+\begin{enumerate}
+  \item Calculer $U_1$ et $U_2$.
+  \item
+  \begin{enumerate}
+    \item Comparer $U_0 + U_2$ et $2U_1$. Que peut-on en déduire ?
+    \item Comparer $U_0 \times U_2$ et $U_1^2$. Que peut-on en déduire ?
+  \end{enumerate}
+  \item Pour tout $n \in \N$, on pose $V_n = U_n - n^2$.
+  \begin{enumerate}
+    \item Montrer que $(V_n)$ est une suite arithmétique de raison $3$. Préciser $V_0$.
+    \item Exprimer $V_n$ en fonction de $n$.
+  \end{enumerate}
+  \item En déduire que $U_n = n^2 + 3n + 1$ pour tout $n \in \N$, puis calculer $U_{10}$.
+\end{enumerate}
+
+% ---SOLUTION---
+\begin{prop}[Ni arithmétique, ni géométrique]
+Soit $A$, $B$, $C$ trois termes consécutifs d'une suite.
+
+Si $A + C \neq 2B$, la suite n'est pas arithmétique.
+
+Si $A \times C \neq B^2$, la suite n'est pas géométrique. En effet, dans une suite géométrique, $B = qA$ et $C = qB$, donc $A \times C = A \times qB = qA \times B = B^2$.
+\end{prop}
+
+\begin{prop}[Suite arithmétique]
+Si $V_{n+1} - V_n = r$ pour tout $n \in \N$, avec $r$ constant, alors $(V_n)$ est arithmétique de raison $r$ et :
+
+\ib{$V_n = V_0 + n\,r$}
+\end{prop}
+
+\begin{enumerate}
+  \item On remplace $n$ par $0$, puis par $1$, dans $U_{n+1} = U_n + 2n + 4$ :
+
+  \[U_1 = U_0 + 2 \times 0 + 4 = 1 + 0 + 4 = 5\]
+
+  \[U_2 = U_1 + 2 \times 1 + 4 = 5 + 2 + 4 = 11\]
+
+  \item
+  \begin{enumerate}
+    \item On calcule :
+
+    \[U_0 + U_2 = 1 + 11 = 12\]
+
+    \[2U_1 = 2 \times 5 = 10\]
+
+    Comme $12 \neq 10$, la suite $(U_n)$ \textbf{n'est pas} arithmétique.
+
+    \item On calcule :
+
+    \[U_0 \times U_2 = 1 \times 11 = 11\]
+
+    \[U_1^2 = 5^2 = 25\]
+
+    Comme $11 \neq 25$, la suite $(U_n)$ \textbf{n'est pas} géométrique.
+  \end{enumerate}
+
+  \item
+  \begin{enumerate}
+    \item On écrit $V_{n+1}$ en remplaçant $n$ par $(n+1)$ partout :
+
+    \[V_{n+1} = U_{n+1} - (n+1)^2\]
+
+    On remplace $U_{n+1}$ par $U_n + 2n + 4$ et on développe $(n+1)^2$ :
+
+    \[V_{n+1} = U_n + 2n + 4 - (n^2 + 2n + 1)\]
+
+    \[V_{n+1} = U_n + 2n + 4 - n^2 - 2n - 1\]
+
+    \[V_{n+1} = U_n - n^2 + 3\]
+
+    Or $U_n - n^2 = V_n$. Donc :
+
+    \ib{$V_{n+1} = V_n + 3$}
+
+    $(V_n)$ est arithmétique de raison $r = 3$.
+
+    \[V_0 = U_0 - 0^2 = 1\]
+
+    \item On utilise $V_n = V_0 + n\,r$ :
+
+    \ib{$V_n = 1 + 3n$}
+  \end{enumerate}
+
+  \item De $V_n = U_n - n^2$, on tire $U_n = V_n + n^2$. Donc :
+
+  \ib{$U_n = n^2 + 3n + 1$}
+
+  Contrôle : pour $n = 2$, $4 + 6 + 1 = 11$. C'est bien $U_2$.
+
+  Pour $n = 10$ :
+
+  \[U_{10} = 10^2 + 3 \times 10 + 1 = 100 + 30 + 1 = 131\]
+\end{enumerate}
+
+\textbf{Idée :} on trouve d'abord le terme général de la suite simple $(V_n)$, puis on revient à $(U_n)$ avec l'égalité $U_n = V_n + n^2$.
+
+\textbf{Piège :} $V_{n+1} = U_{n+1} - (n+1)^2$, et non $U_{n+1} - n^2$ : il faut remplacer $n$ par $n+1$ \textbf{partout}.

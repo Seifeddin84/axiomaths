@@ -1,0 +1,191 @@
+%----------------------------------------------------------------------------------------
+% METADATA BLOCK (YAML)
+%----------------------------------------------------------------------------------------
+% uid: ""
+% school: "lycee"
+% level: "2eme"
+% section: ["Sciences", "Informatique"]
+% chapter: "Suites Arithmétiques et Géométriques"
+% title: "Le flocon de Koch"
+% difficulty: "Difficile"
+% tags: ["suites", "suite-geometrique", "somme", "aire", "perimetre", "fractale"]
+% provenance: "own"
+% dressing: "périmètre et aire d'une figure fractale"
+% rung: 5
+% batch: "2027-01-01-suites-2sc-figures"
+%----------------------------------------------------------------------------------------
+\newcommand{\N}{\mathbb{N}}
+
+% ---STATEMENT---
+On part d'un triangle équilatéral de côté $1$ et d'aire $a$ (étape $0$). À chaque étape, on partage chaque côté en trois segments égaux, puis on remplace le segment du milieu par les deux autres côtés d'un triangle équilatéral construit vers l'extérieur.
+
+% alt: Quatre étapes du flocon de Koch, du triangle équilatéral au flocon à 192 côtés.
+\begin{center}
+\begin{tikzpicture}[scale=1,line width=0.5pt]
+  \draw (0.000,0.000) -- (3.000,0.000) -- (1.500,2.598) -- cycle;
+  \node at (1.5,-1.4) {étape $0$};
+  \draw (3.800,0.000) -- (4.800,0.000) -- (5.300,-0.866) -- (5.800,0.000) -- (6.800,0.000) -- (6.300,0.866) -- (6.800,1.732) -- (5.800,1.732) -- (5.300,2.598) -- (4.800,1.732) -- (3.800,1.732) -- (4.300,0.866) -- cycle;
+  \node at (5.3,-1.4) {étape $1$};
+  \draw (7.600,0.000) -- (7.933,0.000) -- (8.100,-0.289) -- (8.267,0.000) -- (8.600,0.000) -- (8.767,-0.289) -- (8.600,-0.577) -- (8.933,-0.577) -- (9.100,-0.866) -- (9.267,-0.577) -- (9.600,-0.577) -- (9.433,-0.289) -- (9.600,0.000) -- (9.933,0.000) -- (10.100,-0.289) -- (10.267,0.000) -- (10.600,0.000) -- (10.433,0.289) -- (10.600,0.577) -- (10.267,0.577) -- (10.100,0.866) -- (10.267,1.155) -- (10.600,1.155) -- (10.433,1.443) -- (10.600,1.732) -- (10.267,1.732) -- (10.100,2.021) -- (9.933,1.732) -- (9.600,1.732) -- (9.433,2.021) -- (9.600,2.309) -- (9.267,2.309) -- (9.100,2.598) -- (8.933,2.309) -- (8.600,2.309) -- (8.767,2.021) -- (8.600,1.732) -- (8.267,1.732) -- (8.100,2.021) -- (7.933,1.732) -- (7.600,1.732) -- (7.767,1.443) -- (7.600,1.155) -- (7.933,1.155) -- (8.100,0.866) -- (7.933,0.577) -- (7.600,0.577) -- (7.767,0.289) -- cycle;
+  \node at (9.1,-1.4) {étape $2$};
+  \draw (11.400,0.000) -- (11.511,0.000) -- (11.567,-0.096) -- (11.622,0.000) -- (11.733,0.000) -- (11.789,-0.096) -- (11.733,-0.192) -- (11.844,-0.192) -- (11.900,-0.289) -- (11.956,-0.192) -- (12.067,-0.192) -- (12.011,-0.096) -- (12.067,0.000) -- (12.178,0.000) -- (12.233,-0.096) -- (12.289,0.000) -- (12.400,0.000) -- (12.456,-0.096) -- (12.400,-0.192) -- (12.511,-0.192) -- (12.567,-0.289) -- (12.511,-0.385) -- (12.400,-0.385) -- (12.456,-0.481) -- (12.400,-0.577) -- (12.511,-0.577) -- (12.567,-0.674) -- (12.622,-0.577) -- (12.733,-0.577) -- (12.789,-0.674) -- (12.733,-0.770) -- (12.844,-0.770) -- (12.900,-0.866) -- (12.956,-0.770) -- (13.067,-0.770) -- (13.011,-0.674) -- (13.067,-0.577) -- (13.178,-0.577) -- (13.233,-0.674) -- (13.289,-0.577) -- (13.400,-0.577) -- (13.344,-0.481) -- (13.400,-0.385) -- (13.289,-0.385) -- (13.233,-0.289) -- (13.289,-0.192) -- (13.400,-0.192) -- (13.344,-0.096) -- (13.400,0.000) -- (13.511,0.000) -- (13.567,-0.096) -- (13.622,0.000) -- (13.733,0.000) -- (13.789,-0.096) -- (13.733,-0.192) -- (13.844,-0.192) -- (13.900,-0.289) -- (13.956,-0.192) -- (14.067,-0.192) -- (14.011,-0.096) -- (14.067,0.000) -- (14.178,0.000) -- (14.233,-0.096) -- (14.289,0.000) -- (14.400,0.000) -- (14.344,0.096) -- (14.400,0.192) -- (14.289,0.192) -- (14.233,0.289) -- (14.289,0.385) -- (14.400,0.385) -- (14.344,0.481) -- (14.400,0.577) -- (14.289,0.577) -- (14.233,0.674) -- (14.178,0.577) -- (14.067,0.577) -- (14.011,0.674) -- (14.067,0.770) -- (13.956,0.770) -- (13.900,0.866) -- (13.956,0.962) -- (14.067,0.962) -- (14.011,1.058) -- (14.067,1.155) -- (14.178,1.155) -- (14.233,1.058) -- (14.289,1.155) -- (14.400,1.155) -- (14.344,1.251) -- (14.400,1.347) -- (14.289,1.347) -- (14.233,1.443) -- (14.289,1.540) -- (14.400,1.540) -- (14.344,1.636) -- (14.400,1.732) -- (14.289,1.732) -- (14.233,1.828) -- (14.178,1.732) -- (14.067,1.732) -- (14.011,1.828) -- (14.067,1.925) -- (13.956,1.925) -- (13.900,2.021) -- (13.844,1.925) -- (13.733,1.925) -- (13.789,1.828) -- (13.733,1.732) -- (13.622,1.732) -- (13.567,1.828) -- (13.511,1.732) -- (13.400,1.732) -- (13.344,1.828) -- (13.400,1.925) -- (13.289,1.925) -- (13.233,2.021) -- (13.289,2.117) -- (13.400,2.117) -- (13.344,2.213) -- (13.400,2.309) -- (13.289,2.309) -- (13.233,2.406) -- (13.178,2.309) -- (13.067,2.309) -- (13.011,2.406) -- (13.067,2.502) -- (12.956,2.502) -- (12.900,2.598) -- (12.844,2.502) -- (12.733,2.502) -- (12.789,2.406) -- (12.733,2.309) -- (12.622,2.309) -- (12.567,2.406) -- (12.511,2.309) -- (12.400,2.309) -- (12.456,2.213) -- (12.400,2.117) -- (12.511,2.117) -- (12.567,2.021) -- (12.511,1.925) -- (12.400,1.925) -- (12.456,1.828) -- (12.400,1.732) -- (12.289,1.732) -- (12.233,1.828) -- (12.178,1.732) -- (12.067,1.732) -- (12.011,1.828) -- (12.067,1.925) -- (11.956,1.925) -- (11.900,2.021) -- (11.844,1.925) -- (11.733,1.925) -- (11.789,1.828) -- (11.733,1.732) -- (11.622,1.732) -- (11.567,1.828) -- (11.511,1.732) -- (11.400,1.732) -- (11.456,1.636) -- (11.400,1.540) -- (11.511,1.540) -- (11.567,1.443) -- (11.511,1.347) -- (11.400,1.347) -- (11.456,1.251) -- (11.400,1.155) -- (11.511,1.155) -- (11.567,1.058) -- (11.622,1.155) -- (11.733,1.155) -- (11.789,1.058) -- (11.733,0.962) -- (11.844,0.962) -- (11.900,0.866) -- (11.844,0.770) -- (11.733,0.770) -- (11.789,0.674) -- (11.733,0.577) -- (11.622,0.577) -- (11.567,0.674) -- (11.511,0.577) -- (11.400,0.577) -- (11.456,0.481) -- (11.400,0.385) -- (11.511,0.385) -- (11.567,0.289) -- (11.511,0.192) -- (11.400,0.192) -- (11.456,0.096) -- cycle;
+  \node at (12.899999999999999,-1.4) {étape $3$};
+\end{tikzpicture}
+\end{center}
+
+\begin{enumerate}
+  \item On note $C_n$ le nombre de côtés à l'étape $n$, $\ell_n$ la longueur d'un côté et $P_n$ le périmètre.
+
+  \begin{enumerate}
+    \item Calculer $C_0$, $C_1$ et $C_2$. Exprimer $C_n$ en fonction de $n$.
+
+    \item Exprimer $\ell_n$ en fonction de $n$, puis montrer que $P_n = 3 \times \left(\dfrac{4}{3}\right)^n$.
+
+    \item À l'aide de la calculatrice, déterminer la première étape où le périmètre dépasse $30$.
+
+  \end{enumerate}
+
+  \item On note $\mathcal{A}_n$ l'aire de la figure à l'étape $n$, et $B_n = \mathcal{A}_{n+1} - \mathcal{A}_n$ l'aire ajoutée pour passer de l'étape $n$ à l'étape $n+1$.
+
+  \begin{enumerate}
+    \item Combien de triangles ajoute-t-on ? Montrer que chacun a pour aire $\dfrac{a}{9^{n+1}}$.
+
+    \item En déduire que $B_n = \dfrac{a}{3} \times \left(\dfrac{4}{9}\right)^n$.
+
+  \end{enumerate}
+
+  \item Soit $n \geq 1$.
+
+  \begin{enumerate}
+    \item Montrer que $\mathcal{A}_n = a + B_0 + B_1 + \dots + B_{n-1}$.
+
+    \item En déduire que $\mathcal{A}_n = \dfrac{a}{5}\left(8 - 3\left(\dfrac{4}{9}\right)^n\right)$.
+
+    \item Montrer que $\mathcal{A}_n < \dfrac{8a}{5}$ pour tout $n$. Qu'y a-t-il d'étonnant ?
+
+  \end{enumerate}
+
+\end{enumerate}
+
+% ---SOLUTION---
+\begin{prop}[Terme général d'une suite géométrique]
+Si $(U_n)$ est géométrique de raison $q$ non nulle, alors pour tout $n \in \N$ :
+
+\ib{$U_n = U_0 \times q^n$}
+\end{prop}
+
+\begin{prop}[Somme de termes consécutifs d'une suite géométrique]
+Si la raison $q$ est différente de $1$ :
+
+\ib{$S = (\text{premier terme}) \times \dfrac{1 - q^{\text{nombre de termes}}}{1 - q}$}
+\end{prop}
+
+\begin{prop}[Réduction]
+
+Si les longueurs d'une figure sont multipliées par $k$, son aire est multipliée par \ib{$k^2$}
+
+\end{prop}
+
+\begin{enumerate}
+  \item 
+
+  \begin{enumerate}
+    \item Chaque côté est remplacé par $4$ côtés :
+
+\[C_0 = 3 \;;\quad C_1 = 12 \;;\quad C_2 = 48\]
+
+\[C_{n+1} = 4C_n\]
+
+$(C_n)$ est géométrique de raison $4$ et de premier terme $3$ :
+
+\ib{$C_n = 3 \times 4^n$}
+
+    \item Chaque nouveau côté est trois fois plus petit : $\ell_{n+1} = \dfrac{1}{3}\,\ell_n$ et $\ell_0 = 1$.
+
+\ib{$\ell_n = \left(\dfrac{1}{3}\right)^n$}
+
+Le périmètre est le nombre de côtés multiplié par leur longueur :
+
+\[P_n = C_n \times \ell_n = 3 \times 4^n \times \left(\dfrac{1}{3}\right)^n\]
+
+\ib{$P_n = 3 \times \left(\dfrac{4}{3}\right)^n$}
+
+    \item On calcule à la calculatrice :
+
+\[P_8 \approx 29{,}97\]
+
+\[P_9 \approx 39{,}95\]
+
+Les termes augmentent : le périmètre dépasse $30$ pour la première fois à l'étape $9$.
+
+  \end{enumerate}
+
+  \item 
+
+  \begin{enumerate}
+    \item On ajoute un triangle sur chaque côté de l'étape $n$ : il y en a $C_n = 3 \times 4^n$.
+
+Le côté d'un nouveau triangle est $\ell_{n+1} = \left(\dfrac{1}{3}\right)^{n+1}$.
+
+C'est une réduction du triangle de départ, de rapport $\left(\dfrac{1}{3}\right)^{n+1}$. Son aire est donc :
+
+\[a \times \left(\dfrac{1}{3}\right)^{2(n+1)} = a \times \left(\dfrac{1}{9}\right)^{n+1}\]
+
+\ib{$\text{aire d'un nouveau triangle} = \dfrac{a}{9^{n+1}}$}
+
+    \item On multiplie le nombre de triangles par l'aire de chacun :
+
+\[B_n = 3 \times 4^n \times \dfrac{a}{9^{n+1}} = 3 \times 4^n \times \dfrac{a}{9 \times 9^n}\]
+
+\[B_n = \dfrac{3a}{9} \times \dfrac{4^n}{9^n}\]
+
+\ib{$B_n = \dfrac{a}{3} \times \left(\dfrac{4}{9}\right)^n$}
+
+  \end{enumerate}
+
+  \item 
+
+  \begin{enumerate}
+    \item On écrit les aires étape par étape :
+
+\[\mathcal{A}_1 = \mathcal{A}_0 + B_0\]
+
+\[\mathcal{A}_2 = \mathcal{A}_1 + B_1\]
+
+\[\dots\]
+
+\[\mathcal{A}_n = \mathcal{A}_{n-1} + B_{n-1}\]
+
+On additionne, les termes intermédiaires se simplifient, et $\mathcal{A}_0 = a$ :
+
+\ib{$\mathcal{A}_n = a + B_0 + B_1 + \dots + B_{n-1}$}
+
+    \item $(B_n)$ est géométrique de premier terme $\dfrac{a}{3}$ et de raison $\dfrac{4}{9}$. La somme contient $n$ termes :
+
+\[B_0 + \dots + B_{n-1} = \dfrac{a}{3} \times \dfrac{1 - \left(\dfrac{4}{9}\right)^n}{1 - \dfrac{4}{9}}\]
+
+Or $1 - \dfrac{4}{9} = \dfrac{5}{9}$, et diviser par $\dfrac{5}{9}$, c'est multiplier par $\dfrac{9}{5}$ :
+
+\[B_0 + \dots + B_{n-1} = \dfrac{a}{3} \times \dfrac{9}{5} \times \left(1 - \left(\dfrac{4}{9}\right)^n\right) = \dfrac{3a}{5}\left(1 - \left(\dfrac{4}{9}\right)^n\right)\]
+
+On ajoute $a = \dfrac{5a}{5}$ :
+
+\[\mathcal{A}_n = \dfrac{5a}{5} + \dfrac{3a}{5} - \dfrac{3a}{5}\left(\dfrac{4}{9}\right)^n\]
+
+\ib{$\mathcal{A}_n = \dfrac{a}{5}\left(8 - 3\left(\dfrac{4}{9}\right)^n\right)$}
+
+Contrôle : pour $n = 1$, $\dfrac{a}{5}\left(8 - \dfrac{4}{3}\right) = \dfrac{4a}{3}$, et $a + B_0 = a + \dfrac{a}{3} = \dfrac{4a}{3}$.
+
+    \item $3\left(\dfrac{4}{9}\right)^n$ est strictement positif, donc $8 - 3\left(\dfrac{4}{9}\right)^n < 8$.
+
+\ib{$\mathcal{A}_n < \dfrac{8a}{5}$}
+
+L'aire ne dépasse jamais $1{,}6$ fois celle du triangle de départ, alors que le périmètre, multiplié par $\dfrac{4}{3}$ à chaque étape, dépasse n'importe quel nombre.
+
+  \end{enumerate}
+
+\end{enumerate}
+
+\textbf{Idée :} longueur et aire suivent deux suites géométriques différentes : l'une a une raison plus grande que $1$, l'autre une raison plus petite que $1$.
+
+\textbf{Piège :} à l'étape $n$, on ajoute un triangle \textbf{par côté}, donc $3 \times 4^n$ triangles, et non $3$ triangles à chaque fois.

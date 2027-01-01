@@ -1,0 +1,95 @@
+%----------------------------------------------------------------------------------------
+% METADATA BLOCK (YAML)
+%----------------------------------------------------------------------------------------
+% uid: ""
+% school: "lycee"
+% level: "2eme"
+% section: ["Sciences", "Informatique"]
+% chapter: "Suites Arithmétiques et Géométriques"
+% title: "Reconnaître une suite arithmétique à son terme général"
+% difficulty: "Facile"
+% tags: ["suites", "suite-arithmetique", "terme-general", "raison"]
+% provenance: "own"
+% dressing: "calculer la différence de deux termes consécutifs"
+% rung: 1
+% batch: "2027-01-01-suites-2sc-arithmetiques"
+%----------------------------------------------------------------------------------------
+\newcommand{\N}{\mathbb{N}}
+
+% ---STATEMENT---
+Les suites suivantes sont définies pour tout $n \in \N$. Pour chacune, exprimer le terme suivant en fonction de $n$, calculer la différence entre le terme suivant et le terme de rang $n$, puis en déduire que la suite est arithmétique. Préciser la raison et le terme de rang $0$.
+\begin{enumerate}
+  \item $U_n = 3n + 5$
+  \item $V_n = 7 - 2n$
+  \item $W_n = \dfrac{n + 4}{2}$
+  \item $T_n = 4(n - 1) + 3$
+\end{enumerate}
+
+% ---SOLUTION---
+\begin{prop}[Montrer qu'une suite est arithmétique]
+On calcule $U_{n+1} - U_n$.
+
+Si le résultat est un nombre $r$ qui \textbf{ne dépend pas de} $n$, alors $(U_n)$ est arithmétique de raison $r$.
+\end{prop}
+
+\begin{prop}[Terme de rang n+1]
+Pour écrire $U_{n+1}$, on remplace $n$ par $(n+1)$ partout dans la formule, \textbf{avec des parenthèses}.
+\end{prop}
+
+\begin{enumerate}
+  \item On remplace $n$ par $(n+1)$ :
+
+  \[U_{n+1} = 3(n+1) + 5 = 3n + 3 + 5 = 3n + 8\]
+
+  On calcule la différence :
+
+  \[U_{n+1} - U_n = (3n + 8) - (3n + 5) = 3\]
+
+  Le résultat ne dépend pas de $n$ : $(U_n)$ est arithmétique de raison $r = 3$.
+
+  \[U_0 = 3 \times 0 + 5 = 5\]
+
+  \item On remplace $n$ par $(n+1)$ :
+
+  \[V_{n+1} = 7 - 2(n+1) = 7 - 2n - 2 = 5 - 2n\]
+
+  On calcule la différence :
+
+  \[V_{n+1} - V_n = (5 - 2n) - (7 - 2n) = 5 - 2n - 7 + 2n = -2\]
+
+  $(V_n)$ est arithmétique de raison $r = -2$.
+
+  \[V_0 = 7 - 2 \times 0 = 7\]
+
+  \item On remplace $n$ par $(n+1)$ :
+
+  \[W_{n+1} = \dfrac{(n+1) + 4}{2} = \dfrac{n + 5}{2}\]
+
+  On calcule la différence :
+
+  \[W_{n+1} - W_n = \dfrac{n + 5}{2} - \dfrac{n + 4}{2} = \dfrac{n + 5 - n - 4}{2} = \dfrac{1}{2}\]
+
+  $(W_n)$ est arithmétique de raison $r = \dfrac{1}{2}$.
+
+  \[W_0 = \dfrac{0 + 4}{2} = 2\]
+
+  \item On développe d'abord :
+
+  \[T_n = 4(n-1) + 3 = 4n - 4 + 3 = 4n - 1\]
+
+  On remplace $n$ par $(n+1)$ :
+
+  \[T_{n+1} = 4(n+1) - 1 = 4n + 4 - 1 = 4n + 3\]
+
+  On calcule la différence :
+
+  \[T_{n+1} - T_n = (4n + 3) - (4n - 1) = 4n + 3 - 4n + 1 = 4\]
+
+  $(T_n)$ est arithmétique de raison $r = 4$.
+
+  \[T_0 = 4 \times 0 - 1 = -1\]
+\end{enumerate}
+
+\textbf{Idée :} quand $U_n = a\,n + b$, la suite est arithmétique : la raison est $a$ (le nombre qui multiplie $n$) et $U_0 = b$.
+
+\textbf{Piège :} dans $T_n = 4(n-1) + 3$, le nombre $3$ n'est pas $T_0$ : c'est $T_1$. Il faut développer, ou remplacer $n$ par $0$.

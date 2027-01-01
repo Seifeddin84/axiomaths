@@ -1,0 +1,83 @@
+%----------------------------------------------------------------------------------------
+% METADATA BLOCK (YAML)
+%----------------------------------------------------------------------------------------
+% uid: ""
+% school: "lycee"
+% level: "2eme"
+% section: ["Sciences", "Informatique"]
+% chapter: "Suites Arithmétiques et Géométriques"
+% title: "Compléter une suite géométrique"
+% difficulty: "Facile"
+% tags: ["suites", "suite-geometrique", "termes-consecutifs", "raison"]
+% provenance: "own"
+% dressing: "termes manquants à retrouver"
+% rung: 2
+% batch: "2027-01-01-suites-2sc-geometriques"
+%----------------------------------------------------------------------------------------
+\newcommand{\N}{\mathbb{N}}
+
+% ---STATEMENT---
+Dans chaque cas, les nombres écrits sont des termes consécutifs d'une suite géométrique. Trouver la raison, puis remplacer chaque carré par le nombre qui convient.
+\begin{enumerate}
+  \item $2 \;;\; 6 \;;\; 18 \;;\; \square \;;\; \square$
+  \item $80 \;;\; 40 \;;\; \square \;;\; \square \;;\; 5$
+  \item $1 \;;\; -4 \;;\; \square \;;\; \square$
+  \item $\square \;;\; 10 \;;\; \square \;;\; 250$, la raison étant positive.
+\end{enumerate}
+
+% ---SOLUTION---
+\begin{prop}[Trouver la raison avec deux termes consécutifs]
+Dans une suite géométrique de termes non nuls, la raison est le quotient d'un terme par celui qui le \textbf{précède} :
+
+\ib{$q = \dfrac{U_{n+1}}{U_n}$}
+\end{prop}
+
+\begin{enumerate}
+  \item On divise le deuxième terme par le premier :
+
+  \[q = \dfrac{6}{2} = 3\]
+
+  Contrôle : $\dfrac{18}{6} = 3$.
+
+  Les termes suivants sont $18 \times 3 = 54$ et $54 \times 3 = 162$.
+
+  \ib{$2 \;;\; 6 \;;\; 18 \;;\; 54 \;;\; 162$}
+
+  \item On divise le deuxième terme par le premier :
+
+  \[q = \dfrac{40}{80} = \dfrac{1}{2}\]
+
+  Les termes manquants sont $40 \times \dfrac{1}{2} = 20$ et $20 \times \dfrac{1}{2} = 10$.
+
+  Contrôle : $10 \times \dfrac{1}{2} = 5$.
+
+  \ib{$80 \;;\; 40 \;;\; 20 \;;\; 10 \;;\; 5$}
+
+  \item On divise le deuxième terme par le premier :
+
+  \[q = \dfrac{-4}{1} = -4\]
+
+  Les termes manquants sont $-4 \times (-4) = 16$ et $16 \times (-4) = -64$.
+
+  \ib{$1 \;;\; -4 \;;\; 16 \;;\; -64$}
+
+  \item De $10$ à $250$, on fait $2$ pas : on multiplie deux fois par $q$.
+
+  \[10 \times q \times q = 250\]
+
+  \[10\,q^2 = 250\]
+
+  \[q^2 = \dfrac{250}{10} = 25\]
+
+  Donc $q = 5$ ou $q = -5$. La raison est positive : $q = 5$.
+
+  Le terme placé entre $10$ et $250$ est $10 \times 5 = 50$.
+
+  Le terme placé \textbf{avant} $10$ s'obtient en divisant par la raison : $\dfrac{10}{5} = 2$.
+
+  \ib{$2 \;;\; 10 \;;\; 50 \;;\; 250$}
+\end{enumerate}
+
+\textbf{Idée :} avancer, c'est multiplier par $q$ ; reculer, c'est diviser par $q$.
+
+\textbf{Piège :} entre $10$ et $250$, le terme du milieu n'est pas la moyenne $130$ : la moyenne sert pour les suites arithmétiques.

@@ -1,0 +1,95 @@
+%----------------------------------------------------------------------------------------
+% METADATA BLOCK (YAML)
+%----------------------------------------------------------------------------------------
+% uid: ""
+% school: "lycee"
+% level: "2eme"
+% section: ["Sciences", "Informatique"]
+% chapter: "Suites Arithmétiques et Géométriques"
+% title: "Reconnaître une relation de récurrence déguisée"
+% difficulty: "Facile"
+% tags: ["suites", "suite-arithmetique", "raison", "relation-de-recurrence", "terme-general"]
+% provenance: "own"
+% dressing: "isoler le terme suivant pour lire la raison"
+% rung: 2
+% batch: "2027-01-01-suites-2sc-applications-arithmetiques"
+%----------------------------------------------------------------------------------------
+\newcommand{\N}{\mathbb{N}}
+
+% ---STATEMENT---
+Les relations suivantes sont vraies pour tout $n \in \N$. Dans chaque cas, montrer que la suite est arithmétique, préciser sa raison, exprimer son terme général, puis calculer le terme de rang $10$.
+
+\begin{enumerate}
+  \item $U_0 = 1$ et $2U_{n+1} = 2U_n + 3$
+
+  \item $V_0 = 30$ et $V_{n+1} + 4 = V_n$
+
+  \item $W_0 = -20$ et $W_n - W_{n+1} = -5$
+
+  \item $T_0 = -2\sqrt{3}$ et $T_{n+1} - \sqrt{3} = T_n$
+
+\end{enumerate}
+
+% ---SOLUTION---
+\begin{prop}[Lire la raison]
+
+On transforme l'égalité pour écrire le terme suivant \textbf{seul} dans un membre :
+
+\ib{$U_{n+1} = U_n + r$}
+
+La raison est le nombre ajouté à $U_n$. Ensuite, $U_n = U_0 + n\,r$.
+
+\end{prop}
+
+\begin{enumerate}
+  \item On divise les deux membres par $2$ :
+
+\[U_{n+1} = U_n + \dfrac{3}{2}\]
+
+La raison est $r = \dfrac{3}{2}$.
+
+\ib{$U_n = 1 + \dfrac{3n}{2}$}
+
+\[U_{10} = 1 + \dfrac{30}{2} = 1 + 15 = 16\]
+
+  \item On retire $4$ aux deux membres :
+
+\[V_{n+1} = V_n - 4\]
+
+La raison est $r = -4$.
+
+\ib{$V_n = 30 - 4n$}
+
+\[V_{10} = 30 - 40 = -10\]
+
+  \item On isole $W_{n+1}$ :
+
+\[-W_{n+1} = -W_n - 5\]
+
+On multiplie les deux membres par $-1$ :
+
+\[W_{n+1} = W_n + 5\]
+
+La raison est $r = 5$.
+
+\ib{$W_n = -20 + 5n$}
+
+\[W_{10} = -20 + 50 = 30\]
+
+  \item On ajoute $\sqrt{3}$ aux deux membres :
+
+\[T_{n+1} = T_n + \sqrt{3}\]
+
+La raison est $r = \sqrt{3}$.
+
+\[T_n = -2\sqrt{3} + n\sqrt{3}\]
+
+\ib{$T_n = (n - 2)\sqrt{3}$}
+
+\[T_{10} = (10 - 2)\sqrt{3} = 8\sqrt{3}\]
+
+\end{enumerate}
+
+\textbf{Idée :} la raison ne se lit que lorsque $U_{n+1}$ est seul, avec le coefficient $1$.
+
+\textbf{Piège :} dans $V_{n+1} + 4 = V_n$, la raison n'est pas $4$ mais $-4$.
